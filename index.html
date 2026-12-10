@@ -76,6 +76,12 @@ html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden
 .topic.mini{top:72px}
 .topic.mini button{width:40px;height:40px;font-size:16px;background:#ffffffd9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:#ffffff;box-shadow:0 2px 10px #0000001f}
 </style>
+<style>
+/* QR sheet opens full height (just below the status bar) */
+#qrs .qsh{height:calc(100% - var(--topcut,0px) - max(env(safe-area-inset-top),16px))!important;max-height:none!important;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom),24px);box-sizing:border-box}
+#qrs .qsh .qbox{flex:1;min-height:172px;margin-top:0;flex-direction:column;gap:20px;padding-bottom:40px}
+#qrs .qsh .ins{margin:0 16px}
+</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -1147,7 +1153,7 @@ html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden
 </clipPath>
 </defs>
 </svg>
-</div></div><div class="ins">แสดงที่จุดแคชเชียร์เพื่อสะสมคะแนน M Point</div></div></div>
+</div><div class="ins">แสดงที่จุดแคชเชียร์เพื่อสะสมคะแนน M Point</div></div></div></div>
 <section class="spec" id="S-7413-3514" data-top="#ffffff" hidden><div class="xsc"><div class="xcv" style="height:852px;background:#ffffff"><div class="a" style="left:0px;top:110px;width:393px;height:519px;overflow:hidden"><div class="a" style="left:16px;top:0px;width:361px;height:125px;background:linear-gradient(180.0deg,#ffffff00 0.0%,#e3e3e3 100.0%);border:1px solid #f2f2f2;border-radius:16px"><div class="a" style="left:16px;top:16px;width:329px;height:93px"><div class="a" style="left:0px;top:0px;width:329px;height:49px"><div class="a" style="left:0px;top:0px;width:140px;height:26px"><div class="a" style="left:0px;top:0px;width:140px;height:26px"><div class="a" style="left:0px;top:3px;width:20px;height:20px"><img class="im" style="object-fit:cover" src="h/mp_coin_s.png" alt="" loading="lazy"></div><div class="a" style="left:24px;top:0px;width:116px;height:26px"><div class="a t" style="left:0px;top:0px;width:71px;height:26px;font-size:18px;font-weight:700;line-height:26px;color:#252525;text-align:left;white-space:nowrap">900,000</div><div class="a t" style="left:75px;top:3px;width:41px;height:20px;font-size:12px;font-weight:400;line-height:20px;color:#252525;text-align:left;white-space:nowrap">M Point</div></div></div></div><div class="a" style="left:0px;top:26px;width:147px;height:23px"><div class="a t" style="left:0px;top:0px;width:60px;height:23px;font-size:14px;font-weight:400;line-height:18px;color:#252525;text-align:left;white-space:nowrap">คิดเป็นเงิน</div><div class="a t" style="left:64px;top:0px;width:55px;height:23px;font-size:14px;font-weight:400;line-height:18px;color:#252525;text-align:left;white-space:nowrap">112,500</div><div class="a t" style="left:123px;top:0px;width:24px;height:23px;font-size:14px;font-weight:400;line-height:18px;color:#252525;text-align:left;white-space:nowrap">บาท</div></div><div class="a" style="left:260px;top:-5.2px;width:47.8px;height:55px"><img class="im" style="object-fit:cover" src="h/mp_coin.png" alt="" loading="lazy"></div><div class="a" style="left:255px;top:49.8px;width:51.1px;height:6.9px"><svg preserveAspectRatio="none" width="100%" height="100%" viewBox="0 0 52 7" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g style="mix-blend-mode:multiply">
 <ellipse cx="25.5499" cy="3.44721" rx="25.5499" ry="3.44721" fill="url(#paint0_radial_7543_2444)"/>
@@ -1777,7 +1783,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
 
 /* status-bar tint follows what is under it: hero red on Home top, white elsewhere */
 (function(){const m=document.querySelector('meta[name=theme-color]');const home=document.getElementById('home');let last='';
- function upd(){const specOpen=typeof specTop==='function'&&specTop();const onHero=!specOpen&&home&&!home.hidden&&home.scrollTop<170;const c=onHero?'#f90004':'#ffffff';if(c!==last){last=c;m.setAttribute('content',c)}}
+ function upd(){const specOpen=typeof specTop==='function'&&specTop();const q=document.getElementById('qrs');const onHero=!specOpen&&home&&!home.hidden&&home.scrollTop<170&&!(q&&!q.hidden);const c=onHero?'#f90004':'#ffffff';if(c!==last){last=c;m.setAttribute('content',c)}}
  if(m){setInterval(upd,250);upd()}
 })();
 </script>
