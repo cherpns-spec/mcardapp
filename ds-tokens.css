@@ -1,0 +1,153 @@
+/* M Card Design System tokens — from Figma file j6WYPai2FiUfHTzDmp4Xfn (Design-System)
+   Source of truth for all new screens. Colors: Color · Semantic; spacing/radius/sizes: Layout · Semantic; type: text styles. */
+:root{
+  --text-primary:#252525;
+  --text-secondary:#767676;
+  --text-disabled:#a2a2a2;
+  --text-brand:#bb0000;
+  --text-link:#252525;
+  --text-success:#15803d;
+  --text-warning:#b45309;
+  --text-error:#b42318;
+  --text-club:#a32035;
+  --text-on-solid:#ffffff;
+  --bg-page:#ffffff;
+  --bg-surface-base:#ffffff;
+  --bg-surface-sunken:#f2f2f2;
+  --bg-surface-overlay:rgba(0,0,0,.45);
+  --bg-brand-weaker:#fff2f2;
+  --bg-brand-weak:#ffdede;
+  --bg-brand-base:#bb0000;
+  --bg-brand-strong:#9a0000;
+  --bg-brand-stronger:#7a0000;
+  --bg-success-weaker:#f0fdf4;
+  --bg-warning-weaker:#fffbeb;
+  --bg-error-weaker:#fef3f2;
+  --bg-accent-weaker:#f0f2ff;
+  --bg-club-base:#a32035;
+  --bg-club-weaker:#fbedef;
+  --border-default:#e3e3e3;
+  --border-strong:#d1d1d1;
+  --border-focus:#252525;
+  --border-error:#d92d20;
+  --border-brand-base:#bb0000;
+  --icon-primary:#252525;
+  --icon-disabled:#a2a2a2;
+  --icon-brand:#bb0000;
+  --icon-success:#16a34a;
+  --icon-warning:#d97706;
+  --overlay-scrim:rgba(0,0,0,.45);
+  --icon-accent:#0023c4;
+  --bg-neutral-base:#252525;
+  --bg-inverse-base:#ffffff;
+  --bg-neutral-weak:#3d3d3d;
+  --bg-club-strong:#8a1b2c;
+  --icon-secondary:#767676;
+  --icon-on-solid:#ffffff;
+  --text-on-inverse:#252525;
+  --icon-on-inverse:#252525;
+  --icon-error:#d92d20;
+  --text-accent:#0023c4;
+  --bg-accent-weak:#d6ddff;
+  --bg-surface-sunken-strong:#e3e3e3;
+  --border-selected:#252525;
+  --bg-success-base:#22c55e;
+  --bg-warning-base:#d97706;
+  --bg-error-base:#d92d20;
+  --bg-accent-base:#0023c4;
+  --icon-duotone-brand-base:#0023c4;
+  --icon-duotone-brand-accent:#bb0000;
+  --icon-duotone-brand-tint:#d6ddff;
+  --icon-duotone-neutral-base:#767676;
+  --icon-duotone-neutral-tint:#e3e3e3;
+  --border-brand-weak:#f7b4b4;
+  --bg-inverse-weaker:#a2a2a2;
+  --bg-surface-subtle:#fafafa;
+  --text-info:#1d4ed8;
+  --icon-info:#2563eb;
+  --bg-info-base:#2563eb;
+  --bg-info-weaker:#eff6ff;
+  --border-info:#2563eb;
+  --text-link-brand:#bb0000;
+  --text-link-secondary:#767676;
+  --bg-success-weak:#86efac;
+  --bg-disabled:#d1d1d1;
+  --border-disabled:#d1d1d1;
+  --icon-scan-code:#000000;
+  --bg-inverse-weak:#f2f2f2;
+  --bg-tier-white:#ffffff;
+  --border-tier-white:#d1d1d1;
+  --bg-tier-red:#f60000;
+  --bg-tier-blue:#003bcd;
+  --bg-tier-black:#1a1a1a;
+  --text-on-tier:#ffffff;
+  --text-on-tier-white:#252525;
+  --border-warning:#d97706;
+  --border-success:#16a34a;
+  --bg-info-weak:#dbeafe;
+  --border-on-solid:#ffffff;
+  --icon-system:#000000;
+  --shadow-base:#0000000d;
+  --radius-none:0px;
+  --radius-xs:2px;
+  --radius-sm:4px;
+  --radius-md:8px;
+  --radius-lg:12px;
+  --radius-xl:16px;
+  --radius-2xl:24px;
+  --radius-full:9999px;
+  --space-none:0px;
+  --space-2xs:2px;
+  --space-xs:4px;
+  --space-xs-plus:6px;
+  --space-sm:8px;
+  --space-md:12px;
+  --space-lg:16px;
+  --space-xl:24px;
+  --space-2xl:32px;
+  --space-3xl:40px;
+  --space-4xl:48px;
+  --size-icon-2xs:12px;
+  --size-icon-xs:16px;
+  --size-icon-sm:20px;
+  --size-icon-md:24px;
+  --size-icon-lg:32px;
+  --size-icon-xl:40px;
+  --size-icon-2xl:48px;
+  --size-control-xs:24px;
+  --size-control-sm:32px;
+  --size-control-md:40px;
+  --size-control-lg:48px;
+  --size-control-xl:56px;
+  --size-tap-target-min:44px;
+  --size-bar-nav:56px;
+  --size-handle-width:30px;
+  --size-handle-height:6px;
+  --size-code-qr:156px;
+  --size-code-barcode-width:312px;
+  --size-code-barcode-height:112px;
+  --size-code-coupon-qr:168px;
+  --size-dialog-max-width:360px;
+  --font:'IBM Plex Sans Thai',system-ui,sans-serif;
+  --shadow-sm:0 2px 8px #0000000d;
+}
+.ds-display-lg{font:700 28px/40px var(--font)}
+.ds-display-md{font:700 24px/32px var(--font)}
+.ds-heading-lg{font:600 20px/28px var(--font)}
+.ds-heading-md{font:600 18px/26px var(--font)}
+.ds-heading-sm{font:600 16px/24px var(--font)}
+.ds-body-lg-400{font:400 16px/24px var(--font)}
+.ds-body-lg-600{font:600 16px/24px var(--font)}
+.ds-body-md-400{font:400 14px/22px var(--font)}
+.ds-body-md-500{font:500 14px/22px var(--font)}
+.ds-body-md-600{font:600 14px/22px var(--font)}
+.ds-label-lg-500{font:500 16px/20px var(--font)}
+.ds-label-lg-600{font:600 16px/20px var(--font)}
+.ds-label-md-500{font:500 14px/18px var(--font)}
+.ds-label-md-600{font:600 14px/18px var(--font)}
+.ds-label-sm-500{font:500 12px/16px var(--font)}
+.ds-label-sm-600{font:600 12px/16px var(--font)}
+.ds-caption-md-400{font:400 12px/18px var(--font)}
+.ds-caption-md-500{font:500 12px/16px var(--font)}
+.ds-caption-sm-500{font:500 10px/14px var(--font)}
+.ds-badge-sm{font:600 10px/14px var(--font)}
