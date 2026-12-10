@@ -44,7 +44,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
-html.standalone .sb,html.standalone .stb{display:none!important}
+#sb,.sb,.stb,.home-ind,.a[style*="width:134px;height:5px"]{display:none!important}
 html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden}
 </style>
 </head>
@@ -1431,7 +1431,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
  function fit(){
   const w=innerWidth,h=innerHeight;
   if(w>460){ph.style.zoom='';ph.style.width='';ph.style.height='';ph.style.marginTop='';return}
-  const z=w/393,top=standalone?54:0;
+  const z=w/393,top=54;
   ph.style.width='393px';ph.style.zoom=z;ph.style.height=(h/z+top)+'px';ph.style.marginTop=(-top)+'px';
  }
  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));
