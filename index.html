@@ -71,6 +71,11 @@ html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden
 #S-cardlist .clr span{display:block;font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#a2a2a2;letter-spacing:.5px}
 #S-cardlist .clr i{margin-left:auto;display:grid}
 </style>
+<style>
+.topic button{transition:width .2s,height .2s,font-size .2s,background .2s,box-shadow .2s,transform .2s}
+.topic.mini{top:72px}
+.topic.mini button{width:40px;height:40px;font-size:16px;background:#ffffffd9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:#ffffff;box-shadow:0 2px 10px #0000001f}
+</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -79,7 +84,7 @@ html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden
 .sb{position:absolute;top:0;left:0;right:0;height:54px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 52px;font:600 17px -apple-system,"SF Pro Text",system-ui;color:#fff;pointer-events:none;transition:color .2s}
 .sb.dk{color:#000}.sb svg{fill:currentColor}
 .topbar{position:absolute;top:0;left:0;right:0;height:130px;z-index:20;pointer-events:none;background:#fff;opacity:0;transition:opacity .2s;border-bottom:1px solid #f0f0f0}
-.topbar.on{opacity:1}.topbar b{position:absolute;left:16px;top:84px;font-size:18px}
+.topbar.on{opacity:0}.topbar b{position:absolute;left:16px;top:84px;font-size:18px}
 .topic{position:absolute;top:70px;right:16px;display:flex;gap:8px;z-index:25}
 .topic button{width:52px;height:52px;border-radius:99px;background:#ffffffcc;border:1px solid #ececec;display:grid;place-items:center;font-size:20px;color:#252525}
 </style>
@@ -1556,7 +1561,7 @@ const hero=carousel('#heroS',null,4500);carousel('#remS','#remD',5000);carousel(
 
 /* ---------- chrome ---------- */
 const home=$('#home');
-home.addEventListener('scroll',()=>{const on=home.scrollTop>170;$('#topbar').classList.toggle('on',on);$('#sb').classList.toggle('dk',on)},{passive:true});
+home.addEventListener('scroll',()=>{const on=home.scrollTop>170;$('#topbar').classList.toggle('on',on);$('#topic').classList.toggle('mini',home.scrollTop>40);$('#sb').classList.toggle('dk',on)},{passive:true});
 let tab='home';
 function setTab(t){if(t==='me'){specRoot('2392:7928');if(window.markNav)markNav(document.getElementById('tbx'),'me');return}if(t==='promo'){specRoot('498:1164');document.querySelectorAll('#tb button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='promo'));return}specClose();tab=t;if(window.markNav)markNav(document.getElementById('tbx'),t);document.querySelectorAll('#tb button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  home.hidden=t!=='home';['promo','rewards','inbox','me'].forEach(k=>$('#tab-'+k).hidden=k!==t);
@@ -1768,6 +1773,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
 (function(){const sec=document.getElementById('S-2392-7928');if(!sec)return;
  const t=[...sec.querySelectorAll('[data-a]')].find(el=>el.textContent.includes('Gourmet Club')&&el.offsetWidth<240);
  if(t){const im=document.createElement('img');im.src='mb/gourmet_club.png';im.alt='';im.style.cssText='position:absolute;left:126px;top:6px;width:84px;height:84px;object-fit:cover;pointer-events:none';t.appendChild(im)}
+})();
+
+/* status-bar tint follows what is under it: hero red on Home top, white elsewhere */
+(function(){const m=document.querySelector('meta[name=theme-color]');const home=document.getElementById('home');let last='';
+ function upd(){const specOpen=typeof specTop==='function'&&specTop();const onHero=!specOpen&&home&&!home.hidden&&home.scrollTop<170;const c=onHero?'#f90004':'#ffffff';if(c!==last){last=c;m.setAttribute('content',c)}}
+ if(m){setInterval(upd,250);upd()}
 })();
 </script>
 </body>
