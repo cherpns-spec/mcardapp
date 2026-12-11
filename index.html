@@ -1978,7 +1978,7 @@ document.getElementById('phone').addEventListener('click',e=>{const b=e.target.c
  if(d.rw){pop();return specPush('7825:23217')}
  if(d.redeem)return confirmRedeem(+d.redeem);
  if(d.ok){const r=rewards[+d.ok];setPoints(points-r.cost);r.state='done';drawRewards();unsheet();pop();return toast(`แลกสำเร็จ −${fmt(r.cost)} M Point`)}
- if(d.op)return +d.op===0?(specClose(),specPush('655:10018')):+d.op===1?(specClose(),specPush('9623:45863')):push(ops[+d.op][1],stub(ops[+d.op][1]));
+ if(d.op)return +d.op===0?(specClose(),specPush('655:10018')):+d.op===1?(specClose(),specPush('9623:45863')):+d.op===3?(specClose(),specPush('3782:67477')):push(ops[+d.op][1],stub(ops[+d.op][1]));
  if(d.sc){if(d.sc==='scan')return go.scan();return push(d.t,stub(d.t))}
  if(d.pt){document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));[0,1,2].forEach(i=>$('#pane'+i).hidden=i!=+d.pt);return}
  if(d.cat){if(b.classList.contains('cat')){document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));if(d.cat==='ทั้งหมด')return}return push(d.cat,`<div class="cl">${['cl_banner','cl_chips','cl1','cl2','cl3','cl4','cl5'].map(n=>`<img src="${S(n)}" alt="">`).join('')}</div>`)}
