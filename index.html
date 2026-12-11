@@ -89,13 +89,13 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 <style>#S-7825-23085 .fh{background:#f0f2ff}</style>
 <style>.rdl{margin:0;padding-left:21px;list-style:disc}.rdl li{margin:0}</style>
 <style>
-#S-7825-23217 .rbar{transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:0 -1px 0 #e3e3e3,0 -6px 16px #0000000d;will-change:transform}
-#S-7825-23217 .rbar.show{transform:none}
+#S-7825-23217 .rbar{transform:translate3d(0,100%,0);transition:transform .32s cubic-bezier(.22,.61,.36,1);box-shadow:0 -1px 0 #e3e3e3,0 -6px 16px #0000000d;will-change:transform;backface-visibility:hidden}
+#S-7825-23217 .rbar.show{transform:translate3d(0,0,0)}
 #S-7825-23217 .rbar-inflow .a{position:absolute}
 </style>
 <style>
-#S-7825-23217 .fh{transition:transform .25s cubic-bezier(.2,.8,.2,1);background:#fff}
-#S-7825-23217 .fh.hide{transform:translateY(-100%)}
+#S-7825-23217 .fh{transition:transform .32s cubic-bezier(.22,.61,.36,1);background:#fff;will-change:transform;backface-visibility:hidden}
+#S-7825-23217 .fh.hide{transform:translate3d(0,-100%,0)}
 </style>
 </head>
 <body>
@@ -2007,17 +2007,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
  },true);
 })();
 
-/* coupon detail: full sticky redeem bar (notice + points + button) — shown on open, hides once the user scrolls down a bit, comes back on scroll up, hands over to the in-page bar at the end */
-(function(){const sec=document.getElementById('S-7825-23217');if(!sec)return;const sc=sec.querySelector('.xsc'),bar=sec.querySelector('.rbar'),inflow=sec.querySelector('.rbar-inflow');let last=0,idle=null;
+/* coupon detail: full sticky redeem bar + header — direction is decided only after ~28px of travel (no flapping from momentum/rubber-band), updates batched per frame */
+(function(){const sec=document.getElementById('S-7825-23217');if(!sec)return;const sc=sec.querySelector('.xsc'),bar=sec.querySelector('.rbar'),inflow=sec.querySelector('.rbar-inflow'),fh=sec.querySelector('.fh');
+ let last=0,acc=0,dir=0,ticking=false,shown=true;const TH=28;
+ function set(v){if(v===shown)return;shown=v;bar.classList.toggle('show',v);fh.classList.toggle('hide',!v)}
  function inView(){return inflow&&inflow.getBoundingClientRect().top<sc.getBoundingClientRect().bottom-40}
- function upd(){const y=sc.scrollTop,dy=y-last;last=y;
-  if(inView()){bar.classList.remove('show');return}
-  if(y<80){bar.classList.add('show');return}
-  if(dy>3)bar.classList.remove('show');else if(dy<-3)bar.classList.add('show')}
- const fh=sec.querySelector('.fh');let lastH=0;
- sc.addEventListener('scroll',()=>{const y=sc.scrollTop,dy=y-lastH;lastH=y;if(y<110)fh.classList.remove('hide');else if(dy>4)fh.classList.add('hide');else if(dy<-4)fh.classList.remove('hide')},{passive:true});
- sc.addEventListener('scroll',upd,{passive:true});
- new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;lastH=0;bar.classList.add('show');fh.classList.remove('hide')}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+ function frame(){ticking=false;const max=sc.scrollHeight-sc.clientHeight;const y=Math.max(0,Math.min(sc.scrollTop,max));const dy=y-last;last=y;
+  if(y<80){acc=0;set(true);bar.classList.add('show');return}
+  if(inView()){bar.classList.remove('show');shown=false;fh.classList.remove('hide');return}
+  const d=Math.sign(dy);if(!d)return;if(d!==dir){dir=d;acc=0}acc+=Math.abs(dy);
+  if(acc>=TH){if(dir>0){set(false)}else{set(true);bar.classList.add('show')}}}
+ sc.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+ new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;acc=0;dir=0;shown=true;bar.classList.add('show');fh.classList.remove('hide')}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
