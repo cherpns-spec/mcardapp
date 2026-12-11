@@ -89,10 +89,8 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 <style>#S-7825-23085 .fh{background:#f0f2ff}</style>
 <style>.rdl{margin:0;padding-left:21px;list-style:disc}.rdl li{margin:0}</style>
 <style>
-#S-7825-23217 .rbar{height:80px;overflow:hidden;transform:translateY(100%);opacity:0;transition:transform .22s ease-out,opacity .18s ease-out;box-shadow:0 -1px 0 #e3e3e3,0 -6px 16px #0000000d;will-change:transform}
-#S-7825-23217 .rbar>.a{top:-47px!important}
-#S-7825-23217 .rbar .rb-note{display:none}
-#S-7825-23217 .rbar.show{transform:none;opacity:1}
+#S-7825-23217 .rbar{transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:0 -1px 0 #e3e3e3,0 -6px 16px #0000000d;will-change:transform}
+#S-7825-23217 .rbar.show{transform:none}
 #S-7825-23217 .rbar-inflow .a{position:absolute}
 </style>
 <style>
@@ -2009,18 +2007,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
  },true);
 })();
 
-/* coupon detail: compact sticky redeem bar — hidden at the top and while scrolling down; appears when the user scrolls up or pauses */
+/* coupon detail: full sticky redeem bar (notice + points + button) — shown on open, hides once the user scrolls down a bit, comes back on scroll up, hands over to the in-page bar at the end */
 (function(){const sec=document.getElementById('S-7825-23217');if(!sec)return;const sc=sec.querySelector('.xsc'),bar=sec.querySelector('.rbar'),inflow=sec.querySelector('.rbar-inflow');let last=0,idle=null;
- const note=[...bar.querySelectorAll('.t')].find(t=>t.textContent.includes('หลังจากแลกแล้ว'));if(note&&note.parentElement)note.parentElement.classList.add('rb-note');
- function inView(){return inflow&&inflow.getBoundingClientRect().top<sc.getBoundingClientRect().bottom-20}
- function upd(){const y=sc.scrollTop,dy=y-last;last=y;clearTimeout(idle);
-  if(y<120||inView()){bar.classList.remove('show');return}
-  if(dy>3)bar.classList.remove('show');else if(dy<-3)bar.classList.add('show');
-  idle=setTimeout(()=>{if(sc.scrollTop>=120&&!inView())bar.classList.add('show')},350)}
+ function inView(){return inflow&&inflow.getBoundingClientRect().top<sc.getBoundingClientRect().bottom-40}
+ function upd(){const y=sc.scrollTop,dy=y-last;last=y;
+  if(inView()){bar.classList.remove('show');return}
+  if(y<80){bar.classList.add('show');return}
+  if(dy>3)bar.classList.remove('show');else if(dy<-3)bar.classList.add('show')}
  const fh=sec.querySelector('.fh');let lastH=0;
  sc.addEventListener('scroll',()=>{const y=sc.scrollTop,dy=y-lastH;lastH=y;if(y<110)fh.classList.remove('hide');else if(dy>4)fh.classList.add('hide');else if(dy<-4)fh.classList.remove('hide')},{passive:true});
  sc.addEventListener('scroll',upd,{passive:true});
- new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;lastH=0;clearTimeout(idle);bar.classList.remove('show');fh.classList.remove('hide')}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;lastH=0;bar.classList.add('show');fh.classList.remove('hide')}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
