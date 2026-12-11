@@ -93,6 +93,10 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 #S-7825-23217 .rbar.show{transform:none}
 #S-7825-23217 .rbar-inflow .a{position:absolute}
 </style>
+<style>
+#S-7825-23217 .fh{transition:transform .25s cubic-bezier(.2,.8,.2,1);background:#fff}
+#S-7825-23217 .fh.hide{transform:translateY(-100%)}
+</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -2009,8 +2013,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(y<120||inView){bar.classList.remove('show');downRun=0;return}
   if(dy>0){downRun+=dy;if(downRun<280)bar.classList.add('show');else bar.classList.remove('show')}
   else if(dy<0){downRun=0;bar.classList.add('show')}}
+ const fh=sec.querySelector('.fh');let lastH=0;
+ sc.addEventListener('scroll',()=>{const y=sc.scrollTop,dy=y-lastH;lastH=y;if(y<110)fh.classList.remove('hide');else if(dy>4)fh.classList.add('hide');else if(dy<-4)fh.classList.remove('hide')},{passive:true});
  sc.addEventListener('scroll',upd,{passive:true});
- new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;downRun=0;bar.classList.remove('show')}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;lastH=0;downRun=0;bar.classList.remove('show');fh.classList.remove('hide')}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
