@@ -1648,6 +1648,39 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 </svg>
 </div><div class="code" id="okCode">SOL-8F3K-29QD</div><div class="timer">⏱ ใช้ได้อีก <span id="okTimer">15:00</span></div></div></div>
 <div class="foot"><button class="ghost" data-rd="mycoupon" style="background:#fff;border:1px solid #d1d1d1;color:#252525">คูปองของฉัน</button><button data-rd="close" style="background:#252525;color:#fff">เสร็จสิ้น</button></div></div>
+<style>
+#S-promo{font-family:'IBM Plex Sans Thai',sans-serif;color:#252525}
+#S-promo .ph{position:absolute;left:0;right:0;top:0;height:110px;background:#fff;z-index:5;transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+#S-promo .ph.hide{transform:translate3d(0,-100%,0)}
+#S-promo .phr{position:absolute;left:0;right:0;top:54px;height:56px;display:flex;align-items:center;gap:8px;padding:0 16px}
+#S-promo .phr h1{font:600 18px/26px 'IBM Plex Sans Thai',sans-serif;margin:0;flex:1}
+#S-promo .phr button{border:0;background:none;padding:0;display:grid;place-items:center}
+#S-promo .pb{padding:126px 16px 40px}
+#S-promo .hero{width:361px;border-radius:16px;overflow:hidden;background:#f2f2f2;min-height:200px}
+#S-promo .hero img{width:100%;display:block;color:transparent}
+#S-promo .cat{display:inline-flex;align-items:center;height:24px;box-sizing:border-box;margin:16px 0 8px;padding:0 10px;border-radius:9999px;background:#f0f2ff;color:#0023c4;font:500 12px/18px 'IBM Plex Sans Thai',sans-serif}
+#S-promo h2{font:600 20px/28px 'IBM Plex Sans Thai',sans-serif;margin:0 0 8px}
+#S-promo .sum{font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#767676;margin:0 0 16px}
+#S-promo .card{border:1px solid #e3e3e3;border-radius:16px;padding:4px 16px;margin-bottom:16px}
+#S-promo .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #e3e3e3}#S-promo .row:last-child{border-bottom:0}
+#S-promo .ic{width:36px;height:36px;border-radius:8px;background:#f2f2f2;display:grid;place-items:center;flex:none}
+#S-promo .row b{display:block;font:600 14px/22px 'IBM Plex Sans Thai',sans-serif}
+#S-promo .row span{display:block;font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#252525}
+#S-promo .det{padding:16px}
+#S-promo .det h3{font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;margin:0 0 8px}
+#S-promo .det ul{margin:0;padding-left:21px}#S-promo .det li{font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;margin:0 0 2px}
+#S-promo .src{font:400 12px/18px 'IBM Plex Sans Thai',sans-serif;color:#a2a2a2;text-align:center;margin-top:8px}
+</style>
+<section class="spec" id="S-promo" data-top="#ffffff" hidden><div class="xsc"><div class="pb">
+<div class="hero"><img id="pmImg" alt=""></div>
+<span class="cat" id="pmCat"></span><h2 id="pmTitle"></h2><p class="sum" id="pmSum"></p>
+<div class="card"><div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#252525" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#252525" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><b>ระยะเวลา</b><span id="pmPeriod"></span></div></div>
+<div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" stroke="#252525" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="#252525" stroke-width="1.6"/></svg></div><div><b>สาขาที่ร่วมรายการ</b><span id="pmBranch"></span></div></div>
+<div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0l-8.1-7.9Z" stroke="#252525" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.5" fill="#252525"/></svg></div><div><b>หมวดหมู่</b><span id="pmCat2"></span></div></div></div>
+<div class="card det"><h3>รายละเอียด</h3><ul id="pmDet"></ul></div>
+<p class="src" id="pmSrc"></p>
+</div></div><div class="stb" style="--tc:#fff"></div>
+<div class="ph"><div class="phr"><button data-a="back" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6-6-6 6 6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>โปรโมชั่น</h1><button data-a="fav" aria-label="ถูกใจ"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19.5" fill="#fff" stroke="#E3E3E3"/><path class="hpath" d="M20 27.2c-.3 0-.6-.1-.8-.3l-1.9-1.6c-1.7-1.5-3.1-2.7-4.1-3.9-1.1-1.3-1.6-2.5-1.6-3.9 0-2.9 2.2-5.3 5-5.3 1.4 0 2.6.6 3.4 1.6.8-1 2-1.6 3.4-1.6 2.8 0 5 2.4 5 5.3 0 1.4-.5 2.6-1.6 3.9-1 1.2-2.4 2.4-4.1 3.9l-1.9 1.6c-.2.2-.5.3-.8.3Z" stroke="#252525" stroke-width="1.8" stroke-linejoin="round"/></svg></button><button data-a="toast:แชร์โปรโมชั่น" aria-label="แชร์"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19.5" fill="#fff" stroke="#E3E3E3"/><path d="M23.5 13l3.5 3.5-3.5 3.5M27 16.5h-5.5A3.5 3.5 0 0 0 18 20v3.5M22.5 24.5v.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 12.5 25v-5a2.5 2.5 0 0 1 2.5-2.5h.5" stroke="#252525" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></section>
 <!-- PUSHED PAGE + SHEET + TOAST -->
 <style>
 .push{position:absolute;inset:0;z-index:50;background:#fff;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -1848,7 +1881,7 @@ document.getElementById('phone').addEventListener('click',e=>{const t=e.target.c
  if(a==='search')return go.search();
  if(a==='cat')return specPush('504:552');
  if(a==='chip'){if(sec&&sec.id==='S-655-10060'&&window.histFilter)histFilter(t);const box=t.parentElement;[...box.children].forEach(c=>{if(c.dataset.a!=='chip')return;const on=c===t;c.style.borderColor=on?'#252525':'#e3e3e3';c.style.borderWidth=on?'1.5px':'1px';const l=c.querySelector('.t');if(l)l.style.fontWeight=on?600:500});return}
- if(a==='card'){alt++;if(cur==='503:341')return specPush(alt%2?'926:1027':'926:1069');if(cur==='503:16203')return specPush('927:1208');if(cur&&cur.startsWith('926'))return specPush(alt%2?'926:1069':'926:1027');return specPush(alt%2?'505:668':'507:883')}
+ if(a==='card'){alt++;if(cur==='503:341')return specPush(alt%2?'926:1027':'926:1069');if(cur==='503:16203')return specPush('927:1208');if(cur&&cur.startsWith('926'))return specPush(alt%2?'926:1069':'926:1027');if(window.openPromo){const cards=[...sec.querySelectorAll('[data-a=card]')];return openPromo(Math.max(0,cards.indexOf(t)))}return specPush(alt%2?'505:668':'507:883')}
  if(a==='qr'&&window.memberQR)return memberQR();
  if(a==='redeem'&&window.openRedeem)return openRedeem(t);
  if(a==='fav'){const on=!t.classList.contains('faved');t.classList.toggle('faved',on);const p=t.querySelector('.hpath');if(p){p.setAttribute('fill',on?'#BB0000':'none');p.setAttribute('stroke',on?'#BB0000':'#252525')}return toast(on?'เพิ่มในคูปองที่ถูกใจแล้ว':'นำออกจากคูปองที่ถูกใจแล้ว')}
@@ -2020,6 +2053,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
  sc.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
  new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;acc=0;dir=0;shown=true;bar.classList.add('show');fh.classList.remove('hide')}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
 })();
+
+/* real promotions from mcardmall.com (snapshot) -> data-driven promotion detail */
+const PROMOS=[{"id": "8504", "title": "12.12 Shopping Fest / M Card", "period": "ศ. 11 ธ.ค. 69 - อา. 13 ธ.ค. 69", "cat": "ช้อปปิ้ง", "img": "https://media-mapps.mcardmall.com/items/8504/381fd089a2868d7a952f324c6e2b02188d20b3af.png", "branches": ["The Mall Lifestore ทุกสาขา", "เอ็มโพเรียม", "เอ็มควอเทียร์", "เอ็มสเฟียร์", "พารากอน ดีพาร์ทเม้นท์สโตร์"], "summary": "สมาชิก M Card และบัตรเครดิตที่ร่วมรายการ ช้อปครบตามยอดรับ M Point เพิ่ม สิทธิ์มีจำนวนจำกัด", "details": ["ช้อปในห้างรับคะแนนสะสมรวมสูงสุด 12 เท่า", "สมาชิก M Card ช้อปครบ 1,200 บาทต่อใบเสร็จ รับ M Point 6 เท่า", "บัตรเครดิต Bangkok Bank M Visa ช้อปครบ 1,200 บาท รับ M Point 6 เท่า", "บัตรเครดิต UOB ช้อปครบ 1,200 บาท รับ M Point เพิ่ม 5 เท่า", "บัตร M Visa รับ M Point ไม่เกิน 288 แต้ม และบัตร UOB ไม่เกิน 240 แต้ม", "สิทธิ์จำกัดรวม 3,000 สิทธิ์ทุกสาขาตลอดรายการ", "ตรวจสอบเงื่อนไขเพิ่มเติมที่จุดขาย"]}, {"id": "8439", "title": "The Mall Lifestore The Great Happy New Year - Happiness Headquarters", "period": "4 ธ.ค. 69 - 5 ม.ค. 70", "cat": "กิจกรรม", "img": "https://media-mapps.mcardmall.com/items/8439/c0be4ed5830978c84e2fec326e97924ea0f2874c.png", "branches": ["เดอะมอลล์ไลฟ์สโตร์ บางกะปิ", "บางแค", "ท่าพระ", "งามวงศ์วาน"], "summary": "งานฉลองส่งท้ายปีที่เดอะมอลล์ไลฟ์สโตร์ ตกแต่งธีม MR. MEN LITTLE MISS พร้อมกิจกรรมและการแสดง เวลาต่างกันในแต่ละสาขา", "details": ["ตกแต่งทั้งศูนย์ฯ พร้อมต้นคริสต์มาสยักษ์สูงกว่า 15 เมตร", "พื้นที่ Happiness Headquarters มีกิจกรรมแสง สี เสียงแบบมีส่วนร่วม", "สะสม Mission Stamp ครบ 6 จุด รับสิทธิ์ลุ้นวงล้อ Lucky Wheel", "Workshop และห่อของขวัญลาย Limited Edition เมื่อช้อปครบ 300 บาท", "มินิคอนเสิร์ตและ Meet & Greet ตามวันที่กำหนดแต่ละสาขา", "ไม่มีใบเสร็จ ซื้อบัตรผ่านประตู 250 บาท (ไม่รวม Workshop และ Lucky Wheel)"]}, {"id": "8488", "title": "BIG THANKS BIG BONUS", "period": "พฤ. 10 ธ.ค. 69 - พฤ. 24 ธ.ค. 69", "cat": "ช้อปปิ้ง", "img": "https://media-mapps.mcardmall.com/items/8488/0252fb915301a622b06c36c37739dd385ec6c618.jpg", "branches": ["เดอะมอลล์ไลฟ์สโตร์ งามวงศ์วาน"], "summary": "แสดงแอป M Card รับคูปองเงินสดรวมสูงสุด 800 บาท ที่เดอะมอลล์ไลฟ์สโตร์ งามวงศ์วาน วันที่ 10 และ 24 ธ.ค. 69", "details": ["แจกคูปองที่จุดแลกของสมนาคุณ ชั้น 1 รอบ 10:30 และ 15:00 น.", "คูปอง 500 บาท สำหรับ 150 ท่านแรกต่อรอบ ใช้กับแฟชั่น สปอร์ต บิวตี้ ขั้นต่ำ 1,000 บาท", "คูปอง 100 บาท 3 ใบ ใช้กับร้านอาหารและไลฟ์สไตล์ ขั้นต่ำ 200 บาทต่อใบเสร็จ", "จำกัด 1 สิทธิ์ต่อหมายเลข M Card ต่อวัน", "แสดง M Card Application เพื่อรับบัตรคิว", "คูปองใช้ได้เฉพาะวันจัดกิจกรรม แลกเป็นเงินสดไม่ได้"]}, {"id": "8331", "title": "THE MALL LIFESTORE THE GREAT HAPPY NEW YEAR", "period": "6 พ.ย. 69 - 10 ม.ค. 70", "cat": "ช้อปปิ้ง", "img": "https://media-mapps.mcardmall.com/items/8331/6198d6a269761f1d3aa4a38e0ecdb63446358483.jpg", "branches": ["เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา", "บางกะปิ", "ท่าพระ", "งามวงศ์วาน", "บางแค", "โคราช"], "summary": "สะสมใบเสร็จที่เดอะมอลล์ไลฟ์สโตร์ ลุ้นรางวัลใหญ่ และรับของสมนาคุณ คูปอง หรือส่วนลดเงินสด", "details": ["ใบเสร็จทุก 1,000 บาท ลุ้นรางวัลรวมกว่า 4.98 ล้านบาท ลงทะเบียนผ่านแอป M Card", "รางวัลรถยนต์ TOYOTA Land Cruiser FJ 2 คัน", "กระเป๋าเดินทาง MR. MEN LITTLE MISS 25 นิ้ว 300 รางวัล", "ช้อปครบ 4,000 บาท รับ Notebook Bag", "ช้อปครบ 8,000 บาท รับ Sporty Duffle Bag", "ช้อปครบ 5,000 บาท ด้วยบัตรเครดิตที่ร่วมรายการ รับ Cash Coupon สูงสุด 800 บาท"]}, {"id": "m-travel-7714", "title": "[BicCamera] สมาชิก M Card และ Bangkok Bank M Visa ช้อปที่ญี่ปุ่น รับส่วนลดสูงสุด 7%* + คืนภาษีสูงสุด 10%*", "period": "23 มี.ค. 69 - 31 ส.ค. 70", "cat": "ท่องเที่ยว", "img": "https://media-mapps.mcardmall.com/items/7714/7efc2a835f2d1376065f6f3989686ea56bb2a2f2.png", "branches": ["BicCamera ทุกสาขาในประเทศญี่ปุ่น"], "summary": "รับคูปองผ่านแอป M Card แล้วแสดงที่แคชเชียร์ BicCamera ในญี่ปุ่น รับส่วนลดและคืนภาษีตามเงื่อนไข", "details": ["ยอดซื้อขั้นต่ำ 5,500 เยนขึ้นไป", "กล้อง นาฬิกา ของเล่น ลด 7% / ยา เครื่องสำอาง ของใช้ ลด 5%", "บันทึกภาพหรือพิมพ์คูปอง เพื่อแสดงที่แคชเชียร์", "ขอคืนภาษีได้ที่สนามบินขาออก", "ใช้กับสินค้าปลอดภาษีเท่านั้น ไม่รวม Apple, Seiko, DJI, Meta Quest และสินค้า Outlet", "ใช้ร่วมกับแคมเปญหรือคูปองอื่นไม่ได้"]}];
+window.openPromo=(i)=>{const p=PROMOS[i%PROMOS.length];const $=q=>document.getElementById(q);
+ const im=$('pmImg');im.src=p.img;im.alt='';$('pmTitle').textContent=p.title;$('pmSum').textContent=p.summary;$('pmCat').textContent=p.cat;$('pmCat2').textContent=p.cat;
+ $('pmPeriod').textContent=p.period;$('pmBranch').textContent=p.branches.join(', ');$('pmDet').innerHTML=p.details.map(d=>'<li>'+d.replace(/</g,'&lt;')+'</li>').join('');
+ $('pmSrc').textContent='ข้อมูลจาก mcardmall.com/th/promotions/'+p.id;
+ const f=document.querySelector('#S-promo [data-a=fav]');f.classList.remove('faved');const hp=f.querySelector('.hpath');hp.setAttribute('fill','none');hp.setAttribute('stroke','#252525');
+ const sec=document.getElementById('S-promo');sec.querySelector('.xsc').scrollTop=0;sec.querySelector('.ph').classList.remove('hide');specPush('promo')};
+(function(){const sec=document.getElementById('S-promo');const sc=sec.querySelector('.xsc'),ph=sec.querySelector('.ph');let last=0,acc=0,dir=0,tk=false;
+ sc.addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=sc.scrollTop,dy=y-last;last=y;if(y<80){ph.classList.remove('hide');acc=0;return}const d=Math.sign(dy);if(!d)return;if(d!==dir){dir=d;acc=0}acc+=Math.abs(dy);if(acc>=28)ph.classList.toggle('hide',dir>0)})},{passive:true});})();
 </script>
 </body>
 </html>
