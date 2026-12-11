@@ -1888,6 +1888,7 @@ let alt=0;
 document.getElementById('phone').addEventListener('click',e=>{const t=e.target.closest('.spec [data-a]');if(!t)return;e.stopPropagation();
  const a=t.dataset.a,cur=specTop(),sec=t.closest('.spec');
  if(a==='back')return specBack();
+ if((a==='cat'||a==='p:7825:23281'||a==='p:504:552')&&window.setCatTitle)setCatTitle(a==='cat'?'504:552':a.slice(2),t.textContent);
  if(a.startsWith('p:'))return specPush(a.slice(2));
  if(a.startsWith('r:'))return specReplace(a.slice(2));
  if(a.startsWith('tab:')){specClose();return setTab(a.slice(4))}
@@ -2106,6 +2107,15 @@ document.querySelectorAll('.spec').forEach(sec=>{
  draw();
  box.addEventListener('click',e=>{const b=e.target.closest('[data-bs],[data-br]');if(!b)return;e.stopPropagation();if(b.dataset.bs!==undefined){cur=+b.dataset.bs;draw()}else window.pushPage(b.dataset.br,window.stubPage(b.dataset.br))},true);
 });
+
+/* category pages: header title follows the chip / tab that opened them */
+window.setCatTitle=(id,label)=>{const sec=document.getElementById('S-'+id.replace(':','-'));if(!sec)return;
+ const tt=sec.querySelector('.fh [data-cattitle]')||[...sec.querySelectorAll('.fh .t')].find(x=>x.textContent.trim()==='อาหารและเครื่องดื่ม');if(!tt)return;
+ if(!tt.dataset.cattitle){tt.dataset.cattitle=tt.textContent.trim();tt.style.whiteSpace='nowrap';tt.style.overflow='hidden';tt.style.textOverflow='ellipsis';tt.style.width='auto';tt.style.maxWidth='230px'}
+ const lab=(label||'').replace(/\s+/g,' ').trim();tt.textContent=lab&&lab.length<=40?lab:tt.dataset.cattitle;
+ // keep the chevron right after the text
+ const chev=tt.parentElement&&[...tt.parentElement.children].find(c=>c!==tt&&c.querySelector&&c.querySelector('svg')&&parseFloat(c.style.width)<=24);
+ if(chev){const place=()=>{if(tt.offsetWidth)chev.style.left=(tt.offsetLeft+tt.offsetWidth+4)+'px'};setTimeout(place,0);setTimeout(place,60);setTimeout(place,320)}};
 </script>
 </body>
 </html>
