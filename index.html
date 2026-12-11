@@ -78,9 +78,10 @@ html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden
 </style>
 <style>
 /* QR sheet opens full height (just below the status bar) */
-#qrs .qsh{height:calc(100% - var(--topcut,0px) - max(env(safe-area-inset-top),16px))!important;max-height:none!important;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom),24px);box-sizing:border-box}
-#qrs .qsh .qbox{flex:1;min-height:172px;margin-top:0;flex-direction:column;gap:20px;padding-bottom:40px}
+#qrs .qsh{padding-bottom:max(env(safe-area-inset-bottom),20px)}
+#qrs .qsh .qbox{height:auto;flex-direction:column;gap:16px;margin-top:0;padding:24px 0 4px}
 #qrs .qsh .ins{margin:0 16px}
+#qrs .qsh [data-p]:not([hidden]){min-height:156px;display:flex;align-items:center}
 </style>
 <style>
 #sbcover{display:none}
