@@ -2397,10 +2397,10 @@ document.getElementById('phone').addEventListener('click',e=>{const b=e.target.c
  if(d.bn){const p=promos.find(p=>p.big===d.bn);return push('โปรโมชัน',`<img src="${S(d.bn)}" alt="" style="width:100%;border-radius:12px;margin-bottom:16px">${p?`<h2 style="font-size:18px;line-height:1.4;margin:0 0 8px">${p.t}</h2><p style="color:var(--mute)">${p.d}</p>`:stub('รายละเอียดแบนเนอร์')}`)}
  if(b.id==='heroHot')return hero.i===0?go.scan():push('Fan meet exclusive',`<img src="${S('pc1')}" alt="" style="width:100%;border-radius:12px;margin-bottom:16px"><h2 style="font-size:18px;line-height:1.4">${promos[0].t}</h2><button class="btn" data-toast="รับสิทธิ์เรียบร้อย">รับสิทธิ์</button>`);
  if(b.id==='snap'){b.disabled=true;b.textContent='กำลังตรวจสอบใบเสร็จ…';return setTimeout(()=>{setPoints(points+120);pop();toast('ได้รับ +120 M Point')},1200)}
- if(d.toast)return toast(d.toast)});
+ if(d.toast){if(window.NAVSTUB&&NAVSTUB[d.toast]){const x=NAVSTUB[d.toast];return push(x,stub(x))}return toast(d.toast)}});
 
 /* ---------- spec screens (Figma UI spec) ---------- */
-const SPEC={stack:[]};
+window.NAVSTUB={"แคมเปญรีวอร์ด": "แคมเปญรีวอร์ด", "เงื่อนไขการใช้คูปอง": "เงื่อนไขการใช้คูปอง", "บัตรกิฟการ์ด": "บัตรกิฟการ์ด", "ค้นหารีวอร์ด": "ค้นหารีวอร์ด", "Chat with AI": "Chat with AI", "โอนคะแนน": "โอนคะแนน", "แลกเงินสด": "แลกเงินสด", "แลกรีวอร์ด": "แลกรีวอร์ด", "แนะนำการใช้งานแอปพลิเคชัน": "แนะนำการใช้งานแอปพลิเคชัน", "เลือกแขวง/ตำบล": "เลือกแขวง/ตำบล", "เลือกอำเภอ": "เลือกอำเภอ", "เลือกอาชีพ": "เลือกอาชีพ", "เลือกจำนวนบุตร": "เลือกจำนวนบุตร", "เลือกจังหวัด": "เลือกจังหวัด", "เพิ่มชั่วโมงจอดรถ": "เพิ่มชั่วโมงจอดรถ", "เปลี่ยนรหัสผ่าน": "เปลี่ยนรหัสผ่าน", "เชื่อมต่อ line connect": "เชื่อมต่อ line connect", "สิทธิ์มากมายกับ M Card": "สิทธิ์มากมายกับ M Card", "รับ M Point x2 ที่ Gourmet Market": "รับ M Point x2 ที่ Gourmet Market", "ระดับ M Power ของคุณ": "ระดับ M Power ของคุณ", "มิชชันที่เข้าร่วม": "มิชชันที่เข้าร่วม", "ของที่ได้รับ": "ของที่ได้รับ", "ส่งคำขอลบบัญชีแล้ว": "ลบบัญชี", "เปิดข้อความ": "ข้อความ"};const SPEC={stack:[]};
 const sEl=id=>document.getElementById('S-'+id.replace(':','-'));
 document.querySelectorAll('.spec .stb').forEach(b=>b.innerHTML=$('#sb').innerHTML);
 document.querySelectorAll('.spec').forEach(sec=>{const sc=sec.querySelector('.xsc'),stb=sec.querySelector('.stb');const fixed=!!sec.querySelector('.fh');if(fixed)stb.classList.add('solid');
@@ -2419,6 +2419,8 @@ let alt=0;
 document.getElementById('phone').addEventListener('click',e=>{const t=e.target.closest('.spec [data-a]');if(!t)return;e.stopPropagation();
  const a=t.dataset.a,cur=specTop(),sec=t.closest('.spec');
  if(a==='back')return specBack();
+ if(a.startsWith('toast:')&&NAVSTUB[a.slice(6)]){const x=NAVSTUB[a.slice(6)];return push(x,stub(x))}
+ if(a==='btn'&&!t.textContent.trim()){if(!t.querySelector('svg'))return;if((t.style.left==='329px'&&t.style.top==='8px')||(sec&&/^S-655-100(18|39)$/.test(sec.id)))return specPush('9623:45863')}
  if((a==='cat'||a==='p:7825:23281'||a==='p:504:552')&&window.setCatTitle)setCatTitle(a==='cat'?'504:552':a.slice(2),t.textContent);
  if(a.startsWith('pfpin:')){window._pfNext=a.slice(6);window._pin='';sEl('2392:16635').querySelectorAll('.pdot').forEach(x=>x.classList.remove('on'));return specPush('2392:16635')}
  if(a.startsWith('pin:')){let v=window._pin||'';const k=a.slice(4);if(k==='del')v=v.slice(0,-1);else if(v.length<6)v+=k;window._pin=v;sec.querySelectorAll('.pdot').forEach((x,i)=>x.classList.toggle('on',i<v.length));if(v.length===6){setTimeout(()=>{window._pin='';sec.querySelectorAll('.pdot').forEach(x=>x.classList.remove('on'));specReplace(window._pfNext||'7065:18297')},250)}return}
