@@ -1785,6 +1785,7 @@ let bset=0;
 const drawBrands=()=>{$('#tabs').innerHTML=brandSets.map((s,i)=>`<button class="tab ${i===bset?'on':''}" data-bs="${i}">${s.n}</button>`).join('');
  $('#brs').innerHTML=brandSets[bset].b.map(b=>`<button class="br pr" data-br="${b[0].replace('<br>',' ')}"><span class="lg ${/_[dbc][123]$/.test(b[1])?'nb':''}"><img src="${S(b[1])}" alt=""></span>${b[0]}</button>`).join('');$('#brs').scrollLeft=0};
 drawRewards();drawBrands();
+window.brandSets=brandSets;window.Simg=x=>S(x);window.pushPage=(a,b)=>push(a,b);window.stubPage=t=>stub(t);window.goAll={brands:()=>go.brands()};
 $('#inbox').innerHTML=[['รีวอร์ดต้อนรับผู้ใช้ใหม่รอคุณอยู่','วันนี้'],['M Point ของคุณจะหมดอายุใน 30 วัน','เมื่อวาน'],['NUNEW FAN MEET EXCLUSIVE เปิดรับสิทธิ์แล้ว','2 วันก่อน']].map(m=>`<button data-toast="เปิดข้อความ"><span class="grow"><b style="font-weight:600">${m[0]}</b><br><small style="color:var(--mute)">${m[1]}</small></span></button>`).join('');
 $('#me').innerHTML=['ข้อมูลส่วนตัว','บัตรของฉัน','ประวัติการใช้คะแนน','การตั้งค่า','ออกจากระบบ'].map(t=>`<button data-go="${t==='บัตรของฉัน'?'card':t==='ประวัติการใช้คะแนน'?'points':''}" data-t="${t}"><span class="grow">${t}</span>›</button>`).join('');
 
@@ -1896,6 +1897,7 @@ document.getElementById('phone').addEventListener('click',e=>{const t=e.target.c
  if(a==='card'){alt++;if(cur==='503:341')return specPush(alt%2?'926:1027':'926:1069');if(cur==='503:16203')return specPush('927:1208');if(cur&&cur.startsWith('926'))return specPush(alt%2?'926:1069':'926:1027');if(window.openPromo){const cards=[...sec.querySelectorAll('[data-a=card]')];return openPromo(Math.max(0,cards.indexOf(t)))}return specPush(alt%2?'505:668':'507:883')}
  if(a==='qr'&&window.memberQR)return memberQR();
  if(a==='redeem'&&window.openRedeem)return openRedeem(t);
+ if(a==='brandsall')return (window.goAll||go).brands();
  if(a==='fav'){const on=!t.classList.contains('faved');t.classList.toggle('faved',on);const p=t.querySelector('.hpath');if(p){p.setAttribute('fill',on?'#BB0000':'none');p.setAttribute('stroke',on?'#BB0000':'#252525')}return toast(on?'เพิ่มในคูปองที่ถูกใจแล้ว':'นำออกจากคูปองที่ถูกใจแล้ว')}
  if(a.startsWith('toast:'))return toast(a.slice(6));
  if(a==='coupon')return toast('เปิดคูปอง: แสดงบาร์โค้ดที่จุดชำระเงิน');
@@ -2087,6 +2089,22 @@ window.openPromo=(i)=>{const p=PROMOS[i%PROMOS.length];const $=q=>document.getEl
   const col=[...inner.children].find(c=>c.querySelector(':scope > .t'));if(!col)return;
   Object.assign(col.style,{position:'relative',left:'0',top:'0',marginLeft:'64px',width:'297px',height:'auto',display:'flex',flexDirection:'column',gap:'8px'});
   col.querySelectorAll(':scope > .t').forEach(t=>Object.assign(t.style,{position:'static',height:'auto',width:'auto',alignSelf:'stretch',textAlign:'left'}));});
+});
+
+/* "แผนกและแบรนด์ชั้นนำ" behaves the same everywhere as on Home: chips switch the set, logos open the brand page, arrow opens all brands */
+document.querySelectorAll('.spec').forEach(sec=>{
+ const title=[...sec.querySelectorAll('.t')].find(t=>t.textContent.trim()==='แผนกและแบรนด์ชั้นนำ');if(!title)return;
+ let box=title.parentElement;while(box&&box!==sec&&!(parseFloat(box.style.height)>=180&&parseFloat(box.style.width)>=360))box=box.parentElement;if(!box||box===sec)return;
+ const header=[...box.children].find(c=>c.contains(title));
+ [...box.children].forEach(c=>{if(c!==header)c.style.display='none'});
+ const arrow=header&&[...header.querySelectorAll('[data-a]')].pop();if(arrow)arrow.dataset.a='brandsall';
+ const tabs=document.createElement('div');tabs.className='hs tabs';Object.assign(tabs.style,{position:'absolute',left:'0',top:'44px',width:'393px',margin:'0',padding:'0 16px',boxSizing:'border-box'});
+ const brs=document.createElement('div');brs.className='hs brs';Object.assign(brs.style,{position:'absolute',left:'0',top:'96px',width:'393px',margin:'0',padding:'0 16px',boxSizing:'border-box'});
+ box.appendChild(tabs);box.appendChild(brs);let cur=0;
+ const draw=()=>{tabs.innerHTML=window.brandSets.map((s,i)=>`<button class="tab ${i===cur?'on':''}" data-bs="${i}">${s.n}</button>`).join('');
+  brs.innerHTML=window.brandSets[cur].b.map(b=>`<button class="br pr" data-br="${b[0].replace('<br>',' ')}"><span class="lg ${/_[dbc][123]$/.test(b[1])?'nb':''}"><img src="${window.Simg(b[1])}" alt=""></span>${b[0]}</button>`).join('');brs.scrollLeft=0};
+ draw();
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-bs],[data-br]');if(!b)return;e.stopPropagation();if(b.dataset.bs!==undefined){cur=+b.dataset.bs;draw()}else window.pushPage(b.dataset.br,window.stubPage(b.dataset.br))},true);
 });
 </script>
 </body>
