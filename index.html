@@ -3017,7 +3017,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];
 })();
 
 /* transfer flow: sticky bottom buttons like the coupon detail (hide on scroll down, show on scroll up, in-flow copy at the end) */
-(function(){['ptin','ptout','ptoutaa','ptoutrop','ptamt','ptrev','ptok'].forEach(id=>{const sec=document.getElementById('S-'+id);if(!sec)return;
+(function(){['ptamt','ptrev','ptok'].forEach(id=>{const sec=document.getElementById('S-'+id);if(!sec)return;
  const sc=sec.querySelector('.xsc');const btns=[...sec.querySelectorAll('.xcv [data-a="ptx:next"],.xcv [data-a="ptx:review"],.xcv [data-a="ptx:confirm"],.xcv [data-a="ptx:home"],.xcv [data-a="ptx:app"]')];if(!btns.length)return;
  const absTop=e=>{let t=0;while(e&&!e.classList.contains('xcv')){t+=parseFloat(e.style.top)||0;e=e.parentElement}return t};const btn=btns.sort((x,y)=>absTop(y)-absTop(x))[0],inflow=btn.parentElement;
  const bar=document.createElement('div');bar.className='ptbar';const cl=inflow.cloneNode(true);cl.style.height=inflow.style.height;bar.appendChild(cl);sec.appendChild(bar);
