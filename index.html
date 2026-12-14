@@ -2669,7 +2669,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)){
+ window.BUILD='1797240443';
+(function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
+ async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
  }
 })();
