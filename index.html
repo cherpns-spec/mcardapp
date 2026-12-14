@@ -2298,12 +2298,10 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 #ptSheet .psf{padding:16px 32px 34px;flex:none}
 #ptSheet .psf button{width:100%;height:47px;border:0;border-radius:999px;background:#bb0000;color:#fff;font:600 14px/23px 'IBM Plex Sans Thai',sans-serif}
 #ptSheet .psf button:disabled{background:#e3e3e3;color:#a2a2a2}
-.ptx [data-tk~=okmark].go{animation:ptpop .5s cubic-bezier(.2,.8,.2,1.25) both}
-.ptx [data-tk~=okmark].go path{stroke-dasharray:22;stroke-dashoffset:22;animation:ptdraw .35s ease-out .4s forwards}
-@keyframes ptpop{0%{transform:scale(0)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.ptx [data-tk~=okmark]{perspective:300px}
+.ptst{position:absolute;inset:0;transform-style:preserve-3d}.ptf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ptf img{width:100%;height:100%;display:block}.ptb{transform:rotateY(180deg)}
+.ptsp{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#e8b54a;pointer-events:none;opacity:0}
 @keyframes ptdraw{to{stroke-dashoffset:0}}
-.ptcf{position:absolute;top:-14px;width:7px;height:11px;border-radius:1px;pointer-events:none;z-index:9;animation:ptfall var(--d,1.6s) ease-in var(--w,0s) forwards;opacity:0}
-@keyframes ptfall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x,0),900px) rotate(var(--r,540deg))}}
 #ptSheet.view .psc,#ptSheet.view .psf{display:none}#ptSheet.view .psb{padding-bottom:34px}
 .ptx input{border:0;outline:0;background:transparent;font-family:'IBM Plex Sans Thai',sans-serif;color:#252525;padding:0;width:100%}
 .ptx input::placeholder{color:#a2a2a2}
@@ -2959,11 +2957,14 @@ function doConfirm(){const o=PTBAL;upBal(o,o-cur.amt);specReplace('ptok');fillSl
  setT(q('ptok','dt'),d.getDate()+' '+M[d.getMonth()]+' '+String((d.getFullYear()+543)%100).padStart(2,'0')+'  '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' น.');
  setT(q('ptok','ref'),'AFO'+String(Math.floor(Math.random()*1e10)).padStart(10,'0'));
  const b=q('ptok','banner');b.classList.remove('show');
- const mk=q('ptok','okmark');mk.classList.remove('go');let pe=mk.parentElement;for(let i=0;i<2&&pe;i++){pe.style.overflow='visible';pe=pe.parentElement}void mk.offsetWidth;mk.classList.add('go');
- const xc=sec('ptok').querySelector('.xcv');xc.querySelectorAll('.ptcf').forEach(e=>e.remove());
- const C=['#bb0000','#ffffff','#e8b54a','#bb0000','#f2d27c','#ff6b6b'];
- setTimeout(()=>{for(let i=0;i<48;i++){const d=document.createElement('i');d.className='ptcf';d.style.left=(Math.random()*393)+'px';d.style.background=C[i%C.length];if(C[i%C.length]==='#ffffff')d.style.boxShadow='0 0 0 1px #e3e3e3';d.style.setProperty('--d',(1.4+Math.random()*1)+'s');d.style.setProperty('--w',(Math.random()*.5)+'s');d.style.setProperty('--x',((Math.random()-.5)*120)+'px');d.style.setProperty('--r',((Math.random()>.5?1:-1)*(360+Math.random()*360))+'deg');xc.appendChild(d)}setTimeout(()=>xc.querySelectorAll('.ptcf').forEach(e=>e.remove()),3200)},350);
- setTimeout(()=>b.classList.add('show'),1100)}
+ const mk=q('ptok','okmark');let pe=mk.parentElement;for(let i=0;i<2&&pe;i++){pe.style.overflow='visible';pe=pe.parentElement}
+ if(!mk._svg){mk._svg=mk.innerHTML;mk.innerHTML='<div class="ptst"><div class="ptf"><img src="s/mcoin.png" alt=""></div><div class="ptf ptb">'+mk._svg+'</div></div>'}
+ (mk._an||[]).forEach(a=>a.cancel());mk.querySelectorAll('.ptsp').forEach(e=>e.remove());mk._an=[];
+ const stg=mk.querySelector('.ptst'),pth=mk.querySelector('.ptb path');pth.style.animation='none';void pth.offsetWidth;pth.style.strokeDasharray='22';pth.style.strokeDashoffset='22';
+ mk._an.push(stg.animate([{transform:'scale(0) rotateY(0deg)'},{transform:'scale(1.1) rotateY(180deg)',offset:.15},{transform:'scale(1) rotateY(1260deg)'}],{duration:2000,easing:'cubic-bezier(.15,.6,.25,1)',fill:'forwards'}));
+ setTimeout(()=>{for(let i=0;i<10;i++){const e=document.createElement('i');e.className='ptsp';mk.appendChild(e);const a=i/10*Math.PI*2,r=30+Math.random()*8;mk._an.push(e.animate([{opacity:1,transform:'translate(-2.5px,-2.5px) scale(1)'},{opacity:0,transform:`translate(${Math.cos(a)*r-2.5}px,${Math.sin(a)*r-2.5}px) scale(.4)`}],{duration:600,easing:'ease-out',fill:'forwards'}))}},1750);
+ pth.style.animation='ptdraw .35s ease-out 1.9s forwards';
+ setTimeout(()=>b.classList.add('show'),2400)}
 window.ptx=(a,t)=>{const p=PX[cur.k];
  if(a.startsWith('go:')){cur.k=a.slice(3);cur.aaid='';cur.note='';if(consent[cur.k])return openOut(false);return openSheet('accept')}
  if(a==='in')return openIn();if(a==='out')return openOut(true);
