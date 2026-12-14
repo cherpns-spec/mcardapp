@@ -2944,7 +2944,14 @@ function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(i
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>cur.note=ev.target.value)}
  n.querySelector('input').value=cur.note;cur.amt=Math.min(p.m,PTBAL)>=p.m?p.m:0;drawAmt()}
 function acc(){return PX[cur.k].acc==='aa'?['AirAsia Member ID',cur.aaid]:['หมายเลขบัตรประชาชน','1 ••••• •••••• 82 0']}
-function fillSlip(id){const p=PX[cur.k],r=Math.floor(cur.amt/p.m)*p.p,[l,v]=acc();logo(id);setT(q(id,'accl'),l);setT(q(id,'accv'),v);setT(q(id,'vm'),f(cur.amt)+' M Point');setT(q(id,'vpl'),'จำนวน '+p.u+' ที่ได้รับ');setT(q(id,'vp'),f(r)+' '+p.u)}
+function fillSlip(id){const p=PX[cur.k],r=Math.floor(cur.amt/p.m)*p.p,[l,v]=acc();logo(id);setT(q(id,'accl'),l);setT(q(id,'accv'),v);setT(q(id,'vm'),f(cur.amt)+' M Point');setT(q(id,'vpl'),'จำนวน '+p.u+' ที่ได้รับ');setT(q(id,'vp'),f(r)+' '+p.u);noteRow(id)}
+function noteRow(id){const sc=sec(id);sc.querySelectorAll('.ptnote').forEach(e=>e.remove());(sc._grown||[]).forEach(([e,h])=>e.style.height=h);(sc._shift||[]).forEach(([e,t])=>e.style.top=t);sc._grown=[];sc._shift=[];
+ const note=(cur.note||'').trim();if(!note)return;
+ const last=q(id,id==='ptok'?'ref':'vp'),row=last.parentElement;const nr=row.cloneNode(true);nr.classList.add('ptnote');nr.querySelectorAll('[data-tk]').forEach(e=>e.removeAttribute('data-tk'));
+ nr.style.top=(row.offsetTop+34)+'px';row.after(nr);const [lb,vl]=nr.children;lb.textContent='บันทึก';lb.style.width='auto';
+ vl.textContent=note;vl.style.cssText+=';width:auto;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';vl.style.left=(nr.offsetWidth-vl.offsetWidth)+'px';
+ let e=row.parentElement;while(e&&!e.classList.contains('xcv')){sc._grown.push([e,e.style.height]);e.style.height=(e.offsetHeight+34)+'px';e=e.parentElement}
+ const b=q(id,'banner');if(b&&id==='ptok'){sc._shift.push([b,b.style.top]);b.style.top=(b.offsetTop+34)+'px'}}
 function upBal(o,n){window.PTBAL=n;try{window.setPoints&&setPoints(n)}catch(e){}
  document.querySelectorAll('.spec .t').forEach(t=>{if(t.children.length)return;const s=t.textContent;if(s.trim()===f(o))t.textContent=s.replace(f(o),f(n));else if((s.includes('คิดเป็นเงิน')||s.trim()===f(Math.round(o/8)))&&s.includes(f(Math.round(o/8))))t.textContent=s.replace(f(Math.round(o/8)),f(Math.round(n/8)))})}
 function doConfirm(){const o=PTBAL;upBal(o,o-cur.amt);specReplace('ptok');fillSlip('ptok');
