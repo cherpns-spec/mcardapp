@@ -2953,7 +2953,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];
  if(a==='dec'){cur.amt=Math.max(0,(Math.ceil(cur.amt/p.m)-1)*p.m);return drawAmt()}
  if(a==='inc'){cur.amt=(Math.floor(cur.amt/p.m)+1)*p.m;return drawAmt()}
  if(a==='pill'){const v=+t.dataset.v;if(v>PTBAL)return;cur.amt=v;return drawAmt()}
- if(a==='review'){if(!cur.amt)return toast('กรุณาระบุจำนวน M Point');if(errOf(cur.amt))return;specPush('ptrev');return fillSlip('ptrev')}
+ if(a==='review'){if(!cur.amt||errOf(cur.amt))return toast('ระบุ M Point ให้ถูกต้อง');specPush('ptrev');return fillSlip('ptrev')}
  if(a==='confirm')return doConfirm();
  if(a==='home'){specClose();return setTab('home')}};
 })();
