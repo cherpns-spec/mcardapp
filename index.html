@@ -2902,8 +2902,8 @@ const q=(id,k)=>sec(id).querySelector('[data-tk~="'+k+'"]');
 const qa=(id,k)=>[...sec(id).querySelectorAll('[data-tk~="'+k+'"]')];
 function setT(el,txt){if(!el)return;const tk=el.dataset.tk.split(' ');if(!el._o)el._o={l:el.offsetLeft,w:el.offsetWidth};el.textContent=txt;el.style.width='auto';if(el.parentElement)el.parentElement.style.overflow='visible';el.style.overflow='visible';el.style.whiteSpace='nowrap';const w=el.offsetWidth,o=el._o;if(tk.includes('R'))el.style.left=(o.l+o.w-w)+'px';else if(tk.includes('C'))el.style.left=(o.l+o.w/2-w/2)+'px'}
 function logo(id){qa(id,'plogo').forEach(e=>{const im=e.querySelector('img');if(im)im.src=PX[cur.k].logo})}
-let consent={};try{consent=JSON.parse(localStorage.getItem('ptxConsent')||'{}')}catch(e){}
-function saveC(){try{localStorage.setItem('ptxConsent',JSON.stringify(consent))}catch(e){}}
+let consent={};try{localStorage.removeItem('ptxConsent')}catch(e){}
+function saveC(){}
 let sheetMode='accept';const SH=document.getElementById('ptSheet');
 function openSheet(mode){sheetMode=mode;document.getElementById('ptCond').textContent=COND[cur.k];document.getElementById('ptCond').scrollTop=0;document.getElementById('ptChk').classList.toggle('on',mode==='view'||!!consent[cur.k]);syncOk();SH.hidden=false}
 function syncOk(){document.getElementById('ptOk').disabled=!document.getElementById('ptChk').classList.contains('on')}
