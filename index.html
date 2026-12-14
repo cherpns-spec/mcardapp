@@ -2298,6 +2298,7 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 #ptSheet .psf{padding:16px 32px 34px;flex:none}
 #ptSheet .psf button{width:100%;height:47px;border:0;border-radius:999px;background:#bb0000;color:#fff;font:600 14px/23px 'IBM Plex Sans Thai',sans-serif}
 #ptSheet .psf button:disabled{background:#e3e3e3;color:#a2a2a2}
+#ptSheet.view .psc,#ptSheet.view .psf{display:none}#ptSheet.view .psb{padding-bottom:34px}
 .ptx input{border:0;outline:0;background:transparent;font-family:'IBM Plex Sans Thai',sans-serif;color:#252525;padding:0;width:100%}
 .ptx input::placeholder{color:#a2a2a2}
 .ptx [data-tk~=amt] input{font-size:24px;font-weight:700;line-height:26px;text-align:center}
@@ -2905,7 +2906,7 @@ function logo(id){qa(id,'plogo').forEach(e=>{const im=e.querySelector('img');if(
 let consent={};try{localStorage.removeItem('ptxConsent')}catch(e){}
 function saveC(){}
 let sheetMode='accept';const SH=document.getElementById('ptSheet');
-function openSheet(mode){sheetMode=mode;document.getElementById('ptCond').textContent=COND[cur.k];document.getElementById('ptCond').scrollTop=0;document.getElementById('ptChk').classList.toggle('on',mode==='view'||!!consent[cur.k]);syncOk();SH.hidden=false}
+function openSheet(mode){sheetMode=mode;document.getElementById('ptCond').textContent=COND[cur.k];document.getElementById('ptCond').scrollTop=0;document.getElementById('ptChk').classList.toggle('on',mode==='view'||!!consent[cur.k]);syncOk();SH.classList.toggle('view',mode==='view');SH.hidden=false}
 function syncOk(){document.getElementById('ptOk').disabled=!document.getElementById('ptChk').classList.contains('on')}
 SH.addEventListener('click',e=>{e.stopPropagation();
  if(e.target.classList.contains('pss')){SH.hidden=true;return}
@@ -2930,6 +2931,7 @@ function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  const e=errOf(a),wn=q(id,'warn');wn.textContent=e;wn.hidden=!e;
  qa(id,'sh').forEach(s=>s.style.transform=e?'translateY(28px)':'');
  const rb=q(id,'rn').closest('[data-tk~=sh]');if(rb)rb.style.background=e?'#f2f2f2':'';
+ if(!e&&a)q(id,'amtbox').style.borderColor='';
  sec(id).querySelector('.xcv').style.height=(865+(e?28:0))+'px'}
 function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(id,'bal'),f(PTBAL));logo(id);
  const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input inputmode="numeric" aria-label="จำนวน M Point">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
@@ -2953,7 +2955,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];
  if(a==='dec'){cur.amt=Math.max(0,(Math.ceil(cur.amt/p.m)-1)*p.m);return drawAmt()}
  if(a==='inc'){cur.amt=(Math.floor(cur.amt/p.m)+1)*p.m;return drawAmt()}
  if(a==='pill'){const v=+t.dataset.v;if(v>PTBAL)return;cur.amt=v;return drawAmt()}
- if(a==='review'){if(!cur.amt||errOf(cur.amt))return toast('ระบุ M Point ให้ถูกต้อง');specPush('ptrev');return fillSlip('ptrev')}
+ if(a==='review'){if(!cur.amt||errOf(cur.amt)){q('ptamt','amtbox').style.borderColor='#bb0000';return toast('ระบุ M Point ให้ถูกต้อง')}specPush('ptrev');return fillSlip('ptrev')}
  if(a==='confirm')return doConfirm();
  if(a==='home'){specClose();return setTab('home')}};
 })();
