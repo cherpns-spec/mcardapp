@@ -2782,7 +2782,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797244850';
+ window.BUILD='1797245123';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3191,6 +3191,7 @@ const DB={one:[{m:'นว•••• ••••รักษ์',n:'นวร�
 const THEMES=['s/ec9435ca36.jpg','s/0bf1ddae4e.jpg','s/113a0718a5.jpg','s/a42249c095.jpg','s/1aaeace7f7.jpg','s/c6f4e29a5e.jpg'];
 const MAX=5,PMAX=10000,PMIN=100,PILLS=[100,300,500,800,1000,10000];
 const MEM=[];const st={res:[],pick:-1,to:null,amt:0,note:'',th:0};
+function btnOn(b,on){if(!b)return;b.style.background=on?'#bb0000':'#d9d9d9';b.querySelectorAll('.t').forEach(t=>{if(t._c===undefined)t._c=t.style.color;t.style.color=on?'#ffffff':t._c})}
 const ini=s=>((s||'').trim().replace(/^[เแโใไ]/,'')).charAt(0);
 /* ---------- list ---------- */
 function drawList(){const id='mlst';setT(q(id,'mcnt'),MEM.length+'/'+MAX+' คน');
@@ -3212,7 +3213,7 @@ function drawSearch(typing){const id='msrch',inp=ensureInput(),v=inp.value.trim(
  q(id,'mone').hidden=!(searched&&st.kind==='one');q(id,'mnone').hidden=!(searched&&st.kind==='none');q(id,'mmulti').hidden=!(searched&&st.kind==='multi');
  if(searched&&st.kind==='none'){const d=q(id,'mnone').querySelector('.t:last-child');}
  qa(id,'mrad').forEach((r,i)=>{r.innerHTML=i===st.pick?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x=".5" y=".5" width="23" height="23" rx="11.5" fill="#fff" stroke="#252525"/><circle cx="12" cy="12" r="7.2" fill="#252525"/></svg>':'<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x=".5" y=".5" width="23" height="23" rx="11.5" fill="#fff" stroke="#A2A2A2"/></svg>'});
- q(id,'mcf').style.background=st.pick>=0?'#bb0000':'#d9d9d9'}
+ btnOn(q(id,'mcf'),st.pick>=0)}
 function openSearch(){st.done=false;st.res=[];st.pick=-1;specPush('msrch');const inp=ensureInput();inp.value='';drawSearch(true)}
 function find(){const inp=ensureInput(),v=inp.value.replace(/\D/g,'');if(!v){toast('กรุณากรอกเบอร์โทรศัพท์หรือหมายเลข M Card');return}inp.blur();
  st.done=true;st.pick=-1;if(v==='0123456789'){st.kind='one';st.res=DB.one;st.pick=0}else if(v.startsWith('111')){st.kind='multi';st.res=DB.multi}else{st.kind='none';st.res=[]}
@@ -3224,7 +3225,7 @@ function openSheet(){const p=st.res[st.pick];if(!p){toast('กรุณาเล
  const s=SH();const t=k=>s.querySelector('[data-tk~="'+k+'"]');t('shn').textContent=p.m;t('shc').textContent='M Card  '+p.c;
  const el=t('shin');if(!el.querySelector('input')){el.style.width='329px';el.innerHTML='<input maxlength="20" placeholder="กรุณาตั้งชื่อสมาชิก">';el.querySelector('input').addEventListener('input',syncSheet)}
  el.querySelector('input').value='';t('shq').textContent='ใช้โควตา '+(MEM.length+1)+' จาก '+MAX+' คนในปี '+(new Date().getFullYear()+543);syncSheet();s.hidden=false}
-function syncSheet(){const s=SH(),v=s.querySelector('[data-tk~=shin] input').value.trim();const b=s.querySelector('[data-tk~=shbtn]');b.style.background=v?'#bb0000':'#d9d9d9';b.style.opacity=1;s.querySelector('[data-tk~=shbox]').style.borderColor=v?'#252525':''}
+function syncSheet(){const s=SH(),v=s.querySelector('[data-tk~=shin] input').value.trim();const b=s.querySelector('[data-tk~=shbtn]');btnOn(b,!!v);b.style.opacity=1;s.querySelector('[data-tk~=shbox]').style.borderColor=v?'#252525':''}
 function addGo(){const s=SH(),v=s.querySelector('[data-tk~=shin] input').value.trim();if(!v){toast('กรุณาตั้งชื่อสมาชิก');return}
  const p=st.res[st.pick];const m={nick:v,n:p.n,c:p.c};MEM.push(m);s.hidden=true;st.to=m;openAmt(true)}
 /* ---------- amount ---------- */
