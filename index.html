@@ -2310,6 +2310,13 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 #ptSheet .psf{padding:16px 32px 34px;flex:none}
 #ptSheet .psf button{width:100%;height:47px;border:0;border-radius:999px;background:#bb0000;color:#fff;font:600 14px/23px 'IBM Plex Sans Thai',sans-serif}
 #ptSheet .psf button:disabled{background:#e3e3e3;color:#a2a2a2}
+#ptFull{position:absolute;inset:0;z-index:60;font-family:'IBM Plex Sans Thai',sans-serif;color:#252525}#ptFull .pss{position:absolute;inset:0;background:rgba(37,37,37,.8);animation:fd .2s}
+#ptFull .pfp{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;animation:su .28s cubic-bezier(.2,.8,.2,1)}
+#ptFull .psh{width:30px;height:6px;border-radius:9999px;background:#d9d9d9;margin:16px auto 0}
+#ptFull .pfi{display:grid;place-items:center;margin:24px 0 12px}
+#ptFull .pft{font-weight:600;font-size:18px;line-height:28px;text-align:center;padding:0 16px}
+#ptFull .pfb{font-size:14px;line-height:22px;text-align:center;color:#5c5c5c;padding:8px 24px 0}
+#ptFull .psf{padding:24px 16px 34px}#ptFull .psf button{width:100%;height:48px;border:0;border-radius:999px;background:#bb0000;color:#fff;font:600 14px/23px 'IBM Plex Sans Thai',sans-serif}
 .ptx [data-tk~=okmark]{perspective:300px}
 .ptst{position:absolute;inset:0;transform-style:preserve-3d}.ptf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ptf img{width:100%;height:100%;display:block}.ptb{transform:rotateY(180deg)}
 .ptsp{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#e8b54a;pointer-events:none;opacity:0}
@@ -2331,7 +2338,7 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 .ptx [data-tk~=aabox].err,.ptx [data-tk~=ropidbox].err,.ptx [data-tk~=ropfnbox].err,.ptx [data-tk~=roplnbox].err{border:1px solid #bb0000!important}
 .ptx [data-tk~=ropid] input,.ptx [data-tk~=ropfn] input,.ptx [data-tk~=ropln] input{font-size:16px;height:24px}.ptx [data-tk~=ropid] input::placeholder,.ptx [data-tk~=ropfn] input::placeholder,.ptx [data-tk~=ropln] input::placeholder{color:#767676}
 </style>
-<div id="ptSheet" hidden><div class="pss"></div><div class="psp"><div class="psh"></div><div class="pst">เงื่อนไขในการโอนคะแนน</div><div class="psb" id="ptCond"></div><div class="psc" id="ptChk"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>ฉันได้อ่านและยอมรับข้อกำหนดและเงื่อนไข</span></div><div class="psf"><button id="ptOk">ยอมรับ</button></div></div></div>
+<div id="ptFull" hidden><div class="pss"></div><div class="pfp"><div class="psh"></div><div class="pfi"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#fff4e5"/><circle cx="28" cy="28" r="16" fill="none" stroke="#e08a00" stroke-width="3"/><path d="M28 20v9" stroke="#e08a00" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="35" r="2" fill="#e08a00"/></svg></div><div class="pft" id="ptFullT">เดือนนี้โอนครบแล้ว</div><div class="pfb" id="ptFullB"></div><div class="psf"><button id="ptFullOk">ตกลง</button></div></div></div><div id="ptSheet" hidden><div class="pss"></div><div class="psp"><div class="psh"></div><div class="pst">เงื่อนไขในการโอนคะแนน</div><div class="psb" id="ptCond"></div><div class="psc" id="ptChk"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>ฉันได้อ่านและยอมรับข้อกำหนดและเงื่อนไข</span></div><div class="psf"><button id="ptOk">ยอมรับ</button></div></div></div>
 
 <style>
 #S-rcp{font-family:'IBM Plex Sans Thai',sans-serif;color:#252525}
@@ -2991,6 +2998,10 @@ function doConfirm(){const o=PTBAL;USED[cur.k]=(USED[cur.k]||0)+cur.amt;try{loca
  setTimeout(()=>{for(let i=0;i<16;i++){const d=document.createElement('i');d.className='ptcf';const c=CC[i%CC.length];d.style.left=(20+Math.random()*353)+'px';d.style.background=c;if(c==='#ffffff')d.style.boxShadow='0 0 0 1px #e3e3e3';d.style.setProperty('--d',(1.6+Math.random()*.9)+'s');d.style.setProperty('--w',(Math.random()*.6)+'s');d.style.setProperty('--x',((Math.random()-.5)*80)+'px');d.style.setProperty('--r',((Math.random()>.5?1:-1)*(300+Math.random()*300))+'deg');xc.appendChild(d)}setTimeout(()=>xc.querySelectorAll('.ptcf').forEach(e=>e.remove()),3400)},1850);
  setTimeout(()=>b.classList.add('show'),2400)}
 window.ptx=(a,t)=>{const p=PX[cur.k];
+ if(a.startsWith('go:')&&(()=>{const k=a.slice(3),q=PX[k],lf=left(k),min=q.tiers?q.pills[0]:q.m;if(lf>=min)return false;
+   const d=new Date(),nm=new Date(d.getFullYear(),d.getMonth()+1,1),M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+   const nx=' โอนได้อีกครั้งตั้งแต่ 1 '+M[nm.getMonth()]+' '+(nm.getFullYear()+543);document.getElementById('ptFullB').textContent=(lf>0?'เดือนนี้คุณโอนไป '+q.n+' ได้อีก '+f(lf)+' M Point ซึ่งน้อยกว่าขั้นต่ำต่อครั้ง ('+f(min)+' M Point)':'คุณโอนคะแนนไป '+q.n+' ครบ '+f(q.max)+' M Point ของเดือนนี้แล้ว')+nx;
+   document.getElementById('ptFull').hidden=false;return true})())return;
  if(a.startsWith('go:')){cur.k=a.slice(3);cur.aaid='';cur.note='';cur.ropid=cur.ropfn=cur.ropln='';if(consent[cur.k])return openOut(false);return openSheet('accept')}
  if(a==='in')return openIn();if(a==='out')return openOut(true);
  if(a==='cond')return openSheet('view');
@@ -3020,5 +3031,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];
  new MutationObserver(()=>{if(!sec.hidden){sc.scrollTop=0;last=0;acc=0;dir=0;requestAnimationFrame(()=>requestAnimationFrame(frame))}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
  window.addEventListener('resize',()=>requestAnimationFrame(frame));
 });})();
+
+(function(){const F=document.getElementById('ptFull');if(!F)return;F.addEventListener('click',e=>{e.stopPropagation();if(e.target.classList.contains('pss')||e.target.closest('#ptFullOk'))F.hidden=true},true);if(window.addSwipe)addSwipe(()=>F.hidden?null:F.querySelector('.pfp'),()=>{F.hidden=true})})();
 </script></body>
 </html>
