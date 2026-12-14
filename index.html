@@ -2913,7 +2913,7 @@ const COND={"pointx": "1. โอนทุก 110 M Point รับ 100 PointX �
 const PX={pointx:{n:'PointX',u:'PointX',m:110,p:100,logo:'s/20c6c65b5c.png',max:27500,mx:'โอนได้สูงสุด 27,500 M Point',pills:[110,220,550,990,1100,2200,3300,5500],acc:'id'},
  maai:{n:'MAAI',u:'คะแนน MAAI',m:800,p:1000,logo:'s/2e4e3ec7ec.png',max:50000,mx:'โอนได้สูงสุด 50,000 M Point ต่อ เดือน',pills:[800,1600,2400,3200,4000,4800,5600,6400],acc:'id'},
  blueplus:{n:'blueplus+',u:'blueplus+',m:400,p:160,logo:'s/49c6cefd60.png',max:20000,mx:'โอนได้สูงสุด 20,000 M Point ต่อ เดือน',pills:[400,800,1600,2000,4000,5200,6000,8000],acc:'id'},
- rop:{n:'ROP Miles',u:'ROP Miles',m:600,p:100,logo:'s/4c130095f5.png',max:20000,mx:'โอนได้สูงสุด 20,000 M Point ต่อ เดือน',pills:[600,3000,6000,12000,18000,24000,30000,60000],acc:'rop'},
+ rop:{n:'ROP Miles',u:'ROP Miles',m:600,p:100,logo:'s/4c130095f5.png',max:Infinity,mx:'',pills:[600,3000,6000,12000,18000,24000,30000,60000],acc:'rop'},
  airasia:{n:'AirAsia',u:'AirAsia Points',m:500,p:200,logo:'s/03afc3ed14.png',max:20000,mx:'โอนได้สูงสุด 20,000 M Point ต่อ เดือน',pills:[500,1000,2000,3000,4000,5000,6000,7000],acc:'aa'}};
 const f=n=>Number(n).toLocaleString('en-US');
 window.PTBAL=window.PTBAL||900000;
@@ -2945,9 +2945,9 @@ function errOf(a){const p=PX[cur.k];const cap=Math.floor(Math.min(PTBAL,p.max)/p
 function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  const inp=q(id,'amt').querySelector('input');if(document.activeElement!==inp)inp.value=a?f(a):'';
  const box=q(id,'pills');let x=0;box.querySelectorAll(':scope>.a').forEach(e=>e.remove());const sp=box.querySelector('i.sp');
- p.pills.forEach(v=>{const w=String(f(v)).length>3?86:74;const d=document.createElement('div');d.className='a ptpill'+(v===a?' on':'')+(v>PTBAL||v>p.max?' off':'');d.dataset.a='ptx:pill';d.dataset.v=v;d.style.cssText='left:'+x+'px;top:0;width:'+w+'px;height:50px';d.textContent=f(v);box.appendChild(d);x+=w+8});
+ p.pills.forEach(v=>{const w=String(f(v)).length>3?86:74;const d=document.createElement('div');d.className='a ptpill'+(v===a?' on':'')+(v>PTBAL?' off':'');d.dataset.a='ptx:pill';d.dataset.v=v;d.style.cssText='left:'+x+'px;top:0;width:'+w+'px;height:50px';d.textContent=f(v);box.appendChild(d);x+=w+8});
  if(sp)sp.style.left=(x+8)+'px';
- const r=q(id,'rate');r.innerHTML='<ul style="margin:0;padding-left:20px"><li>อัตราแลกเปลี่ยน '+f(p.m)+' M Point = '+f(p.p)+' '+p.u+'</li><li>'+p.mx+'</li></ul>';
+ const r=q(id,'rate');r.innerHTML='<ul style="margin:0;padding-left:20px"><li>อัตราแลกเปลี่ยน '+f(p.m)+' M Point = '+f(p.p)+' '+p.u+'</li>'+(p.mx?'<li>'+p.mx+'</li>':'')+'</ul>';
  setT(q(id,'rt'),'คะแนนที่ได้รับ');setT(q(id,'rn'),f(Math.floor(a/p.m)*p.p));setT(q(id,'ru'),p.u.replace(/^คะแนน\s*/,''));{const rn=q(id,'rn'),ru=q(id,'ru');rn.style.left=(ru.offsetLeft-8-rn.offsetWidth)+'px'}
  const e=errOf(a),wn=q(id,'warn');wn.textContent=e;wn.hidden=!e;
  qa(id,'sh').forEach(s=>s.style.transform=e?'translateY(28px)':'');
@@ -2992,7 +2992,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];
  if(a==='next'){if(p.acc==='rop'){const miss=['ropid','ropfn','ropln'].filter(t=>!cur[t].trim());miss.forEach(t=>q('ptoutrop',t+'box').classList.add('err'));if(miss.length)return toast('กรุณากรอกข้อมูลให้ครบถ้วน');return openAmt()}if(p.acc==='aa'&&cur.aaid.length!==10){q('ptoutaa','aabox').classList.add('err');return toast('กรุณากรอก AirAsia Member ID 10 หลัก')}return openAmt()}
  if(a==='dec'){cur.amt=Math.max(0,(Math.ceil(cur.amt/p.m)-1)*p.m);return drawAmt()}
  if(a==='inc'){cur.amt=(Math.floor(cur.amt/p.m)+1)*p.m;return drawAmt()}
- if(a==='pill'){const v=+t.dataset.v;if(v>PTBAL||v>p.max)return;cur.amt=v;return drawAmt()}
+ if(a==='pill'){const v=+t.dataset.v;if(v>PTBAL)return;cur.amt=v;return drawAmt()}
  if(a==='review'){if(!cur.amt||errOf(cur.amt)){q('ptamt','amtbox').style.borderColor='#bb0000';return toast('ระบุ M Point ให้ถูกต้อง')}specPush('ptrev');return fillSlip('ptrev')}
  if(a==='confirm')return doConfirm();
  if(a==='home'){specClose();specPush('7413:3514');return specPush('7348:14347')}};
