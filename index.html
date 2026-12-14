@@ -2933,7 +2933,7 @@ function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  p.pills.forEach(v=>{const w=String(f(v)).length>3?86:74;const d=document.createElement('div');d.className='a ptpill'+(v===a?' on':'')+(v>PTBAL?' off':'');d.dataset.a='ptx:pill';d.dataset.v=v;d.style.cssText='left:'+x+'px;top:0;width:'+w+'px;height:50px';d.textContent=f(v);box.appendChild(d);x+=w+8});
  if(sp)sp.style.left=(x+8)+'px';
  const r=q(id,'rate');r.innerHTML='<ul style="margin:0;padding-left:20px"><li>อัตราแลกเปลี่ยน '+f(p.m)+' M Point = '+f(p.p)+' '+p.u+'</li><li>'+p.mx+'</li></ul>';
- setT(q(id,'rt'),p.u+' ที่ได้รับ');setT(q(id,'rn'),f(Math.floor(a/p.m)*p.p));setT(q(id,'ru'),p.u);
+ setT(q(id,'rt'),'คะแนนที่ได้รับ');setT(q(id,'rn'),f(Math.floor(a/p.m)*p.p));setT(q(id,'ru'),p.u.replace(/^คะแนน\s*/,''));{const rn=q(id,'rn'),ru=q(id,'ru');rn.style.left=(ru.offsetLeft-8-rn.offsetWidth)+'px'}
  const e=errOf(a),wn=q(id,'warn');wn.textContent=e;wn.hidden=!e;
  qa(id,'sh').forEach(s=>s.style.transform=e?'translateY(28px)':'');
  const rb=q(id,'rn').closest('[data-tk~=sh]');if(rb)rb.style.background=e?'#f2f2f2':'';
