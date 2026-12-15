@@ -328,7 +328,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
       <div class="hs scs" id="scS" style="margin-top:16px"></div><div class="dots" id="scD"></div>
     </div>
     <div>
-      <div class="sh"><h2 class="grow">รีวอร์ดแนะนำ</h2><button class="more pr" data-tab="rewards" aria-label="ดูทั้งหมด"><i class="fi fi-rr-arrow-small-right"></i></button></div>
+      <div class="sh"><h2 class="grow">รีวอร์ดแนะนำ</h2><button class="more pr" id="rwsAll" aria-label="ดูทั้งหมด"><i class="fi fi-rr-arrow-small-right"></i></button></div>
       <div class="hs rws" id="rws" style="margin-top:16px"></div>
     </div>
     <div class="bn"><div class="hs snap" id="bnS"></div><div class="dots" id="bnD"></div></div>
@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797339983';
+ window.BUILD='1797340334';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3705,5 +3705,5 @@ document.getElementById('topInbox').onclick=null;</script><script>
   if(row&&row.style.top==='54px'){s.classList.add('hcut-fh');const f=x.firstElementChild;if(f&&f.style.top==='110px')s.classList.add('hcut-w');else s.classList.add('hcut-x')}
   else if(!fh)s.classList.add('hcut-x')});
 })();
-</script></body>
+</script><script>document.getElementById('rwsAll').addEventListener('click',e=>{e.stopPropagation();if(window.openRewardCat)openRewardCat('ทั้งหมด')});</script></body>
 </html>
