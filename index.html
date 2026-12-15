@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797329737';
+ window.BUILD='1797330077';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3681,5 +3681,21 @@ document.getElementById('topInbox').onclick=null;</script><script>
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-7825-23281 [data-rid]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openRcp(IDX[c.dataset.rid])},true);
  new MutationObserver(()=>{if(!sec.hidden&&!list.querySelector('[data-rid],.rw-empty'))apply('ทั้งหมด')}).observe(sec,{attributes:true,attributeFilter:['hidden']});
 })();
-</script><style>#S-7825-23281 .fh{transition:transform .28s cubic-bezier(.22,.61,.36,1);will-change:transform;height:calc(110px - max(0px, calc(46px - var(--topcut, 54px))))}#S-7825-23281 .fh.hide{transform:translate3d(0,-100%,0)}#S-7825-23281 .fh>.a>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}#S-7825-23281 .xcv>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}</style></body>
+</script><style>#S-7825-23281 .fh{transition:transform .28s cubic-bezier(.22,.61,.36,1);will-change:transform;height:calc(110px - max(0px, calc(46px - var(--topcut, 54px))))}#S-7825-23281 .fh.hide{transform:translate3d(0,-100%,0)}#S-7825-23281 .fh>.a>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}#S-7825-23281 .xcv>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}</style><style>
+.spec.hcut-fh .fh{height:calc(110px - max(0px, calc(46px - var(--topcut, 54px))))}
+.spec.hcut-fh .fh>.a>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}
+.spec.hcut-w .xcv>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}
+.spec.hcut-x .xcv{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}
+.sdoc .ph{height:calc(110px - max(0px, calc(46px - var(--topcut, 54px))))}.sdoc .phr{top:calc(54px - max(0px, calc(46px - var(--topcut, 54px))))}.sdoc .db{padding-top:calc(126px - max(0px, calc(46px - var(--topcut, 54px))))}
+#push .ph{padding-top:calc(54px - max(0px, calc(46px - var(--topcut, 54px))));min-height:calc(106px - max(0px, calc(46px - var(--topcut, 54px))))}#S-7065-18176 .fh,#S-7065-18176 .xcv{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}
+</style>
+<script>
+/* app: trim the empty Figma status-bar area on every page */
+(function(){const SKIP=['S-504-552','S-504-654','S-7825-23281','S-promo','S-rcp','S-cardben','S-7065-18176','S-cardlist'];
+ document.querySelectorAll('section.spec').forEach(s=>{if(SKIP.includes(s.id)||s.classList.contains('sdoc'))return;const x=s.querySelector('.xcv');if(!x)return;
+  const fh=s.querySelector(':scope>.fh'),root=fh&&fh.firstElementChild,row=root&&root.firstElementChild;
+  if(row&&row.style.top==='54px'){s.classList.add('hcut-fh');const f=x.firstElementChild;if(f&&f.style.top==='110px')s.classList.add('hcut-w');else s.classList.add('hcut-x')}
+  else if(!fh)s.classList.add('hcut-x')});
+})();
+</script></body>
 </html>
