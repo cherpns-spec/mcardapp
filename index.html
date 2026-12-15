@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797345636';
+ window.BUILD='1797345693';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3715,7 +3715,7 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
    box.innerHTML=rel.map(k=>{const x=RCP[k];return '<button class="rw pr" data-rcrel="'+k+'"><img src="'+esc(x.src)+'" alt=""><div><small>'+esc(x.brand)+'</small><b>'+esc(x.short)+'</b></div><div class="st">'+(x.cost>0?'<img src="h/point.png" alt="">'+x.cost.toLocaleString('en-US'):'ลงทะเบียน')+'</div></button>'}).join('');
    box.scrollLeft=0;if(box.parentElement)box.parentElement.style.display=rel.length?'':'none'}}
  window.openRewardCat=(label,fixedTitle,custom)=>{specPush('7825:23281');apply(label,fixedTitle,custom)};
- window.__RW={D,IDX,L};window.addRewards=o=>{Object.keys(o).forEach(k=>{if(IDX[k]!=null)return;const d=o[k];D[k]=d;RCP.push({id:k,lbl:d.label,brand:d.brand,short:d.title,cost:d.points||0,state:'pt',t:d.title,dt:d.period||'',det:[d.summary||d.title],cond:(d.details||['กดรับสิทธิ์ผ่าน M Card Application เท่านั้น','คะแนนที่แลกแล้วไม่สามารถยกเลิกหรือคืนได้ทุกกรณี','ไม่สามารถแลกเปลี่ยนเป็นเงินสดหรือทอนได้']),br:(d.branches&&d.branches.length?d.branches.join(', '):'M Card Application'),src:d.img});IDX[k]=RCP.length-1})};
+ window.__RW={D,IDX,L,NAME};window.addRewards=o=>{Object.keys(o).forEach(k=>{if(IDX[k]!=null)return;const d=o[k];D[k]=d;RCP.push({id:k,lbl:d.label,brand:d.brand,short:d.title,cost:d.points||0,state:'pt',t:d.title,dt:d.period||'',det:[d.summary||d.title],cond:(d.details||['กดรับสิทธิ์ผ่าน M Card Application เท่านั้น','คะแนนที่แลกแล้วไม่สามารถยกเลิกหรือคืนได้ทุกกรณี','ไม่สามารถแลกเปลี่ยนเป็นเงินสดหรือทอนได้']),br:(d.branches&&d.branches.length?d.branches.join(', '):'M Card Application'),src:d.img});IDX[k]=RCP.length-1})};
  window.openGiftRewards=()=>window.openRewardCat('แลกรีวอร์ด','แลกของรางวัล',L.reward.slice());
  /* category chips on the rewards tab */
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="p:7825:23281"]');if(!el||!tab||!tab.contains(el))return;e.stopImmediatePropagation();e.preventDefault();
@@ -3948,6 +3948,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  const F1=fig(S1,['shop','food','food','food']),F2=fig(S2,['food','food','food','food']);addRewards(add);
  const keys=Object.keys(D);
  const ONE=F1.concat(keys.filter(k=>D[k].points===1&&!F1.includes(k)));
+ RW.L.one=ONE;if(RW.NAME){RW.NAME['Happy 1 M Point']='one';RW.NAME['แลก 1 M Point']='one'}
  const DR=/เครื่องดื่ม|กาแฟ|ชานม|ชาไข่มุก|น้ำแร่|Tea|Coffee|Juice/i;
  const DRINK=F2.concat(keys.filter(k=>!F2.includes(k)&&DR.test(D[k].brand+' '+D[k].title+' '+(D[k].summary||''))));
  const esc=t=>String(t==null?'':t);
