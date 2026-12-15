@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797341132';
+ window.BUILD='1797341223';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3673,7 +3673,7 @@ document.getElementById('topInbox').onclick=null;</script><script>
   return c}
  function fit(n){const rows=Math.max(1,Math.ceil(n/2)),h=rows*286.5-8;list.style.height=h+'px';const bottom=parseFloat(list.style.top)+h;wrap.style.height=(bottom+32)+'px';xcv.style.height=(110+bottom+32+34)+'px'}
  let locked=false;const cs=sec.querySelector('[data-a="catsheet"]');const topKids=kids.filter(k=>k!==list&&k!==chips&&parseFloat(k.style.top)<189);function lock(on){locked=on;topKids.forEach(k=>k.style.display=on?'none':'');list.style.top=on?'16px':'189px';if(cs){const ch=[...cs.children].find(c=>!c.classList.contains('t'));if(ch)ch.style.visibility=on?'hidden':'';cs.style.pointerEvents=on?'none':''}}
- function apply(label,fixedTitle){if(pending){clearTimeout(pending);pending=null}const key=fixedTitle?'all':(NAME[label]||'none');cur=key;lock(!!fixedTitle);if(window.setCatTitle)setCatTitle('7825:23281',fixedTitle||label);list.innerHTML='';const ids=L[key];
+ function apply(label,fixedTitle,custom){if(pending){clearTimeout(pending);pending=null}if(custom)L.custom=custom;const key=custom?'custom':fixedTitle?'all':(NAME[label]||'none');cur=key;lock(!!fixedTitle);if(window.setCatTitle)setCatTitle('7825:23281',fixedTitle||label);list.innerHTML='';const ids=L[key];
   if(!ids){const e=document.createElement('div');e.className='a rw-empty';e.style.top='40px';e.textContent='ยังไม่มีรีวอร์ดในหมวดนี้';list.appendChild(e);fit(1)}
   else{shown=0;more(true)}
   const sc=sec.querySelector('.xsc');if(sc)sc.scrollTop=0}
@@ -3691,12 +3691,16 @@ document.getElementById('topInbox').onclick=null;</script><script>
  {const sc=sec.querySelector('.xsc');sc.addEventListener('scroll',()=>{if(sc.scrollTop+sc.clientHeight>sc.scrollHeight-260)more(false)},{passive:true})}
  /* reward detail: related = same category */
  {const CAT={};Object.keys(D).forEach(k=>CAT[IDX[k]]=D[k].cat);const BY={};Object.keys(D).forEach(k=>{(BY[D[k].cat]=BY[D[k].cat]||[]).push(IDX[k])});
-  const orig=window.openRcp;window.openRcp=function(i){orig(i);const c=CAT[i];const box=document.getElementById('rcRel');if(!c||!box)return;
+  const RID={};Object.keys(D).forEach(k=>RID[IDX[k]]=k);let RELALL=[];
+  {const h=document.querySelector('#rcRel').previousElementSibling;if(h&&h.tagName==='H3'&&!h.querySelector('#rcRelAll')){h.style.cssText='display:flex;align-items:center;justify-content:space-between';h.insertAdjacentHTML('beforeend','<button class="more pr" id="rcRelAll" aria-label="ดูทั้งหมด" style="width:32px;height:32px;border-radius:50%;border:0;background:#F2F2F2;display:grid;place-items:center;font-size:18px;color:#1D1D1F;cursor:pointer"><i class="fi fi-rr-arrow-small-right"></i></button>')}}
+  window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#rcRelAll');if(!b)return;e.stopImmediatePropagation();e.preventDefault();if(RELALL.length)window.openRewardCat('ทั้งหมด','คูปองที่เกี่ยวข้อง',RELALL.slice())},true);
+  const orig=window.openRcp;window.openRcp=function(i){orig(i);const c=CAT[i];const box=document.getElementById('rcRel');if(!box)return;
    const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-   const rel=(BY[c]||[]).filter(k=>k!==i).slice(0,8);
+   const me=RID[i];const same=c?(BY[c]||[]).map(k=>RID[k]).filter(k=>k!==me):[];const rest=L.all.filter(k=>k!==me&&!same.includes(k));
+   RELALL=same.concat(rest);const rel=RELALL.slice(0,Math.max(20,same.length)).map(k=>IDX[k]);
    box.innerHTML=rel.map(k=>{const x=RCP[k];return '<button class="rw pr" data-rcrel="'+k+'"><img src="'+esc(x.src)+'" alt=""><div><small>'+esc(x.brand)+'</small><b>'+esc(x.short)+'</b></div><div class="st">'+(x.cost>0?'<img src="h/point.png" alt="">'+x.cost.toLocaleString('en-US'):'ลงทะเบียน')+'</div></button>'}).join('');
-   box.scrollLeft=0;const sec=box.closest('.in,section');const h=box.previousElementSibling;if(box.parentElement)box.parentElement.style.display=rel.length?'':'none'}}
- window.openRewardCat=(label,fixedTitle)=>{specPush('7825:23281');apply(label,fixedTitle)};
+   box.scrollLeft=0;if(box.parentElement)box.parentElement.style.display=rel.length?'':'none'}}
+ window.openRewardCat=(label,fixedTitle,custom)=>{specPush('7825:23281');apply(label,fixedTitle,custom)};
  /* category chips on the rewards tab */
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="p:7825:23281"]');if(!el||!tab||!tab.contains(el))return;e.stopImmediatePropagation();e.preventDefault();
   const t=[...el.querySelectorAll('.a.t')].map(x=>x.textContent.trim()).filter(Boolean)[0]||'ทั้งหมด';window.openRewardCat(t)},true);
