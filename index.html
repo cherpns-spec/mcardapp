@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797341890';
+ window.BUILD='1797341917';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3811,6 +3811,7 @@ document.getElementById('topInbox').onclick=null;</script><script>
    const start=()=>{clearInterval(tm);tm=setInterval(()=>{if(!sc.offsetParent)return;sc.scrollTo({left:((idx+1)%n)*w(),behavior:'smooth'})},4500)};
    sc.addEventListener('scroll',()=>{mark();start()},{passive:true});if(typeof drag==='function')drag(sc);start()}
   const list=kids[2];if(list){const cards=list.querySelectorAll('[data-a="card"]');const pick=take(cards.length);cards.forEach((c,i)=>setCard(c,pick[i]))}}
+ window.addEventListener('click',e=>{const ar=e.target.closest&&e.target.closest('#S-498-1164 [data-a="p:921:2173"]');if(!ar)return;const row=ar.parentElement;const h=row&&[...row.querySelectorAll('.t')].map(x=>x.textContent.trim()).find(t=>/^(โปรโมชันเด่นเดือนนี้|แนะนำสำหรับคุณ)$/.test(t));if(!h||!window.openPromoCat)return;e.stopImmediatePropagation();e.preventDefault();openPromoCat('ทั้งหมด',h)},true);
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('#S-498-1164 [data-pbx]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();if(window.openPromo)openPromo(+el.dataset.pbx)},true);
 })();
 </script><script>
