@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797340460';
+ window.BUILD='1797340546';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3670,9 +3670,9 @@ document.getElementById('topInbox').onclick=null;</script><script>
   return c}
  function fit(n){const rows=Math.max(1,Math.ceil(n/2)),h=rows*286.5-8;list.style.height=h+'px';const bottom=parseFloat(list.style.top)+h;wrap.style.height=(bottom+32)+'px';xcv.style.height=(110+bottom+32+34)+'px'}
  let locked=false;const cs=sec.querySelector('[data-a="catsheet"]');const topKids=kids.filter(k=>k!==list&&k!==chips&&parseFloat(k.style.top)<189);function lock(on){locked=on;topKids.forEach(k=>k.style.display=on?'none':'');list.style.top=on?'16px':'189px';if(cs){const ch=[...cs.children].find(c=>!c.classList.contains('t'));if(ch)ch.style.visibility=on?'hidden':'';cs.style.pointerEvents=on?'none':''}}
- function apply(label,fixedTitle){const key=fixedTitle?'all':(NAME[label]||'none');cur=key;lock(!!fixedTitle);if(window.setCatTitle)setCatTitle('7825:23281',fixedTitle||label);list.innerHTML='';const ids=L[key];
+ function apply(label,fixedTitle){if(pending){clearTimeout(pending);pending=null}const key=fixedTitle?'all':(NAME[label]||'none');cur=key;lock(!!fixedTitle);if(window.setCatTitle)setCatTitle('7825:23281',fixedTitle||label);list.innerHTML='';const ids=L[key];
   if(!ids){const e=document.createElement('div');e.className='a rw-empty';e.style.top='40px';e.textContent='ยังไม่มีรีวอร์ดในหมวดนี้';list.appendChild(e);fit(1)}
-  else{ids.forEach((id,i)=>list.appendChild(card(id,i)));fit(ids.length)}
+  else{shown=0;more(true)}
   const sc=sec.querySelector('.xsc');if(sc)sc.scrollTop=0}
  /* home: รีวอร์ดแนะนำ = mix of every category */
  {const rws=document.getElementById('rws');if(rws){const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3680,6 +3680,12 @@ document.getElementById('topInbox').onclick=null;</script><script>
    return '<button class="rw pr" data-rcx="'+IDX[id]+'"><img src="'+esc(r.src||d.img)+'" alt=""><div><small>'+esc(d.brand)+'</small><b>'+esc(d.title)+'</b></div>'+st+'</button>'}).join('');
   rws.scrollLeft=0}
   window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#rws [data-rcx]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openRcp(+b.dataset.rcx)},true)}
+ let shown=0,pending=null;const PAGE=10;
+ function loader(on){let l=list.querySelector('.cl-load');if(on&&!l){l=document.createElement('div');l.className='a cl-load';l.innerHTML='<i></i><i></i><i></i>';list.appendChild(l)}if(l){l.style.top=(Math.ceil(shown/2)*286.5)+'px';l.hidden=!on}}
+ function more(now){const ids=L[cur];if(!ids||shown>=ids.length||pending)return;
+  const go=()=>{pending=null;loader(false);const end=Math.min(ids.length,shown+PAGE);for(let i=shown;i<end;i++)list.insertBefore(card(ids[i],i),list.querySelector('.cl-load'));shown=end;fit(shown+(shown<ids.length?1:0))};
+  if(now)return go();loader(true);fit(shown+2);pending=setTimeout(go,650)}
+ {const sc=sec.querySelector('.xsc');sc.addEventListener('scroll',()=>{if(sc.scrollTop+sc.clientHeight>sc.scrollHeight-260)more(false)},{passive:true})}
  window.openRewardCat=(label,fixedTitle)=>{specPush('7825:23281');apply(label,fixedTitle)};
  /* category chips on the rewards tab */
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="p:7825:23281"]');if(!el||!tab||!tab.contains(el))return;e.stopImmediatePropagation();e.preventDefault();
@@ -3706,5 +3712,5 @@ document.getElementById('topInbox').onclick=null;</script><script>
   if(row&&row.style.top==='54px'){s.classList.add('hcut-fh');const f=x.firstElementChild;if(f&&f.style.top==='110px')s.classList.add('hcut-w');else s.classList.add('hcut-x')}
   else if(!fh)s.classList.add('hcut-x')});
 })();
-</script><script>document.getElementById('rwsAll').addEventListener('click',e=>{e.stopPropagation();if(window.openRewardCat)openRewardCat('ทั้งหมด','รีวอร์ดแนะนำ')});</script></body>
+</script><script>document.getElementById('rwsAll').addEventListener('click',e=>{e.stopPropagation();if(window.openRewardCat)openRewardCat('ทั้งหมด','รีวอร์ดแนะนำ')});</script><style>#S-7825-23281 .cl-load{left:16px;width:361px;height:48px;display:flex;align-items:center;justify-content:center;gap:6px}#S-7825-23281 .cl-load i{width:8px;height:8px;border-radius:9px;background:#c9c9c9;animation:cldot .9s infinite ease-in-out}#S-7825-23281 .cl-load i:nth-child(2){animation-delay:.15s}#S-7825-23281 .cl-load i:nth-child(3){animation-delay:.3s}</style></body>
 </html>
