@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797345193';
+ window.BUILD='1797345358';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3973,5 +3973,5 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   return openRewardCat('ทั้งหมด','Coffee or Tea',DRINK.slice())},true);
  paint();render(A,ONE);render(B,DRINK);
 })();
-</script></body>
+</script><script>/* rewards tab wording */document.querySelectorAll('#S-7825-23085 .t').forEach(t=>{if(t.textContent.trim()==='โปรโมชันที่คุณอาจสนใจ'){t.textContent='รีวอร์ดที่คุณอาจสนใจ';t.style.width='auto'}});</script></body>
 </html>
