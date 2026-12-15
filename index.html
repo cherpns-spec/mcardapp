@@ -211,6 +211,16 @@ html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;heigh
 [data-tk~=xcard] .xarr{position:absolute;left:50%;top:44px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:#fff;border:1px solid #e3e3e3;display:grid;place-items:center;z-index:1}
 [data-tk~=xcard].dim .xr2 b,[data-tk~=xcard].dim .xr2 small{color:#a2a2a2}
 </style>
+<style>
+.drow{position:absolute;left:0;right:0;top:59px;height:52px;border-top:1px solid #e3e3e3;background:#f7f7f7;border-radius:0 0 7px 7px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.drow img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.drow .dl{flex:1;font-size:14px;font-weight:500;line-height:20px;color:#252525;white-space:nowrap}
+.drow b{font-size:20px;font-weight:700;line-height:28px;color:#252525}
+.drow small{font-size:14px;line-height:20px;color:#252525;white-space:nowrap}
+.drow.dim b,.drow.dim small{color:#a2a2a2}
+.drow[hidden],.darr[hidden]{display:none!important}
+.darr{position:absolute;left:50%;top:44px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fff;border:1px solid #e3e3e3;display:grid;place-items:center;z-index:2}
+</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -2855,7 +2865,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797304882';
+ window.BUILD='1797305119';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3160,9 +3170,14 @@ function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  {const on=cur.k==='pointx',c=q(id,'xcard');c.hidden=!on;q(id,'oldchev').hidden=on;q(id,'oldrcv').hidden=on;
  if(on){c.querySelector('[data-tk~=xsend]').textContent=f(a||0);c.querySelector('[data-tk~=xget]').textContent=q(id,'rn').textContent;c.querySelector('[data-tk~=xunit]').textContent=q(id,'ru').textContent;
   const lg=q(id,'plogo').querySelector('img');c.querySelector('[data-tk~=xlogo]').src=lg?lg.src:p.logo;c.querySelector('[data-tk~=xname]').textContent=p.n+' ที่ได้รับ';c.classList.toggle('dim',!a||!!e)}}
+ {const dm=cur.k==='maai',bx=q(id,'amtbox');let dr=bx.querySelector('.drow'),da=bx.querySelector('.darr');
+ if(!dr){dr=document.createElement('div');dr.className='drow';dr.innerHTML='<img alt=""><span class="dl">ได้รับ</span><b></b><small></small>';bx.appendChild(dr);da=document.createElement('div');da.className='darr';da.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v9.5m0 0-3.6-3.6M8 12.5l3.6-3.6" stroke="#252525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';bx.appendChild(da)}
+ dr.hidden=da.hidden=!dm;bx.style.height=dm?'112px':'60px';bx.style.overflow=dm?'hidden':'';bx.parentElement.style.height=dm?'112px':'60px';
+ if(dm){const lg=q(id,'plogo').querySelector('img');dr.querySelector('img').src=lg?lg.src:p.logo;dr.querySelector('b').textContent=q(id,'rn').textContent;dr.querySelector('small').textContent=q(id,'ru').textContent;dr.classList.toggle('dim',!a||!!e);q(id,'oldchev').hidden=true;q(id,'oldrcv').hidden=true}
+ qa(id,'sh').forEach(el=>{const t=parseFloat(el.style.top);el.dataset.d=!dm?0:(el.matches('[data-tk~=pills]')?52:(t>=500?-94:0))});q(id,'warn').dataset.d=dm?52:0;sec(id).dataset.dd=dm?-42:0}
  {const r=q(id,'rate'),yb=r.parentElement;r.style.height='auto';const yh=Math.max(60,r.offsetHeight+16);yb.style.height=yh+'px';const off=yh-60;
- [q(id,'ofs'),q(id,'warn'),...qa(id,'sh')].forEach(el=>{if(el)el.style.marginTop=off+'px'});sec(id).dataset.off=off}
- sec(id).querySelector('.xcv').style.height=(865+(e?28:0)+(+sec(id).dataset.off||0))+'px'}
+ [q(id,'ofs'),q(id,'warn'),...qa(id,'sh')].forEach(el=>{if(el)el.style.marginTop=(off+(+el.dataset.d||0))+'px'});sec(id).dataset.off=off}
+ sec(id).querySelector('.xcv').style.height=(865+(e?28:0)+(+sec(id).dataset.off||0)+(+sec(id).dataset.dd||0))+'px'}
 function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(id,'bal'),f(PTBAL));logo(id);
  const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input inputmode="numeric" aria-label="จำนวน M Point">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>cur.note=ev.target.value)}
