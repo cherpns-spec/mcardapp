@@ -86,6 +86,7 @@ html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden
 <style>
 #sbcover{display:none}
 html.standalone #sbcover{display:block;position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);z-index:2147483000;pointer-events:none;background:#fff;transition:background .2s}
+#home>.hero{margin-top:env(safe-area-inset-top,0px)}
 </style>
 <style>#S-7825-23085 .fh{background:#f0f2ff}</style>
 <style>.rdl{margin:0;padding-left:21px;list-style:disc}.rdl li{margin:0}</style>
@@ -2898,7 +2899,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797322464';
+ window.BUILD='1797323415';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -2979,7 +2980,7 @@ window.addSwipe=swipe;
 
 /* status-bar tint follows what is under it: hero red on Home top, white elsewhere */
 (function(){const m=document.querySelector('meta[name=theme-color]');const home=document.getElementById('home');let last='';
- function upd(){const specOpen=typeof specTop==='function'&&specTop();const q=document.getElementById('qrs');const onHero=!specOpen&&home&&!home.hidden&&home.scrollTop<170&&!(q&&!q.hidden);const c=onHero?'#f90004':'#ffffff';if(c!==last){last=c;m.setAttribute('content',c);const sc=document.getElementById('sbcover');if(sc)sc.style.background=c}}
+ function upd(){const specOpen=typeof specTop==='function'&&specTop();const q=document.getElementById('qrs');const onHero=!specOpen&&home&&!home.hidden&&home.scrollTop<170&&!(q&&!q.hidden);const c='#ffffff';if(c!==last){last=c;m.setAttribute('content',c);const sc=document.getElementById('sbcover');if(sc)sc.style.background=c}}
  if(m){setInterval(upd,250);upd()}
 })();
 
