@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797340865';
+ window.BUILD='1797341019';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3717,6 +3717,15 @@ document.getElementById('topInbox').onclick=null;</script><script>
 })();
 </script><script>document.getElementById('rwsAll').addEventListener('click',e=>{e.stopPropagation();if(window.openRewardCat)openRewardCat('ทั้งหมด','รีวอร์ดแนะนำ')});</script><style>#S-7825-23281 .cl-load{left:16px;width:361px;height:48px;display:flex;align-items:center;justify-content:center;gap:6px}#S-7825-23281 .cl-load i{width:8px;height:8px;border-radius:9px;background:#c9c9c9;animation:cldot .9s infinite ease-in-out}#S-7825-23281 .cl-load i:nth-child(2){animation-delay:.15s}#S-7825-23281 .cl-load i:nth-child(3){animation-delay:.3s}</style><style>
 .mob{position:relative;flex:none;width:361px;height:135px;border-radius:8px;overflow:hidden;border:0;padding:0;background:#1b1b1b;text-align:left;cursor:pointer}
+.mob2 .o1{position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;opacity:.18}
+.mob2 .o2{position:absolute;left:-30px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:#fff;opacity:.07}
+.mob2 .tx2{position:absolute;left:16px;top:12px;bottom:12px;width:200px;white-space:normal;display:flex;flex-direction:column;align-items:flex-start;color:#fff;font-family:'IBM Plex Sans Thai',sans-serif}
+.mob2 .tg{font:600 11px/16px 'IBM Plex Sans Thai',sans-serif;background:#ffffff24;border-radius:99px;padding:1px 8px}
+.mob2 .tx2 b{font:700 18px/24px 'IBM Plex Sans Thai',sans-serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.mob2 .tx2 small{font:400 12px/17px 'IBM Plex Sans Thai',sans-serif;opacity:.92;white-space:normal;max-width:196px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mob2 .go2{margin-top:auto;background:#fff;color:#252525;border-radius:99px;padding:3px 12px;font:600 12px/18px 'IBM Plex Sans Thai',sans-serif}
+.mob2 .ph3{position:absolute;right:16px;top:15px;width:105px;height:105px;border-radius:14px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px #0000004d;transform:rotate(5deg);background:#fff}
+.mob2 .ph3 img{width:100%;height:100%;object-fit:cover;display:block}
 .mob .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px}
 .mob .bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(18px) brightness(.5) saturate(1.3)}
 .mob .fg{position:absolute;left:10px;top:10px;width:115px;height:115px;border-radius:8px;object-fit:cover;box-shadow:0 4px 14px #0006}
@@ -3730,7 +3739,15 @@ document.getElementById('topInbox').onclick=null;</script><script>
 (function(){const M=window.__PMIX;if(!M||!M.length)return;const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const old=document.getElementById('moS'),dots=document.getElementById('moD');
  if(old){const s=old.cloneNode(false);old.replaceWith(s);
-  s.innerHTML=M.slice(0,5).map(m=>'<button class="mob" data-pc="'+m.idx+'" aria-label="'+esc(m.p.title)+'"><img class="full" src="'+esc(m.p.img)+'" alt=""></button>').join('');
+  const BN={'8194':['อาหาร','Happy Monday','แลกเริ่มต้น 149 M Point รับเครื่องดื่มฟรีทุกวันจันทร์','#6d3df2','#2b0f8f','#ffd23f'],
+  'm-travel-7714':['ท่องเที่ยว','BicCamera ญี่ปุ่น','ส่วนลดสูงสุด 7% + คืนภาษีสูงสุด 10%','#1673f0','#06348a','#9fe3ff'],
+  '8341':['ช้อปปิ้ง','Happy New Year 2027','รับ M CASH COUPON รวมสูงสุด 7,600 บาท','#e3141f','#7d0710','#ffd6d8'],
+  'free-parking-hours':['กิจกรรม','M Card E-Parking','รับชั่วโมงจอดรถฟรีผ่านแอปได้ทันที','#12a089','#05524a','#b8fff0'],
+  '7962':['เสริมสวย & สปา','Beauty Buffet','กันแดด Gino McCray ราคาพิเศษ 395 บาท','#ee3f86','#8e0f4b','#ffe0ee']};
+  s.innerHTML=M.slice(0,5).map(m=>{const b=BN[m.id]||['โปรโมชัน',m.p.title,m.p.period,'#bb0000','#5a0000','#ffd6d6'];
+   return '<button class="mob mob2" data-pc="'+m.idx+'" aria-label="'+esc(m.p.title)+'" style="background:linear-gradient(120deg,'+b[3]+' 0%,'+b[4]+' 100%)"><i class="o1" style="background:'+b[5]+'"></i><i class="o2"></i>'
+    +'<div class="tx2"><span class="tg" style="color:'+b[5]+'">'+esc(b[0])+'</span><b>'+esc(b[1])+'</b><small>'+esc(b[2])+'</small><span class="go2">ดูรายละเอียด</span></div>'
+    +'<div class="ph3"><img src="'+esc(m.p.img)+'" alt=""></div></button>'}).join('');
   const n=s.children.length;if(dots)dots.innerHTML='<i></i>'.repeat(n);let idx=0,t;
   const w=()=>s.firstElementChild.getBoundingClientRect().width+(parseFloat(getComputedStyle(s.firstElementChild).marginRight)||0);
   const mark=()=>{if(!w())return;idx=Math.round(s.scrollLeft/w());if(dots)[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===idx))};
