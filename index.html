@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797346215';
+ window.BUILD='1797346257';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4031,6 +4031,12 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   const im=c.querySelector('img');if(im&&r){im.src=r.src;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=(r&&r.brand)||'';if(ts[1])ts[1].textContent=(r&&(r.short||r.t))||title||'';if(ts[2])ts[2].textContent='พร้อมใช้';
   grid.insertBefore(c,grid.firstChild);layout()};
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-655-10039 [data-rdm]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();const i=(window.RCP||[]).findIndex(x=>String(x.id)===c.dataset.rdm);if(i>=0)openRcp(i)},true);
+})();
+</script><script>
+/* home: โปรใกล้ฉัน -> promotion list (9 promotions) */
+(function(){const M=window.__PMIX||[];if(!M.length||!window.openPromoCat)return;const pick=[];const seen={};for(const m of M){const c=(window.__PCAT||{})[m.id];const k=c?c[0]:'x';if((seen[k]||0)<2){seen[k]=(seen[k]||0)+1;pick.push(m.id)}if(pick.length===9)break}
+ document.querySelectorAll('.op[data-op="4"] span:not(.new)').forEach(x=>{x.textContent='ทั้งหมด ('+pick.length+')'});
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.op[data-op="4"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openPromoCat('ทั้งหมด','โปรใกล้ฉัน',pick.slice())},true);
 })();
 </script></body>
 </html>
