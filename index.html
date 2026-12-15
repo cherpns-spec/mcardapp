@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797343925';
+ window.BUILD='1797344089';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3604,7 +3604,8 @@ document.getElementById('topInbox').onclick=null;</script><script>
   if(now)return go();loader(true);fit(shown+0.6);pending=setTimeout(go,650)}
  {const sc=sec.querySelector('.xsc');sc.addEventListener('scroll',()=>{if(sc.scrollTop+sc.clientHeight>sc.scrollHeight-240)more(false)},{passive:true})}
  window.__PMIX=lists.all.map(id=>({id,idx:IDX[id],p:D[id]}));window.__PCAT={};CATS.forEach(([k,lb,ids])=>{if(ids)ids.forEach(id=>{if(!window.__PCAT[id])window.__PCAT[id]=[k,lb]})});
- window.openPromoCat=(label,fixedTitle)=>{if(fixedTitle){specPush('504:552');return apply('all',fixedTitle,true)}const key=CHIP[label]||(CATS.find(c=>c[1]===label)||[])[0]||null;specPush('504:552');apply(key||'none',label)};
+ window.addPromos=o=>{Object.keys(o).forEach(k=>{if(IDX[k]!=null)return;D[k]=o[k];IDX[k]=PROMOS.length;PROMOS.push(Object.assign({id:k,cat:''},o[k]))});return k=>IDX[k]};
+window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;specPush('504:552');return apply('custom',fixedTitle,true)}if(fixedTitle){specPush('504:552');return apply('all',fixedTitle,true)}const key=CHIP[label]||(CATS.find(c=>c[1]===label)||[])[0]||null;specPush('504:552');apply(key||'none',label)};
  /* chips on the promotion page */
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="cat"]');if(!el||!src||!src.contains(el))return;e.stopImmediatePropagation();e.preventDefault();
   const t=[...el.querySelectorAll('.a.t')].map(x=>x.textContent.trim()).filter(Boolean)[0]||'ทั้งหมด';window.openPromoCat(t)},true);
@@ -3875,5 +3876,19 @@ document.getElementById('topInbox').onclick=null;</script><script>
  window.playMPower=play;play();
  let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{play();if(window.MP&&!MP.lock&&Date.now()-hid>60000&&window.MP.reroll)MP.reroll()}});
  window.addEventListener('pageshow',e=>{if(e.persisted)play()});
-})();</script></body>
+})();</script><script>
+/* promotion tab: "อย่าลืมสะสม M Point กับร้านดัง" -> its own promotion list (the shop cards in this section) */
+(function(){if(!window.addPromos)return;const S=document.getElementById('S-498-1164');if(!S)return;
+ const T='อย่าลืมสะสม M Point กับร้านดัง';const h=[...S.querySelectorAll('.t')].find(e=>e.textContent.trim()===T);if(!h)return;
+ let box=h;for(let i=0;i<8&&box;i++){box=box.parentElement;if(box&&box.querySelectorAll('[data-a="card"]').length>=3)break}if(!box)return;
+ const cards=[...box.querySelectorAll('[data-a="card"]')];
+ const META=[['Giorgio Armani','ส่วนลดเพิ่ม 15% รับ M Point X2','15 ก.พ. 69 - 31 ธ.ค. 70'],['COS','ส่วนลดเพิ่ม 15% รับ M Point X2','15 ก.พ. 69 - 31 ธ.ค. 70'],['Lalanros','ส่วนลดเพิ่ม 12.5% รับ M Point X2','1 ม.ค. 69 - 31 ธ.ค. 70'],['Under Armour','ส่วนลดเพิ่ม 12.5% รับ M Point X2','1 ม.ค. 69 - 31 ธ.ค. 69']];
+ const add={},ids=[];cards.forEach((c,i)=>{const m=META[i]||['ร้านค้าที่ร่วมรายการ','รับโปรที่ร้านค้า',''];const im=c.querySelector('img');const k='shop-mpt-'+i;ids.push(k);
+  add[k]={title:'['+m[0]+'] '+m[1],img:im?im.getAttribute('src'):'',period:m[2],branches:['เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา','ดิ เอ็มโพเรียม','ดิ เอ็มควอเทียร์'],summary:'สมาชิก M Card รับ'+m[1].replace('ส่วนลดเพิ่ม',' ส่วนลดเพิ่ม')+' เมื่อช้อปที่ร้าน '+m[0]+' ที่ร่วมรายการ',details:['แสดงบัตร M Card หรือ M Card App ก่อนชำระเงิน','สิทธิพิเศษเฉพาะสาขาที่ร่วมรายการ','เงื่อนไขเป็นไปตามที่บริษัทฯ กำหนด']};c.dataset.smp=k});
+ const idx=addPromos(add);
+ const arrow=[...box.querySelectorAll('[data-a]')].find(e=>e.dataset.a!=='card');
+ window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#S-498-1164 [data-smp]');if(t){e.stopImmediatePropagation();e.preventDefault();return openPromo(idx(t.dataset.smp))}
+  if(arrow&&e.target.closest&&e.target.closest('#S-498-1164 [data-a]')===arrow){e.stopImmediatePropagation();e.preventDefault();openPromoCat('ทั้งหมด',T,ids.slice())}},true);
+})();
+</script></body>
 </html>
