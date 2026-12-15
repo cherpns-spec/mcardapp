@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797342142';
+ window.BUILD='1797343201';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3820,6 +3820,16 @@ document.getElementById('topInbox').onclick=null;</script><script>
   'โอนคะแนน':()=>{specPush('7413:3514');specPush('7348:14347')},
   'เพิ่มชั่วโมง จอดรถ':()=>{const m=(window.__PMIX||[]).find(x=>x.id==='free-parking-hours');if(m&&window.openPromo)openPromo(m.idx)}};
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('#iw [data-t]');if(!el)return;const f=MAP[el.dataset.t];if(!f)return;e.stopImmediatePropagation();e.preventDefault();iw.hidden=true;f()},true);
+})();
+</script><script>
+/* home: simulated M Point balance cycling (thousands -> ten-thousands -> hundred-thousands), rate 8 M Point = 1 baht */
+(function(){const v=document.getElementById('ptV'),b=document.getElementById('ptB');if(!v||!b)return;
+ const RATE=8,VALS=[2480,7350,15760,48300,126450,385900,900000];let i=VALS.length-1,cur=VALS[i],anim;
+ const fmt=n=>Math.round(n).toLocaleString('en-US');
+ const baht=n=>{const x=n/RATE;return x.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})};
+ const show=n=>{v.textContent=fmt(n);b.textContent='= '+baht(Math.round(n))+' บาท'};
+ const go=to=>{cancelAnimationFrame(anim);const from=cur,t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);show(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step);else{cur=to;show(to)}};anim=requestAnimationFrame(step)};
+ setInterval(()=>{if(!v.offsetParent||document.hidden)return;i=(i+1)%VALS.length;go(VALS[i])},3500);
 })();
 </script></body>
 </html>
