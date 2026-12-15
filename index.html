@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797345827';
+ window.BUILD='1797345969';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3951,7 +3951,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  RW.L.one=ONE;if(RW.NAME){RW.NAME['Happy 1 M Point']='one';RW.NAME['แลก 1 M Point']='one'}
  /* chip categories on the rewards tab -> related coupons */
  {const ALL=RW.L.all.concat(Object.keys(D).filter(k=>/^fig-/.test(k)));const N=RW.NAME||{};const set=(label,key,ids)=>{if(ids.length){RW.L[key]=ids;N[label]=key}};
-  set('Redeem 9 M Point','r9',ALL.filter(k=>(D[k].points||0)>=1&&(D[k].points||0)<=9));
+  set('Redeem 9 M Point','r9',ALL.filter(k=>(D[k].points||0)===9));
   set('Happy Free Day','free',ALL.filter(k=>/ฟรี/.test(D[k].title||'')));
   set('M Privilege','mpriv',ALL.filter(k=>/^M Card$/i.test(D[k].brand||'')));
   set('Power Mall back to School','pwm',ALL.filter(k=>D[k].cat==='reward'));
