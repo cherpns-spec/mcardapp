@@ -2898,7 +2898,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797318901';
+ window.BUILD='1797319157';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3219,7 +3219,7 @@ function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  {if(cur.k!=='maai'&&cur.k!=='blueplus'){const bx=q(id,'amtbox');bx.parentElement.style.top='72px';qa(id,'sh').forEach(el=>{el.dataset.d=30});q(id,'warn').dataset.d=30;sec(id).dataset.dd=30}}
  {const r=q(id,'rate'),yb=r.parentElement;r.style.height='auto';const yh=Math.max(60,r.offsetHeight+16);yb.style.height=yh+'px';const px=cur.k==='pointx';let ib=yb.parentElement.querySelector(':scope>[data-tk~=idamt]');if(!ib){const src=q('ptout','idblk');if(src){ib=src.cloneNode(true);ib.dataset.tk='idamt';ib.style.left='0px';ib.style.top='72px';ib.hidden=false;ib.style.transform='';yb.parentElement.appendChild(ib)}}if(ib)ib.style.display=px?'':'none';yb.style.top=(px?172:72)+'px';const off=yh-60+(px?100:0);
  [q(id,'ofs'),q(id,'warn'),q(id,'dinfo'),...qa(id,'sh')].forEach(el=>{if(el)el.style.marginTop=(off+(+el.dataset.d||0))+'px'});sec(id).dataset.off=off}
- sec(id).querySelector('.xcv').style.height=(865+(e?28:0)+(+sec(id).dataset.off||0)+(+sec(id).dataset.dd||0))+'px'}
+ {const xcv=sec(id).querySelector('.xcv'),root=xcv.firstElementChild,cond=xcv.querySelector('[data-a="ptx:cond"]'),bar=xcv.querySelector('[data-a="ptx:review"]').parentElement;const m=parseFloat(cond.style.marginTop)||0;const ba=Math.max(792,Math.ceil(752+m+(e?28:0)+24));bar.style.top=(ba-110)+'px';const H=ba+73;bar.parentElement.style.height=(H-110)+'px';root.style.height=H+'px';xcv.style.height=H+'px'}}
 function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(id,'bal'),f(PTBAL));logo(id);
  const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input inputmode="numeric" aria-label="จำนวน M Point">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>cur.note=ev.target.value)}
