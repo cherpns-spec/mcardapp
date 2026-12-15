@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797346982';
+ window.BUILD='1797347106';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3781,7 +3781,7 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
   const start=()=>{t=setInterval(()=>{if(!w())return;s.scrollTo({left:((idx+1)%n)*w(),behavior:'smooth'})},4500)};
   s.addEventListener('scroll',()=>{mark();clearInterval(t);start()},{passive:true});if(typeof drag==='function')drag(s);mark();start()}
  const pcs=document.getElementById('pcs');
- if(pcs)pcs.innerHTML=M.slice(5,9).map(m=>'<button class="pc pr" data-pc="'+m.idx+'"><img src="'+esc(m.p.img)+'" alt=""><div><b>'+esc(m.p.title)+'</b><span>'+esc(m.p.period)+'</span></div></button>').join('');
+ if(pcs)pcs.innerHTML=(()=>{const L=M.slice(5,9);const k=L.findIndex(m=>m.id==='8384');if(k>0)L.unshift(L.splice(k,1)[0]);else if(k<0){const c=M.find(m=>m.id==='8384');if(c){L.pop();L.unshift(c)}}return L})().map(m=>'<button class="pc pr" data-pc="'+m.idx+'"><img src="'+esc(m.p.img)+'" alt=""><div><b>'+esc(m.p.title)+'</b><span>'+esc(m.p.period)+'</span></div></button>').join('');
  const all=document.getElementById('pmAll');if(all)all.addEventListener('click',e=>{e.stopPropagation();openPromoCat('ทั้งหมด','โปรโมชันเด่นเดือนนี้')});
 })();
 </script><style>#topInbox{position:relative}#topInbox .ibdot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#FF3B30;border:1.5px solid #fff;box-sizing:content-box;pointer-events:none}</style><style>
