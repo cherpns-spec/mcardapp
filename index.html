@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797328080';
+ window.BUILD='1797328330';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3611,5 +3611,12 @@ document.getElementById('topInbox').onclick=null;</script><script>
  apply('all','ทั้งหมด');
 })();
 (function(){const sec=document.getElementById('S-504-654');if(!sec)return;const w=sec.querySelector('.xcv').firstElementChild;const ch=[...w.children].find(k=>k.style.top==='189px'&&k.querySelector('[data-a=chip]'));if(ch)ch.style.display='none'})();
+</script><style>#S-504-552 .fh,#S-504-654 .fh{transition:transform .28s cubic-bezier(.22,.61,.36,1);will-change:transform}#S-504-552 .fh.hide,#S-504-654 .fh.hide{transform:translate3d(0,-100%,0)}#S-504-552 .fh{height:calc(110px - max(0px, calc(46px - var(--topcut, 54px))))}#S-504-552 .fh>.a>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}#S-504-552 .xcv>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}#S-504-654 .fh{height:calc(110px - max(0px, calc(46px - var(--topcut, 54px))))}#S-504-654 .fh>.a>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}#S-504-654 .xcv>.a:first-child{transform:translateY(calc(-1 * max(0px, calc(46px - var(--topcut, 54px)))))}</style><script>
+/* list pages: header slides away while scrolling down, back on scroll up */
+['S-504-552','S-504-654'].forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const sc=sec.querySelector('.xsc'),fh=sec.querySelector('.fh');if(!sc||!fh)return;let last=0,acc=0;
+ sc.addEventListener('scroll',()=>{const y=sc.scrollTop,dy=y-last;last=y;if(y<20){fh.classList.remove('hide');acc=0;return}
+  if((dy>0)!==(acc>0))acc=0;acc+=dy;if(acc>24)fh.classList.add('hide');else if(acc<-24)fh.classList.remove('hide')},{passive:true});
+ new MutationObserver(()=>{if(!sec.hidden){fh.classList.remove('hide');last=0;acc=0}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+});
 </script></body>
 </html>
