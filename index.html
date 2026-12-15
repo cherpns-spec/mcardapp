@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797347250';
+ window.BUILD='1797347506';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3870,6 +3870,7 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
  function empty(o,txt){const d=document.createElement('div');d.className='a fv-empty';d.innerHTML='<i class="fi fi-rr-heart"></i><b>'+txt+'</b><span>กดรูปหัวใจในหน้ารายละเอียด เพื่อบันทึกไว้ดูภายหลัง</span>';o.grid.appendChild(d);size(o,420)}
  function render(){
   document.querySelectorAll('.op[data-op="1"] span:not(.new)').forEach(x=>{x.textContent='ทั้งหมด ('+(F.c.length+F.p.length)+')'});
+  {const me=document.getElementById('S-2392-7928');if(me){const lab=[...me.querySelectorAll('.t')].find(t=>/คูปอง\s*โปรโมชันที่ถูกใจ/.test(t.textContent));if(lab){let row=lab;for(let i=0;i<4&&row;i++){row=row.parentElement;const c=row&&[...row.querySelectorAll('.t')].find(t=>t!==lab&&/รายการ/.test(t.textContent));if(c){if(!c.dataset.fvw){c.dataset.fvw=1;c.style.width='auto';c.style.left='auto';c.style.right='0px'}c.textContent=(F.c.length+F.p.length)+' รายการ';break}}}}}
   [SC,SP].forEach(S=>S.querySelectorAll('[data-a^="r:9623:"] .t').forEach(t=>{const base=t.textContent.replace(/\s*\(\d+\)$/,'').trim();t.textContent=base+' ('+(base==='คูปอง'?F.c.length:F.p.length)+')'}));
   if(C){C.grid.innerHTML='';if(!F.c.length)empty(C,'ยังไม่มีคูปองที่ถูกใจ');else{F.c.forEach((id,i)=>{const r=RCP[id];if(!r)return;const n=C.tpl.cloneNode(true);n.dataset.fvr=id;n.style.cursor='pointer';n.style.left=(i%2?184.5:0)+'px';n.style.top=(Math.floor(i/2)*277.5)+'px';
     const ims=n.querySelectorAll('img');if(ims[0]){ims[0].src=r.src;ims[0].style.objectFit='cover'}const ts=n.querySelectorAll('.t');if(ts[0])ts[0].textContent=esc(r.brand);if(ts[1]){ts[1].textContent=esc(r.short||r.t);ts[1].style.cssText+=';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}
