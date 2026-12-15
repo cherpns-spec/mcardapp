@@ -2893,7 +2893,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797307426';
+ window.BUILD='1797307618';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3202,13 +3202,13 @@ function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  if(!dr){dr=document.createElement('div');dr.className='drow';dr.innerHTML='<img alt=""><span class="dl">ได้รับ</span><b></b><small></small>';bx.appendChild(dr);da=document.createElement('div');da.className='darr';da.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v9.5m0 0-3.6-3.6M8 12.5l3.6-3.6" stroke="#252525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';bx.appendChild(da)}
  dr.hidden=da.hidden=!dm;let bu=bx.querySelector('.bunit');if(!bu){bu=document.createElement('div');bu.className='bunit';bu.textContent='M Point';bx.appendChild(bu)}bx.classList.toggle('bigst',dm);bx.style.height=dm?'144px':'60px';bx.style.overflow=dm?'hidden':'';bx.parentElement.style.height=dm?'144px':'60px';bx.parentElement.style.top=dm?'72px':'42px';
  if(dm){const lg=q(id,'plogo').querySelector('img');dr.querySelector('img').src=lg?lg.src:p.logo;dr.querySelector('b').textContent=q(id,'rn').textContent;dr.querySelector('small').textContent=q(id,'ru').textContent;dr.classList.toggle('dim',!a||!!e);q(id,'oldchev').hidden=true;q(id,'oldrcv').hidden=true}
- {const di=q(id,'dinfo');di.hidden=!dm;if(dm){{const L=left(cur.k);di.querySelector('[data-tk~=dleft]').textContent=(L===Infinity?'ไม่จำกัด':f(Math.max(0,L))+' M Point')}}}
+ {const di=q(id,'dinfo');const dmx=dm||cur.k==='blueplus';di.hidden=!dmx;if(dmx){{const L=left(cur.k);di.querySelector('[data-tk~=dleft]').textContent=(L===Infinity?'ไม่จำกัด':f(Math.max(0,L))+' M Point')}}}
  qa(id,'sh').forEach(el=>{const t=parseFloat(el.style.top);el.dataset.d=!dm?0:(el.matches('[data-tk~=pills]')?114:(t>=500?-32:0))});q(id,'warn').dataset.d=dm?114:0;sec(id).dataset.dd=dm?20:0}
  {const em=cur.k==='blueplus',bx=q(id,'amtbox'),ti=q(id,'ofs').querySelector('.t');if(ti._o===undefined)ti._o=ti.textContent;
  if(!bx.querySelector('.ev')){bx.insertAdjacentHTML('beforeend','<div class="eadd eu" style="left:66px">M Point</div><div class="eadd earr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5m0 0L8.9 4.4M12.5 8l-3.6 3.6" stroke="#252525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="eadd ev"></div><div class="eadd eu eu2" style="left:190px"></div>')}
  bx.classList.toggle('ecard',em);ti.textContent=em?'จำนวนที่ต้องการโอน':ti._o;
- if(em){bx.style.height='78px';bx.style.overflow='';bx.parentElement.style.height='78px';bx.parentElement.style.top='42px';bx.querySelector('.ev').textContent=q(id,'rn').textContent;bx.querySelector('.eu2').textContent=q(id,'ru').textContent;bx.classList.toggle('edim',!a||!!e);{const big=f(a||0).length>5||q(id,'rn').textContent.length>5;bx.classList.toggle('elong',big)}q(id,'oldchev').hidden=true;q(id,'oldrcv').hidden=true;
-  qa(id,'sh').forEach(el=>{const t=parseFloat(el.style.top);el.dataset.d=el.matches('[data-tk~=pills]')?18:(t>=500?-128:0)});q(id,'warn').dataset.d=18;sec(id).dataset.dd=-110}}
+ if(em){bx.style.height='78px';bx.style.overflow='';bx.parentElement.style.height='78px';bx.parentElement.style.top='72px';bx.querySelector('.ev').textContent=q(id,'rn').textContent;bx.querySelector('.eu2').textContent=q(id,'ru').textContent;bx.classList.toggle('edim',!a||!!e);{const big=f(a||0).length>5||q(id,'rn').textContent.length>5;bx.classList.toggle('elong',big)}q(id,'oldchev').hidden=true;q(id,'oldrcv').hidden=true;
+  qa(id,'sh').forEach(el=>{const t=parseFloat(el.style.top);el.dataset.d=el.matches('[data-tk~=pills]')?48:(t>=500?-98:0)});q(id,'warn').dataset.d=48;sec(id).dataset.dd=-80}}
  {const r=q(id,'rate'),yb=r.parentElement;r.style.height='auto';const yh=Math.max(60,r.offsetHeight+16);yb.style.height=yh+'px';const off=yh-60;
  [q(id,'ofs'),q(id,'warn'),q(id,'dinfo'),...qa(id,'sh')].forEach(el=>{if(el)el.style.marginTop=(off+(+el.dataset.d||0))+'px'});sec(id).dataset.off=off}
  sec(id).querySelector('.xcv').style.height=(865+(e?28:0)+(+sec(id).dataset.off||0)+(+sec(id).dataset.dd||0))+'px'}
