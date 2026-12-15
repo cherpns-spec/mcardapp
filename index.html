@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797344544';
+ window.BUILD='1797344612';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3914,5 +3914,13 @@ window.emptyCat=function(label,kind){label=String(label||'').trim();let icon='';
  if(!icon)icon='<svg viewBox="0 0 24 24" fill="none" stroke="#252525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>';
  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  return '<div class="ic">'+icon+'</div><b>ยังไม่มี'+kind+'ในหมวด'+esc(label)+'</b><span>ตอนนี้ยังไม่มีรายการในหมวดนี้ ลองเลือกหมวดอื่น หรือกลับมาดูใหม่เร็วๆ นี้</span>'};
+</script><style>.cp-ic{left:0;top:14px;width:24px;height:24px;display:grid;place-items:center}.cp-ic svg,.cp-ic img{width:24px!important;height:24px!important;position:static!important;display:block}.cp-ic>div{position:relative!important;left:0!important;top:0!important;width:24px!important;height:24px!important}</style><script>
+/* reward category picker: icon in front of every category */
+(function(){
+ window.catIcon=function(label){label=String(label||'').trim();const cands=[...document.querySelectorAll('#S-7825-23085 [data-a="p:7825:23281"], #S-498-1164 .xhs > *')];
+  for(const c of cands){const t=[...c.querySelectorAll('.t')].map(x=>x.textContent.trim()).find(Boolean);if(t!==label)continue;const g=c.querySelector('svg,img');if(g){const host=g.parentElement!==c?g.parentElement:g;return host.tagName==='DIV'?'<div>'+host.innerHTML+'</div>':host.outerHTML}}return ''};
+ const FALL='<svg viewBox="0 0 24 24" fill="none" stroke="#252525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
+ document.querySelectorAll('#S-7825-23281 [data-a="catpick"]').forEach(r=>{if(r.querySelector('.cp-ic'))return;const t=r.querySelector('.t');if(!t)return;const box=t.parentElement;const ic=document.createElement('div');ic.className='a cp-ic';ic.innerHTML=catIcon(t.textContent)||FALL;r.insertBefore(ic,r.firstChild);box.style.left='36px';box.style.width='325px';t.style.width='325px'});
+})();
 </script></body>
 </html>
