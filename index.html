@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797343290';
+ window.BUILD='1797343378';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3001,9 +3001,9 @@ window.addSwipe=swipe;
  function setPoints(old,nw){const re=new RegExp(fmt(old).replace(/,/g,'\\,'),'g');const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.includes(fmt(old)))n.nodeValue=n.nodeValue.split(fmt(old)).join(fmt(nw))}}
  window.openRedeem=(el)=>{const sec=el.closest('.spec');const btn=el.closest('[data-a]');const m=(btn.textContent||'').match(/([\d,]+)\s*M Point/);cost=m?+m[1].replace(/,/g,''):1;
   const tt=[...sec.querySelectorAll('.t')].map(x=>x.textContent.trim()).find(x=>x.length>30&&!x.includes('M Point คงเหลือ'))||'คูปองรีวอร์ด';title=tt;
-  $1('#rdTitle').textContent=title;$1('#rdCost').textContent='-'+fmt(cost)+' M Point';$1('#rdBal').textContent=fmt(POINTS)+' M Point';$1('#rdAfter').textContent=fmt(POINTS-cost)+' M Point';$1('#rdm').hidden=false};
+  $1('#rdTitle').textContent=title;$1('#rdCost').textContent='-'+fmt(cost)+' M Point';if(window.MP&&cost>MP.v){if(window.toast)toast('M Point ไม่เพียงพอ');return}$1('#rdBal').textContent=fmt(MP.v)+' M Point';$1('#rdAfter').textContent=fmt(MP.v-cost)+' M Point';$1('#rdm').hidden=false};
  function dots(){document.querySelectorAll('#rdpin .dots i').forEach((d,i)=>d.classList.toggle('on',i<pin.length))}
- function success(){const old=POINTS;POINTS-=cost;setPoints(old,POINTS);$1('#okTitle').textContent=title;$1('#okCode').textContent='SOL-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ function success(){MP.lock=true;MP.set(MP.v-cost);$1('#okTitle').textContent=title;$1('#okCode').textContent='SOL-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
   $1('#rdpin').hidden=true;$1('#rdok').hidden=false;let left=15*60;clearInterval(tmr);const upd=()=>{const m=Math.floor(left/60),s=left%60;$1('#okTimer').textContent=m+':'+String(s).padStart(2,'0');if(left>0)left--};upd();tmr=setInterval(upd,1000)}
  window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#rdm,#rdpin,#rdok');if(!t)return;e.stopPropagation();
   if(e.target.classList.contains('rs')){$1('#rdm').hidden=true;return}
@@ -3822,15 +3822,20 @@ document.getElementById('topInbox').onclick=null;</script><script>
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('#iw [data-t]');if(!el)return;const f=MAP[el.dataset.t];if(!f)return;e.stopImmediatePropagation();e.preventDefault();iw.hidden=true;f()},true);
 })();
 </script><script>
-/* home: simulated M Point balance cycling (thousands -> ten-thousands -> hundred-thousands), rate 25 baht = 1 M Point */
-(function(){const v=document.getElementById('ptV'),b=document.getElementById('ptB');if(!v||!b)return;
- const RATE=25,VALS=[2480,7350,15760,48300,126450,385900,900000];let i=VALS.length-1,cur=VALS[i],anim;
- const fmt=n=>Math.round(n).toLocaleString('en-US');
- const baht=n=>{const x=n*RATE;return x.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})};
- const show=n=>{v.textContent=fmt(n);b.textContent='= '+baht(Math.round(n))+' บาท'};
- const go=to=>{cancelAnimationFrame(anim);const from=cur,t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);show(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step);else{cur=to;show(to)}};anim=requestAnimationFrame(step)};
- show(cur);
- setInterval(()=>{if(!v.offsetParent||document.hidden)return;i=(i+1)%VALS.length;go(VALS[i])},3500);
+/* app-wide simulated M Point balance: one value shown everywhere; home cycles 1,000s -> 100,000s; rate 25 baht = 1 M Point */
+(function(){const RATE=25,fmt=n=>Math.round(n).toLocaleString('en-US');
+ const baht=n=>fmt(n*RATE);
+ const P=[],B=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue;if(t.includes('900,000'))P.push([n,t]);else if(t.includes('112,500'))B.push([n,t])}}
+ const MP=window.MP={v:900000,lock:false,set(n){n=Math.max(0,Math.round(n));MP.v=n;const f=fmt(n),bb=baht(n);P.forEach(([x,t])=>{x.nodeValue=t.split('900,000').join(f)});B.forEach(([x,t])=>{x.nodeValue=t.split('112,500').join(bb)});MP.refresh()},
+  refresh(){document.querySelectorAll('[data-a="redeem"]').forEach(b=>{const m=(b.textContent||'').match(/แลก\s*([\d,]+)\s*M Point/)||(b.textContent||'').match(/([\d,]+)\s*M Point/);const c=m?+m[1].replace(/,/g,''):0;const off=c>MP.v;b.classList.toggle('mp-off',off);if(b.id==='rcBtn'){const nt=document.getElementById('rcNtc');if(nt){if(off){nt.dataset.mpold=nt.dataset.mpold||nt.textContent;nt.textContent='M Point ไม่เพียงพอ ขาดอีก '+fmt(c-MP.v)+' M Point';nt.classList.add('mp-off')}else if(nt.dataset.mpold){nt.textContent=nt.dataset.mpold;delete nt.dataset.mpold;nt.classList.remove('mp-off')}}}})}};
+ const VALS=[2480,7350,15760,48300,126450,385900,900000];let i=VALS.length-1,cur=MP.v,anim;
+ const go=to=>{cancelAnimationFrame(anim);const from=cur,t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);MP.set(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step);else{cur=to;MP.set(to)}};anim=requestAnimationFrame(step)};
+ MP.set(MP.v);
+ const v=document.getElementById('ptV');
+ setInterval(()=>{if(MP.lock||!v||!v.offsetParent||document.hidden||document.querySelector('section.spec:not([hidden])')||!document.getElementById('home')||document.getElementById('home').hidden)return;i=(i+1)%VALS.length;go(VALS[i])},3500);
+ /* re-check redeem buttons whenever a coupon detail opens */
+ if(window.openRcp){const o=window.openRcp;window.openRcp=function(){const nt=document.getElementById('rcNtc');if(nt){delete nt.dataset.mpold;nt.classList.remove('mp-off')}const r=o.apply(this,arguments);MP.refresh();return r}}
+ new MutationObserver(()=>MP.refresh()).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 })();
-</script></body>
+</script><style>.mp-off{filter:grayscale(1);opacity:.55;pointer-events:none}#rcBtn.mp-off{filter:none;opacity:1;background:#e3e3e3!important;color:#a3a3a3!important}#rcNtc.mp-off{filter:none;opacity:1;pointer-events:auto;background:#fff1f1;border-color:#ffc9c9;color:#bb0000}</style></body>
 </html>
