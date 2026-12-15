@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797345969';
+ window.BUILD='1797346215';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3003,7 +3003,7 @@ window.addSwipe=swipe;
   const tt=[...sec.querySelectorAll('.t')].map(x=>x.textContent.trim()).find(x=>x.length>30&&!x.includes('M Point คงเหลือ'))||'คูปองรีวอร์ด';title=tt;
   $1('#rdTitle').textContent=title;$1('#rdCost').textContent='-'+fmt(cost)+' M Point';if(window.MP&&cost>MP.v){if(window.toast)toast('M Point ไม่เพียงพอ');return}$1('#rdBal').textContent=fmt(MP.v)+' M Point';$1('#rdAfter').textContent=fmt(MP.v-cost)+' M Point';$1('#rdm').hidden=false};
  function dots(){document.querySelectorAll('#rdpin .dots i').forEach((d,i)=>d.classList.toggle('on',i<pin.length))}
- function success(){MP.lock=true;MP.set(MP.v-cost);$1('#okTitle').textContent=title;$1('#okCode').textContent='SOL-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ function success(){MP.lock=true;MP.set(MP.v-cost);if(window.addRedeemed)try{addRedeemed(title)}catch(e){}$1('#okTitle').textContent=title;$1('#okCode').textContent='SOL-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
   $1('#rdpin').hidden=true;$1('#rdok').hidden=false;let left=15*60;clearInterval(tmr);const upd=()=>{const m=Math.floor(left/60),s=left%60;$1('#okTimer').textContent=m+':'+String(s).padStart(2,'0');if(left>0)left--};upd();tmr=setInterval(upd,1000)}
  window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#rdm,#rdpin,#rdok');if(!t)return;e.stopPropagation();
   if(e.target.classList.contains('rs')){$1('#rdm').hidden=true;return}
@@ -3958,7 +3958,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   set('เฉพาะคุณเท่านั้น','foryou',ALL.slice().sort((a,b)=>((a+b).length%3)-1).slice(0,16));}
  const DR=/เครื่องดื่ม|กาแฟ|ชานม|ชาไข่มุก|น้ำแร่|Tea|Coffee|Juice/i;
  const DRINK=F2.concat(keys.filter(k=>!F2.includes(k)&&DR.test(D[k].brand+' '+D[k].title+' '+(D[k].summary||''))));
- if(RW.NAME){RW.L.drink=DRINK;RW.NAME['Coffee or Tea']='drink'}
+ if(RW.NAME){RW.L.drink=DRINK;RW.NAME['Coffee or Tea']='drink'};window.__DRINK=DRINK;
  const esc=t=>String(t==null?'':t);
  function setup(box){const tpl=box.querySelector('[data-a="p:7825:23217"]');const wrap=tpl.parentElement;const sc=wrap.parentElement;const sp=sc.querySelector('i.sp');return {box,tpl:tpl.cloneNode(true),wrap,sc,sp}}
  const A=setup(S1),B=setup(S2);
@@ -3984,6 +3984,23 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  paint();render(A,ONE);render(B,DRINK);
 })();
 </script><script>/* rewards tab wording */document.querySelectorAll('#S-7825-23085 .t').forEach(t=>{if(t.textContent.trim()==='โปรโมชันที่คุณอาจสนใจ'){t.textContent='รีวอร์ดที่คุณอาจสนใจ';t.style.width='auto'}});</script><script>
+/* rewards tab "รีวอร์ดที่คุณอาจสนใจ": drop the travel row; restaurant + drink rows show related coupons */
+(function(){const RW=window.__RW;const S=document.getElementById('S-7825-23085');if(!RW||!S)return;const {D,IDX}=RW;
+ const rowOf=txt=>{const t=[...S.querySelectorAll('.t')].find(e=>e.textContent.trim()===txt);return t?t.parentElement.parentElement:null};
+ const rT=rowOf('เพราะคุณค้นหา “ท่องเที่ยว”'),rF=rowOf('เพราะคุณค้นหา “ร้านอาหาร”'),rD=rowOf('เพราะคุณค้นหา “เครื่องดื่ม”');
+ if(rT){const sec=rT.parentElement,cut=parseFloat(rT.style.height)+24;rT.remove();sec.style.height=(parseFloat(sec.style.height)-cut)+'px';const top=parseFloat(sec.style.top);
+  [...sec.parentElement.children].forEach(k=>{const t=parseFloat(k.style.top);if(k!==sec&&t>top)k.style.top=(t-cut)+'px'});const root=sec.parentElement;root.style.height=(parseFloat(root.style.height)-cut)+'px';const xcv=S.querySelector('.xcv');if(xcv)xcv.style.height=(parseFloat(xcv.style.height)-cut)+'px'}
+ function fill(row,ids){if(!row)return;const sc=row.children[1];const cs=[...sc.querySelectorAll('[data-a="p:7825:23217"]')];const tpl=cs.find(c=>{const t=c.querySelectorAll('.t')[2];return t&&/^\d/.test(t.textContent.trim())})||cs[0];if(!tpl)return;const t0=tpl.cloneNode(true);t0.removeAttribute('data-a');const sp=sc.querySelector('i.sp');
+  sc.querySelectorAll('[data-a="p:7825:23217"]').forEach(c=>c.remove());const list=ids.slice(0,20);
+  list.forEach((k,i)=>{const d=D[k],r=RCP[IDX[k]];const c=t0.cloneNode(true);c.dataset.rwk=k;c.style.cursor='pointer';c.style.left=(16+i*164)+'px';
+   const im=c.querySelector('img');if(im){im.src=(r&&r.src)||d.img;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=d.brand||'';if(ts[1]){ts[1].textContent=d.title||'';ts[1].style.cssText+=';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}
+   if(ts[2]){const pt=d.points||0;ts[2].style.width='auto';if(pt>0)ts[2].textContent=pt.toLocaleString('en-US');else{ts[2].textContent=d.label||'ลงทะเบียน';ts[2].style.left='0px';const ic=ts[2].previousElementSibling;if(ic)ic.style.display='none'}}
+   sc.appendChild(c)});if(sp)sp.style.left=(16+list.length*164+8)+'px';sc.scrollLeft=0}
+ const DR=window.__DRINK||[];
+ fill(rF,Object.keys(D).filter(k=>D[k].cat==='food'&&!DR.includes(k)).concat(Object.keys(D).filter(k=>D[k].cat==='food'&&DR.includes(k))));
+ fill(rD,DR);
+})();
+</script><script>
 /* rewards tab: last section "รีวอร์ดทั้งหมด" = every reward, 2-column list, lazy load 10 at a time (no arrow) */
 (function(){const RW=window.__RW;const S=document.getElementById('S-7825-23085');if(!RW||!S)return;const {D,IDX,L}=RW;
  const h=[...S.querySelectorAll('.t')].find(e=>e.textContent.trim()==='รีวอร์ดทั้งหมด');if(!h)return;let sec=h;for(let i=0;i<8&&sec;i++){sec=sec.parentElement;if(sec&&sec.querySelectorAll('[data-a="p:7825:23217"]').length>=2)break}if(!sec)return;
@@ -4000,6 +4017,20 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   if(now)return go();loader(true);fit(shown+2);pending=setTimeout(go,650)}
  grid.innerHTML='';more(true);
  if(sc)sc.addEventListener('scroll',()=>{if(sc.scrollTop+sc.clientHeight>sc.scrollHeight-300)more(false)},{passive:true});
+})();
+</script><script>
+/* คูปองของฉัน: opens on "แลกพร้อมใช้" (redeemed coupons, original design); coupons redeemed in the app are added there */
+(function(){const S=document.getElementById('S-655-10039');if(!S)return;
+ const o=window.specPush;if(typeof o==='function'){window.specPush=function(id){if(id==='655:10018')id='655:10039';return o.call(this,id)}}
+ const cards=()=>[...S.querySelectorAll('[data-a="coupon"],[data-rdm]')];const first=S.querySelector('[data-a="coupon"]');if(!first)return;const grid=first.parentElement;
+ const ready=cards().find(c=>/พร้อมใช้/.test(c.textContent))||first;const tpl=ready.cloneNode(true);
+ const root=grid.parentElement,xcv=S.querySelector('.xcv');
+ function layout(){const cs=[...grid.children].filter(c=>c.matches('[data-a="coupon"],[data-rdm]')&&c.style.display!=='none');cs.forEach((c,i)=>{c.style.left=(i%2?200.5:16)+'px';c.style.top=(Math.floor(i/2)*286.5)+'px'});
+  const h=Math.ceil(cs.length/2)*286.5-8;grid.style.height=h+'px';root.style.height=(88+h+32)+'px';if(xcv)xcv.style.height=Math.max(852,110+88+h+32+34)+'px'}
+ window.addRedeemed=function(title){const r=window._rcp;const c=tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.rdm=r&&r.id!=null?r.id:'x';c.style.cursor='pointer';
+  const im=c.querySelector('img');if(im&&r){im.src=r.src;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=(r&&r.brand)||'';if(ts[1])ts[1].textContent=(r&&(r.short||r.t))||title||'';if(ts[2])ts[2].textContent='พร้อมใช้';
+  grid.insertBefore(c,grid.firstChild);layout()};
+ window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-655-10039 [data-rdm]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();const i=(window.RCP||[]).findIndex(x=>String(x.id)===c.dataset.rdm);if(i>=0)openRcp(i)},true);
 })();
 </script></body>
 </html>
