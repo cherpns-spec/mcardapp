@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797346939';
+ window.BUILD='1797346982';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4098,5 +4098,12 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   rp.querySelector('.rp').innerHTML=rel.map(m=>'<button class="pc pr" data-rpi="'+m.idx+'"><img src="'+esc(m.p.img)+'" alt=""><small>'+esc(brandOf(m.p))+'</small><b>'+esc((m.p.title||'').replace(/^\s*\[[^\]]+\]\s*/,''))+'</b></button>').join('');rp.querySelector('.rp').scrollLeft=0;rp.style.display=rel.length?'':'none'}catch(e){}return r};
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#pmRelP [data-rpi]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.rpi);const sc=document.querySelector('#S-promo .xsc');if(sc)sc.scrollTop=0},true);
 })();
+</script><script>
+/* transfer pages (in/out, every partner): remove the exchange-rate label + rate box, pull the rest up */
+(function(){['ptin','ptout','ptoutaa','ptoutrop'].forEach(sid=>{const S=document.getElementById('S-'+sid);if(!S)return;const t=[...S.querySelectorAll('.t')].find(e=>/อัตราแลกเปลี่ยน/.test(e.textContent));if(!t)return;
+ const blk=t.parentElement,box=blk.parentElement;if(blk.dataset.rateCut)return;blk.dataset.rateCut=1;const cut=parseFloat([...box.children].filter(k=>k!==blk).map(k=>parseFloat(k.style.top)).sort((a,b)=>a-b)[0]||158)-parseFloat(blk.style.top);
+ blk.style.display='none';[...box.children].forEach(k=>{if(k!==blk){const tp=parseFloat(k.style.top);if(!isNaN(tp))k.style.top=(tp-cut)+'px'}});
+ let cur=box;for(let lvl=0;lvl<2&&cur&&cur.parentElement;lvl++){const h=parseFloat(cur.style.height);if(!isNaN(h))cur.style.height=(h-cut)+'px';const top=parseFloat(cur.style.top),par=cur.parentElement;[...par.children].forEach(k=>{if(k!==cur){const tp=parseFloat(k.style.top);if(!isNaN(tp)&&tp>top)k.style.top=(tp-cut)+'px'}});cur=par}
+})})();
 </script></body>
 </html>
