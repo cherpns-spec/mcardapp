@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797345404';
+ window.BUILD='1797345481';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3953,6 +3953,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  const esc=t=>String(t==null?'':t);
  function setup(box){const tpl=box.querySelector('[data-a="p:7825:23217"]');const wrap=tpl.parentElement;const sc=wrap.parentElement;const sp=sc.querySelector('i.sp');return {box,tpl:tpl.cloneNode(true),wrap,sc,sp}}
  const A=setup(S1),B=setup(S2);
+ [S1,S2].forEach(box=>box.querySelectorAll('.a').forEach(el=>{const t=[...el.querySelectorAll(':scope > .t, :scope > .a > .t')].map(x=>x.textContent.trim());if(t.includes('Title')&&el.textContent.includes('Button'))el.style.display='none'}));
  function render(o,ids){o.wrap.innerHTML='';const list=ids.slice(0,20);list.forEach((k,i)=>{const d=D[k],r=RCP[IDX[k]];const c=o.tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.rwk=k;c.style.left=(i*164)+'px';c.style.cursor='pointer';
    const im=c.querySelector('img');if(im){im.src=(r&&r.src)||d.img;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=esc(d.brand);if(ts[1]){ts[1].textContent=esc(d.title);ts[1].style.cssText+=';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}
    if(ts[2]){const pt=d.points||0;ts[2].style.width='auto';if(pt>0)ts[2].textContent=pt.toLocaleString('en-US');else{ts[2].textContent=d.label||'ลงทะเบียน';ts[2].style.left='0px';const ic=ts[2].previousElementSibling;if(ic)ic.style.display='none'}}
