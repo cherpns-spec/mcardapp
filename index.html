@@ -2898,7 +2898,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797321469';
+ window.BUILD='1797321587';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3465,8 +3465,14 @@ function fix(root){
   const d=(pr.left+pr.right)/2-(l2+r2)/2;if(Math.abs(d)<1||Math.abs(d)>20)return;
   kids.forEach(k=>{k.style.left=(parseFloat(k.style.left)||0)+d+'px'});t.dataset.cx=1});
 }
-window.autoCenter=function(){document.querySelectorAll('section.spec').forEach(sp=>{const h=sp.hidden;if(h){sp.hidden=false;sp.style.visibility='hidden'}try{fix(sp)}catch(e){}if(h){sp.hidden=true;sp.style.visibility=''}})};
+function fixScreen(sp){const cx=sp.getBoundingClientRect().left+196.5;
+ sp.querySelectorAll('.a.t').forEach(t=>{if(t.dataset.cc||t.dataset.cx||!t.textContent.trim()||t.closest('[hidden]')||t.querySelector('br,ul,ol,li,input'))return;
+  const cs=getComputedStyle(t);if(cs.whiteSpace!=='nowrap')return;const r=t.getBoundingClientRect();if(r.width<30)return;
+  const bc=(r.left+r.right)/2;if(!((cs.textAlign==='center'&&Math.abs(bc-cx)<20)||(Math.abs(bc-cx)<4&&r.width<260)))return;
+  const rg=document.createRange();rg.selectNodeContents(t);const tr=rg.getBoundingClientRect();const d=cx-(tr.left+tr.right)/2;
+  if(Math.abs(d)<0.8||Math.abs(d)>20)return;t.style.left=(parseFloat(t.style.left)||0)+d+'px';t.dataset.cc=1})}
+window.autoCenter=function(){document.querySelectorAll('section.spec').forEach(sp=>{const h=sp.hidden;if(h){sp.hidden=false;sp.style.visibility='hidden'}try{fix(sp);fixScreen(sp)}catch(e){}if(h){sp.hidden=true;sp.style.visibility=''}})};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(autoCenter,50));
-if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id){const r=_ss.apply(this,arguments);setTimeout(()=>{try{const el=sEl(id);if(el&&!el.hidden)fix(el)}catch(e){}},80);return r}}
+if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id){const r=_ss.apply(this,arguments);setTimeout(()=>{try{const el=sEl(id);if(el&&!el.hidden){fix(el);fixScreen(el)}}catch(e){}},80);return r}}
 })();</script></body>
 </html>
