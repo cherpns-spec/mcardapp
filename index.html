@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797344265';
+ window.BUILD='1797344544';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3525,8 +3525,15 @@ if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id)
    const im=c.querySelector('img');if(im){im.src=(PXL[k]&&PXL[k].bn)||im.src;im.style.objectFit='cover'}
    const ts=[...c.querySelectorAll('.a.t')];if(ts[0])ts[0].textContent=d[0];if(ts[1])ts[1].textContent=d[1];if(ts[2])ts[2].textContent=d[2];
    ts.slice(3).forEach((t,j)=>{if(j===0)t.textContent='#โอนคะแนน';else t.remove()});list.appendChild(c)})}
+ const CC='โปรฯบัตรเครดิต',CCIDS=['7594','7593','7592','7580','m-travel-7555','m-travel-6071','m-travel-8138','m-travel-7571','8244'];
+ function ccCards(){list.innerHTML='';let n=0;CCIDS.forEach(id=>{const pi=(typeof PROMOS!=='undefined'?PROMOS:[]).findIndex(x=>x&&String(x.id)===id);if(pi<0)return;const p=PROMOS[pi];const c=tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.ccp=pi;c.style.cursor='pointer';c.style.top=(n*156)+'px';
+   const im=c.querySelector('img');if(im){im.src=p.img;im.style.objectFit='cover'}
+   const ts=[...c.querySelectorAll('.a.t')];if(ts[0])ts[0].textContent=p.title;if(ts[1])ts[1].textContent=p.summary||'';if(ts[2])ts[2].textContent=p.period||'';
+   ts.slice(3).forEach((t,j)=>{if(j===0){t.textContent='#บัตรเครดิต';t.style.width='auto'}else t.remove()});list.appendChild(c);n++});return n}
+ window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-504-654 [data-ccp]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.ccp)},true);
  function apply(n){cur=n;setTitle(n);
-  if(n===TX){chips.hidden=true;list.style.top='189px';banImg.src='s/d24a29c081.jpg';banImg.style.objectFit='cover';txCards();fit(TXL.length)}
+  if(n===CC){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards())}
+  else if(n===TX){chips.hidden=true;list.style.top='189px';banImg.src='s/d24a29c081.jpg';banImg.style.objectFit='cover';txCards();fit(TXL.length)}
   else{list.style.top='189px';list.style.height=ORIG.lh;list.innerHTML=ORIG.list;banImg.src=ORIG.ban;wrap.style.height=(parseFloat(ORIG.wrap)-64)+'px';xcv.style.height=(parseFloat(ORIG.xcv)-64)+'px'}
   const sc=sec.querySelector('.xsc');if(sc)sc.scrollTop=0}
  window.openCampaign=n=>{specPush('504:654');apply(n||cur)};
