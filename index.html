@@ -2899,7 +2899,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797325759';
+ window.BUILD='1797325907';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3532,6 +3532,26 @@ if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id)
   sh.addEventListener('click',e=>{e.stopPropagation();const r=e.target.closest('[data-ci]');if(r){apply(CAMPS[+r.dataset.ci].name);sh.remove();return}if(e.target.classList.contains('cps-scrim'))sh.remove()});
   sec.appendChild(sh);if(window.addSwipe)addSwipe(()=>sh.isConnected?sh.querySelector('.cps-pan'):null,()=>sh.remove())}
  new MutationObserver(()=>{if(sec.hidden){const sh=sec.querySelector('.cpsh');if(sh)sh.remove()}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+/* bottom tab bar: follows the scroll like Facebook — slides away while scrolling down, comes back on scroll up, snaps at rest */
+(function(){const bar=document.getElementById('tbx');if(!bar)return;
+ const H=124;let off=0,tmr=null;const last=new WeakMap();
+ function set(v,anim){off=Math.max(0,Math.min(H,v));bar.style.transition=anim?'transform .22s cubic-bezier(.2,.8,.2,1)':'none';bar.style.transform=off?'translate3d(0,'+off+'px,0)':''}
+ window.tbShow=()=>set(0,true);
+ document.addEventListener('scroll',e=>{const el=e.target;if(!el||el===document||!el.getBoundingClientRect)return;
+  if(!bar.offsetParent||getComputedStyle(bar).display==='none')return;
+  if(el.closest&&el.closest('.cpsh,.rsheet,#sheet,#qrs,#iw,.fsheet'))return;
+  const y=el.scrollTop,p=last.has(el)?last.get(el):y;last.set(el,y);const dy=y-p;if(!dy)return;
+  const max=el.scrollHeight-el.clientHeight;
+  if(y<=8){set(0,true);return}
+  if(y>=max-2&&dy<0)return;
+  set(off+dy,false);
+  clearTimeout(tmr);tmr=setTimeout(()=>{if(el.scrollTop<=8)set(0,true);else set(off>H/2?H:0,true)},140);
+ },true);
+ bar.addEventListener('click',()=>set(0,true),true);
+ new MutationObserver(()=>set(0,true)).observe(document.getElementById('phone')||document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
