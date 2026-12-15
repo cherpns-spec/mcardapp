@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797341710';
+ window.BUILD='1797341890';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3774,6 +3774,7 @@ document.getElementById('topInbox').onclick=null;</script><script>
 </script><style>#topInbox{position:relative}#topInbox .ibdot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#FF3B30;border:1.5px solid #fff;box-sizing:content-box;pointer-events:none}</style><style>
 .pbn{position:relative;flex:none;width:361px;height:135px;border:0;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;background:#ddd;text-align:left}
 .pbn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pbn .ph{position:absolute;right:18px;top:14px;width:107px;height:107px;border-radius:14px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px #0000004d;transform:rotate(5deg);background:#fff}.pbn .ph img{position:static!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block}
 .pbn .tx{position:absolute;left:16px;top:14px;bottom:14px;width:196px;display:flex;flex-direction:column;align-items:flex-start;color:#fff;font-family:'IBM Plex Sans Thai',sans-serif;white-space:normal;text-shadow:0 1px 8px #0000002e}
 .pbn .tg{font:600 11px/16px 'IBM Plex Sans Thai',sans-serif;background:#ffffff33;border-radius:99px;padding:1px 8px;text-shadow:none}
 .pbn b{font:700 17px/22px 'IBM Plex Sans Thai',sans-serif;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -3789,7 +3790,7 @@ document.getElementById('topInbox').onclick=null;</script><script>
  const ART={food:1,travel:1,shop:1,act:1,beauty:1,learn:1,bank:1};
  const parse=t=>{const m=/^\s*\[([^\]]+)\]\s*(.*)$/.exec(t);if(m)return [m[1],m[2]];return [t,''];};
  const banner=m=>{const c=CAT[m.id]||['shop','ช้อปปิ้ง'];const k=ART[c[0]]?c[0]:'shop';const [h,sub]=parse(m.p.title);
-  return '<button class="pbn" data-pbx="'+m.idx+'" aria-label="'+esc(m.p.title)+'"><img src="h/pb_'+k+'.jpg" alt=""><div class="tx"><span class="tg">'+esc(c[1])+'</span><b>'+esc(h)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'<small>'+esc(m.p.period||'')+'</small>')+'<span class="go">ดูรายละเอียด</span></div></button>'};
+  return '<button class="pbn" data-pbx="'+m.idx+'" aria-label="'+esc(m.p.title)+'"><img src="h/pbg_'+k+'.jpg" alt=""><div class="ph"><img src="'+esc(m.p.img)+'" alt=""></div><div class="tx"><span class="tg">'+esc(c[1])+'</span><b>'+esc(h)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'<small>'+esc(m.p.period||'')+'</small>')+'<span class="go">ดูรายละเอียด</span></div></button>'};
  const setCard=(card,m)=>{if(!card||!m)return;card.dataset.pbx=m.idx;card.style.cursor='pointer';const im=card.querySelector('img');if(im){im.src=m.p.img;im.style.objectFit='cover'}const t=card.querySelectorAll('.t');if(t[0]){t[0].textContent=m.p.title;t[0].style.display='-webkit-box';t[0].style.webkitLineClamp='4';t[0].style.webkitBoxOrient='vertical';t[0].style.overflow='hidden';t[0].style.whiteSpace='normal'}if(t[1])t[1].textContent=m.p.period||''};
  let used=0;const take=n=>{const a=R.slice(used,used+n);used+=n;return a};
  const heads=[...S.querySelectorAll('.t')].filter(e=>/^(โปรโมชันเด่นเดือนนี้|แนะนำสำหรับคุณ)$/.test(e.textContent.trim()));
