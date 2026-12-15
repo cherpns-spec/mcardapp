@@ -73,7 +73,7 @@ html.standalone,html.standalone body{background:#fff;height:100%;overflow:hidden
 </style>
 <style>
 .topic button{transition:width .2s,height .2s,font-size .2s,background .2s,box-shadow .2s,transform .2s}
-.topic.mini{top:72px}
+.topic.mini{top:60px}
 .topic.mini button{width:40px;height:40px;font-size:16px;background:#ffffffd9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:#ffffff;box-shadow:0 2px 10px #0000001f}
 </style>
 <style>
@@ -273,7 +273,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 </style>
 <div class="sb" id="sb"><span>9:41</span><svg width="78" height="13" viewBox="0 0 78 13"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.5a10 10 0 0 1 13 0l-1.4 1.5a8 8 0 0 0-10.2 0zM32.6 6.4a6 6 0 0 1 7.8 0L39 7.9a4 4 0 0 0-5 0zM36.5 11.5 34.5 9.5a3 3 0 0 1 4 0z"/><rect x="51" y=".5" width="24" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="53" y="2.5" width="20" height="8" rx="2"/><rect x="76" y="4.5" width="1.5" height="4" rx=".7" opacity=".4"/></svg></div>
 <div id="sbbg" style="position:absolute;top:0;left:0;right:0;height:54px;background:#f0f5fb;z-index:29;display:none"></div><div class="topbar" id="topbar"><b id="tbTitle"></b></div>
-<div class="topic" id="topic"><button class="pr" data-go="scan" aria-label="สแกน"><i class="fi fi-rr-expand"></i></button><button class="pr" data-go="search" aria-label="ค้นหา"><i class="fi fi-rr-search"></i></button></div>
+<div class="topic" id="topic"><button class="pr" data-go="scan" aria-label="สแกน"><i class="fi fi-rr-expand"></i></button><button class="pr" data-go="search" aria-label="ค้นหา"><i class="fi fi-rr-search"></i></button><button class="pr" id="topInbox" aria-label="ข้อความ"><i class="fi fi-rr-envelope"></i></button></div>
 
 <!-- HOME -->
 <style>
@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797326601';
+ window.BUILD='1797327346';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3566,5 +3566,5 @@ if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id)
  new MutationObserver(()=>set(0,true)).observe(document.getElementById('phone')||document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 })();
 </script>
-</body>
+<script>document.getElementById('topInbox').addEventListener('click',e=>{e.stopPropagation();if(typeof setTab==='function')setTab('inbox')});</script></body>
 </html>
