@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797329484';
+ window.BUILD='1797329560';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3637,7 +3637,12 @@ document.getElementById('topInbox').onclick=null;</script><script>
  const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  function barH(){if(!tbx||!tbx.offsetParent)return 0;const m=/translate3d\(0px?,\s*([\d.]+)px/.exec(tbx.style.transform||'');const off=m?+m[1]:0;return Math.max(0,80-off)}
  function attach(host,sc,withBar){if(!host||!sc||sc._tt)return;sc._tt=1;const b=document.createElement('button');b.className='totop';b.setAttribute('aria-label','เลื่อนขึ้น');b.innerHTML=ARROW+'<span>เลื่อนขึ้น</span>';host.appendChild(b);
-  const upd=()=>{b.classList.toggle('on',sc.scrollTop>700&&sc.scrollHeight>sc.clientHeight*2);b.style.bottom=(withBar||host.querySelector('.bb:not([style*="display: none"])')?16+barH():32)+'px'};
+  let last=sc.scrollTop,acc=0,tm=null;const hide=()=>{b.classList.remove('on')};
+  const pos=()=>{const bh=(withBar||host.querySelector('.bb:not([style*="display: none"])'))?barH():0;b.style.bottom=(bh?bh+36:28)+'px'};
+  const upd=()=>{const y=sc.scrollTop,dy=y-last;last=y;pos();
+   if(y<700||sc.scrollHeight<=sc.clientHeight*2){acc=0;hide();return}
+   if((dy<0)!==(acc<0))acc=0;acc+=dy;
+   if(acc<-60){b.classList.add('on');clearTimeout(tm);tm=setTimeout(hide,2200)}else if(acc>20){hide()}};
   sc.addEventListener('scroll',upd,{passive:true});if(tbx)new MutationObserver(upd).observe(tbx,{attributes:true,attributeFilter:['style']});
   b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();sc.scrollTo({top:0,behavior:'smooth'})})}
  document.querySelectorAll('section.spec').forEach(sec=>attach(sec,sec.querySelector('.xsc'),false));
