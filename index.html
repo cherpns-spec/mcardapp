@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797330077';
+ window.BUILD='1797330118';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3547,23 +3547,25 @@ if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id)
 })();
 </script>
 <script>
-/* bottom tab bar: follows the scroll like Facebook — slides away while scrolling down, comes back on scroll up, snaps at rest */
-(function(){const bar=document.getElementById('tbx');if(!bar)return;
- const H=124;let off=0,tmr=null;const last=new WeakMap();
- function set(v,anim){off=Math.max(0,Math.min(H,v));bar.style.transition=anim?'transform .22s cubic-bezier(.2,.8,.2,1)':'none';bar.style.transform=off?'translate3d(0,'+off+'px,0)':''}
- window.tbShow=()=>set(0,true);
+/* bottom tab bars (home bar and each tab page's own bar): follow the scroll like Facebook */
+(function(){const tbx=document.getElementById('tbx');
+ const H=124,OFF=new WeakMap(),last=new WeakMap();let tmr=null;
+ function set(bar,v,anim){const o=Math.max(0,Math.min(H,v));OFF.set(bar,o);bar.style.transition=anim?'transform .22s cubic-bezier(.2,.8,.2,1)':'none';bar.style.transform=o?'translate3d(0,'+o+'px,0)':''}
+ function bars(){return [tbx,...document.querySelectorAll('section.spec .bb')].filter(Boolean)}
+ window.tbShow=()=>bars().forEach(b=>set(b,0,true));
  document.addEventListener('scroll',e=>{const el=e.target;if(!el||el===document||!el.getBoundingClientRect)return;
-  if(!bar.offsetParent||getComputedStyle(bar).display==='none')return;
   if(el.closest&&el.closest('.cpsh,.rsheet,#sheet,#qrs,#iw,.fsheet'))return;
+  const sec=el.closest&&el.closest('section.spec');let bar=sec?sec.querySelector(':scope .bb'):tbx;
+  if(!bar||getComputedStyle(bar).display==='none'||!bar.offsetParent)return;
   const y=el.scrollTop,p=last.has(el)?last.get(el):y;last.set(el,y);const dy=y-p;if(!dy)return;
-  const max=el.scrollHeight-el.clientHeight;
-  if(y<=8){set(0,true);return}
+  const max=el.scrollHeight-el.clientHeight,off=OFF.get(bar)||0;
+  if(y<=8){set(bar,0,true);return}
   if(y>=max-2&&dy<0)return;
-  set(off+dy,false);
-  clearTimeout(tmr);tmr=setTimeout(()=>{if(el.scrollTop<=8)set(0,true);else set(off>H/2?H:0,true)},140);
+  set(bar,off+dy,false);
+  clearTimeout(tmr);tmr=setTimeout(()=>{if(el.scrollTop<=8)set(bar,0,true);else set(bar,(OFF.get(bar)||0)>H/2?H:0,true)},140);
  },true);
- bar.addEventListener('click',()=>set(0,true),true);
- new MutationObserver(()=>set(0,true)).observe(document.getElementById('phone')||document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tbx,.spec .bb');if(b)set(b,0,true)},true);
+ new MutationObserver(()=>bars().forEach(b=>set(b,0,true))).observe(document.getElementById('phone')||document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 })();
 </script>
 <script>document.getElementById('topInbox').addEventListener('click',e=>{e.stopPropagation();if(typeof specPush==='function')specPush('9442:438')});</script><style>#S-9442-438 .bb,#S-9457-437 .bb{display:none!important}</style><script>window.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-ibclose]');if(!x)return;e.stopImmediatePropagation();e.preventDefault();
@@ -3635,10 +3637,10 @@ document.getElementById('topInbox').onclick=null;</script><script>
 /* long lists: "เลื่อนขึ้น" button bottom-right, sits above the tab bar when it is showing */
 (function(){const ph=document.getElementById('phone');if(!ph)return;const tbx=document.getElementById('tbx');
  const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- function barH(){if(!tbx||!tbx.offsetParent)return 0;const m=/translate3d\(0px?,\s*([\d.]+)px/.exec(tbx.style.transform||'');const off=m?+m[1]:0;return Math.max(0,80-off)}
+ function barH(el){el=el||tbx;if(!el||!el.offsetParent)return 0;const m=/translate3d\(0px?,\s*([\d.]+)px/.exec(el.style.transform||'');const off=m?+m[1]:0;return Math.max(0,80-off)}
  function attach(host,sc,withBar){if(!host||!sc||sc._tt)return;sc._tt=1;const b=document.createElement('button');b.className='totop';b.setAttribute('aria-label','เลื่อนขึ้น');b.innerHTML=ARROW+'<span>เลื่อนขึ้น</span>';host.appendChild(b);
   let last=sc.scrollTop,acc=0,tm=null;const hide=()=>{b.classList.remove('on')};
-  const pos=()=>{const bh=(withBar||host.querySelector('.bb:not([style*="display: none"])'))?barH():0;b.style.bottom=(bh?bh+36:28)+'px'};
+  const pos=()=>{const sb=!withBar&&host.querySelector(':scope .bb');const bh=withBar?barH():(sb&&getComputedStyle(sb).display!=='none'?barH(sb):0);b.style.bottom=(bh?bh+36:28)+'px'};
   const upd=()=>{const y=sc.scrollTop,dy=y-last;last=y;pos();
    if(y<700||sc.scrollHeight<=sc.clientHeight*2){acc=0;hide();return}
    if((dy<0)!==(acc<0))acc=0;acc+=dy;
