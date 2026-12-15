@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797345041';
+ window.BUILD='1797345193';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3715,6 +3715,7 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
    box.innerHTML=rel.map(k=>{const x=RCP[k];return '<button class="rw pr" data-rcrel="'+k+'"><img src="'+esc(x.src)+'" alt=""><div><small>'+esc(x.brand)+'</small><b>'+esc(x.short)+'</b></div><div class="st">'+(x.cost>0?'<img src="h/point.png" alt="">'+x.cost.toLocaleString('en-US'):'ลงทะเบียน')+'</div></button>'}).join('');
    box.scrollLeft=0;if(box.parentElement)box.parentElement.style.display=rel.length?'':'none'}}
  window.openRewardCat=(label,fixedTitle,custom)=>{specPush('7825:23281');apply(label,fixedTitle,custom)};
+ window.__RW={D,IDX,L};window.addRewards=o=>{Object.keys(o).forEach(k=>{if(IDX[k]!=null)return;const d=o[k];D[k]=d;RCP.push({id:k,lbl:d.label,brand:d.brand,short:d.title,cost:d.points||0,state:'pt',t:d.title,dt:d.period||'',det:[d.summary||d.title],cond:(d.details||['กดรับสิทธิ์ผ่าน M Card Application เท่านั้น','คะแนนที่แลกแล้วไม่สามารถยกเลิกหรือคืนได้ทุกกรณี','ไม่สามารถแลกเปลี่ยนเป็นเงินสดหรือทอนได้']),br:(d.branches&&d.branches.length?d.branches.join(', '):'M Card Application'),src:d.img});IDX[k]=RCP.length-1})};
  window.openGiftRewards=()=>window.openRewardCat('แลกรีวอร์ด','แลกของรางวัล',L.reward.slice());
  /* category chips on the rewards tab */
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="p:7825:23281"]');if(!el||!tab||!tab.contains(el))return;e.stopImmediatePropagation();e.preventDefault();
@@ -3936,5 +3937,41 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
 /* rewards tab: category chips that came without an icon get one */
 (function(){if(!window.catIcon)return;document.querySelectorAll('#S-7825-23085 [data-a="p:7825:23281"]').forEach(c=>{if(c.querySelector('svg,img'))return;const t=c.querySelector('.t');if(!t)return;const l=t.textContent.trim();if(!l||parseFloat(t.style.left)<30)return;const h=catIcon(l);if(!h)return;
  const d=document.createElement('div');d.className='a ch-ic';d.style.cssText='left:16px;top:12px;width:16px;height:16px';d.innerHTML=h;c.insertBefore(d,c.firstChild)})})();
-</script><style>.ch-ic svg,.ch-ic img{width:16px!important;height:16px!important;position:static!important;display:block}.ch-ic>div{position:relative!important;left:0!important;top:0!important;width:16px!important;height:16px!important}</style></body>
+</script><style>.ch-ic svg,.ch-ic img{width:16px!important;height:16px!important;position:static!important;display:block}.ch-ic>div{position:relative!important;left:0!important;top:0!important;width:16px!important;height:16px!important}</style><script>
+/* rewards tab: "แลก 1 M Point" + "Coffee or Tea" sliders filled with real coupons (max 20), arrow -> coupon list */
+(function(){const RW=window.__RW;const S=document.getElementById('S-7825-23085');if(!RW||!S||!window.addRewards)return;const {D,IDX}=RW;
+ const secOf=T=>{const h=[...S.querySelectorAll('.t')].find(e=>e.textContent.trim()===T&&e.style.fontSize==='18px');if(!h)return null;let b=h;for(let i=0;i<9&&b;i++){b=b.parentElement;if(b&&b.querySelectorAll('[data-a="p:7825:23217"]').length>=2)break}return b};
+ const S1=secOf('แลก 1 M Point'),S2=secOf('Coffee or Tea');if(!S1||!S2)return;
+ /* the design's own sample coupons become real coupons too */
+ const add={};const fig=(box,cats)=>[...box.querySelectorAll('[data-a="p:7825:23217"]')].map((c,i)=>{const ts=[...c.querySelectorAll('.t')].map(t=>t.textContent.trim());const k='fig-'+c.querySelector('img').getAttribute('src').replace(/\W/g,'');
+  add[k]={cat:cats[i]||'food',brand:ts[0],title:ts[1],points:+(ts[2]||'0').replace(/,/g,'')||0,period:'',img:c.querySelector('img').getAttribute('src'),branches:[],summary:ts[1]};return k});
+ const F1=fig(S1,['shop','food','food','food']),F2=fig(S2,['food','food','food','food']);addRewards(add);
+ const keys=Object.keys(D);
+ const ONE=F1.concat(keys.filter(k=>D[k].points===1&&!F1.includes(k)));
+ const DR=/เครื่องดื่ม|กาแฟ|ชานม|ชาไข่มุก|น้ำแร่|Tea|Coffee|Juice/i;
+ const DRINK=F2.concat(keys.filter(k=>!F2.includes(k)&&DR.test(D[k].brand+' '+D[k].title+' '+(D[k].summary||''))));
+ const esc=t=>String(t==null?'':t);
+ function setup(box){const tpl=box.querySelector('[data-a="p:7825:23217"]');const wrap=tpl.parentElement;const sc=wrap.parentElement;const sp=sc.querySelector('i.sp');return {box,tpl:tpl.cloneNode(true),wrap,sc,sp}}
+ const A=setup(S1),B=setup(S2);
+ function render(o,ids){o.wrap.innerHTML='';const list=ids.slice(0,20);list.forEach((k,i)=>{const d=D[k],r=RCP[IDX[k]];const c=o.tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.rwk=k;c.style.left=(i*164)+'px';c.style.cursor='pointer';
+   const im=c.querySelector('img');if(im){im.src=(r&&r.src)||d.img;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=esc(d.brand);if(ts[1]){ts[1].textContent=esc(d.title);ts[1].style.cssText+=';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}
+   if(ts[2]){const pt=d.points||0;ts[2].style.width='auto';if(pt>0)ts[2].textContent=pt.toLocaleString('en-US');else{ts[2].textContent=d.label||'ลงทะเบียน';ts[2].style.left='0px';const ic=ts[2].previousElementSibling;if(ic)ic.style.display='none'}}
+   o.wrap.appendChild(c)});
+  if(!list.length){const e=document.createElement('div');e.className='a';e.style.cssText='left:0;top:100px;width:200px;font:400 14px/22px "IBM Plex Sans Thai",sans-serif;color:#767676';e.textContent='ยังไม่มีคูปองในหมวดนี้';o.wrap.appendChild(e)}
+  const w=Math.max(200,list.length*164-8);o.wrap.style.width=w+'px';if(o.sp)o.sp.style.left=(parseFloat(o.wrap.style.left)+w+16)+'px';o.sc.scrollLeft=0}
+ /* chips on แลก 1 M Point: filter (tap again = all) */
+ const chipBox=[...S1.children].find(k=>k.querySelectorAll('[data-a="p:7825:23281"]').length>=2&&k!==S1.firstElementChild);const chips=chipBox?[...chipBox.querySelectorAll('[data-a="p:7825:23281"]')]:[];
+ const CK={'อาหารและเครื่องดื่ม':'food','ช้อปปิ้ง':'shop','ท่องเที่ยว':'travel'};let cur=null;
+ const paint=()=>chips.forEach(c=>{const on=CK[c.textContent.trim()]===cur;c.style.border=on?'1px solid #252525':'1px solid #e3e3e3';const t=c.querySelector('.t');if(t)t.style.fontWeight=on?'600':'500'});
+ const ids1=()=>cur?ONE.filter(k=>D[k].cat===cur):ONE;
+ const ar1=S1.firstElementChild.querySelector('[data-a="p:7825:23281"]'),ar2=S2.firstElementChild&&S2.firstElementChild.querySelector('[data-a="p:7825:23281"]');
+ chips.forEach(c=>c.setAttribute('data-a','rw1chip'));if(ar1)ar1.setAttribute('data-a','rw1all');if(ar2)ar2.setAttribute('data-a','rw2all');
+ window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#S-7825-23085 [data-rwk]');if(t){e.stopImmediatePropagation();e.preventDefault();return openRcp(IDX[t.dataset.rwk])}
+  const ch=e.target.closest&&e.target.closest('#S-7825-23085 [data-a="rw1chip"],#S-7825-23085 [data-a="rw1all"],#S-7825-23085 [data-a="rw2all"]');if(!ch)return;e.stopImmediatePropagation();e.preventDefault();
+  if(ch.dataset.a==='rw1chip'){const k=CK[ch.textContent.trim()];cur=cur===k?null:k;paint();render(A,ids1());return}
+  if(ch.dataset.a==='rw1all')return openRewardCat('ทั้งหมด','แลก 1 M Point',ids1());
+  return openRewardCat('ทั้งหมด','Coffee or Tea',DRINK.slice())},true);
+ paint();render(A,ONE);render(B,DRINK);
+})();
+</script></body>
 </html>
