@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797343378';
+ window.BUILD='1797343552';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3822,20 +3822,51 @@ document.getElementById('topInbox').onclick=null;</script><script>
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('#iw [data-t]');if(!el)return;const f=MAP[el.dataset.t];if(!f)return;e.stopImmediatePropagation();e.preventDefault();iw.hidden=true;f()},true);
 })();
 </script><script>
-/* app-wide simulated M Point balance: one value shown everywhere; home cycles 1,000s -> 100,000s; rate 25 baht = 1 M Point */
-(function(){const RATE=25,fmt=n=>Math.round(n).toLocaleString('en-US');
- const baht=n=>fmt(n*RATE);
+/* app-wide simulated M Point balance: one value shown everywhere; home cycles 1,000s -> 100,000s; rate 800 M Point = 100 baht */
+(function(){const RATE=8,fmt=n=>Math.round(n).toLocaleString('en-US');
+ const baht=n=>{const x=Math.round(n)/RATE;return x.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})};
  const P=[],B=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue;if(t.includes('900,000'))P.push([n,t]);else if(t.includes('112,500'))B.push([n,t])}}
  const MP=window.MP={v:900000,lock:false,set(n){n=Math.max(0,Math.round(n));MP.v=n;const f=fmt(n),bb=baht(n);P.forEach(([x,t])=>{x.nodeValue=t.split('900,000').join(f)});B.forEach(([x,t])=>{x.nodeValue=t.split('112,500').join(bb)});MP.refresh()},
   refresh(){document.querySelectorAll('[data-a="redeem"]').forEach(b=>{const m=(b.textContent||'').match(/แลก\s*([\d,]+)\s*M Point/)||(b.textContent||'').match(/([\d,]+)\s*M Point/);const c=m?+m[1].replace(/,/g,''):0;const off=c>MP.v;b.classList.toggle('mp-off',off);if(b.id==='rcBtn'){const nt=document.getElementById('rcNtc');if(nt){if(off){nt.dataset.mpold=nt.dataset.mpold||nt.textContent;nt.textContent='M Point ไม่เพียงพอ ขาดอีก '+fmt(c-MP.v)+' M Point';nt.classList.add('mp-off')}else if(nt.dataset.mpold){nt.textContent=nt.dataset.mpold;delete nt.dataset.mpold;nt.classList.remove('mp-off')}}}})}};
- const VALS=[2480,7350,15760,48300,126450,385900,900000];let i=VALS.length-1,cur=MP.v,anim;
- const go=to=>{cancelAnimationFrame(anim);const from=cur,t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);MP.set(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step);else{cur=to;MP.set(to)}};anim=requestAnimationFrame(step)};
- MP.set(MP.v);
- const v=document.getElementById('ptV');
- setInterval(()=>{if(MP.lock||!v||!v.offsetParent||document.hidden||document.querySelector('section.spec:not([hidden])')||!document.getElementById('home')||document.getElementById('home').hidden)return;i=(i+1)%VALS.length;go(VALS[i])},3500);
+ /* random balance each time the app opens: thousands / ten-thousands / hundred-thousands; counts up once then stays */
+ const R=[[1000,9999],[10000,99999],[100000,999999]][Math.floor(Math.random()*3)];
+ const target=Math.round((R[0]+Math.random()*(R[1]-R[0]))/10)*10;let anim;
+ MP.set(0);const t0=performance.now()+350,D=1600;
+ const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);MP.set(target*e);if(k<1)anim=requestAnimationFrame(step);else MP.set(target)};anim=requestAnimationFrame(step);
  /* re-check redeem buttons whenever a coupon detail opens */
  if(window.openRcp){const o=window.openRcp;window.openRcp=function(){const nt=document.getElementById('rcNtc');if(nt){delete nt.dataset.mpold;nt.classList.remove('mp-off')}const r=o.apply(this,arguments);MP.refresh();return r}}
  new MutationObserver(()=>MP.refresh()).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 })();
-</script><style>.mp-off{filter:grayscale(1);opacity:.55;pointer-events:none}#rcBtn.mp-off{filter:none;opacity:1;background:#e3e3e3!important;color:#a3a3a3!important}#rcNtc.mp-off{filter:none;opacity:1;pointer-events:auto;background:#fff1f1;border-color:#ffc9c9;color:#bb0000}</style></body>
+</script><style>.mp-off{filter:grayscale(1);opacity:.55;pointer-events:none}#rcBtn.mp-off{filter:none;opacity:1;background:#e3e3e3!important;color:#a3a3a3!important}#rcNtc.mp-off{filter:none;opacity:1;pointer-events:auto;background:#fff1f1;border-color:#ffc9c9;color:#bb0000}</style><script>
+/* ที่ฉันถูกใจ: real favourites from the heart buttons on promotion + coupon detail; counts in the tabs */
+(function(){const SC=document.getElementById('S-9623-45863'),SP=document.getElementById('S-9623-45955');if(!SC||!SP||!window.RCP||typeof PROMOS==='undefined')return;
+ let F={c:[],p:[]};try{const x=JSON.parse(localStorage.getItem('mc_fav')||'null');if(x&&x.c&&x.p)F=x}catch(e){}
+ const save=()=>{try{localStorage.setItem('mc_fav',JSON.stringify(F))}catch(e){}};
+ let curR=-1,curP=-1;
+ {const o=window.openRcp;window.openRcp=function(i){curR=+i;const r=o.apply(this,arguments);paint();return r}}
+ {const o=window.openPromo;window.openPromo=function(i){curP=+i%PROMOS.length;const r=o.apply(this,arguments);paint();return r}}
+ const heart=(btn,on)=>{if(!btn)return;btn.classList.toggle('faved',on);btn.querySelectorAll('path').forEach(p=>{if(p.classList.contains('hpath')||/C|c/.test(p.getAttribute('d')||'')){}});const hp=btn.querySelector('.hpath')||[...btn.querySelectorAll('path')].pop();if(hp){hp.setAttribute('fill',on?'#BB0000':'none');hp.setAttribute('stroke',on?'#BB0000':'#252525')}};
+ const paint=()=>{heart(document.querySelector('#S-rcp [data-a="fav"]'),F.c.includes(curR));heart(document.querySelector('#S-promo [data-a="fav"]'),F.p.includes(curP))};
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#S-rcp [data-a="fav"],#S-promo [data-a="fav"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+  const isC=!!b.closest('#S-rcp'),arr=isC?F.c:F.p,id=isC?curR:curP;if(id<0)return;const k=arr.indexOf(id);if(k>=0)arr.splice(k,1);else arr.unshift(id);save();paint();render();
+  if(window.toast)toast(k<0?(isC?'เพิ่มในคูปองที่ถูกใจแล้ว':'เพิ่มในโปรโมชั่นที่ถูกใจแล้ว'):(isC?'นำออกจากคูปองที่ถูกใจแล้ว':'นำออกจากโปรโมชั่นที่ถูกใจแล้ว'))},true);
+ const esc=t=>String(t==null?'':t);
+ function setup(S,sel){const c=S.querySelector('[data-a="'+sel+'"]');if(!c)return null;const grid=c.parentElement,p2=grid.parentElement,p3=p2.parentElement,root=p3.parentElement;const tpl=c.cloneNode(true);tpl.removeAttribute('data-a');grid.style.background='transparent';return {grid,p2,p3,root,tpl,xcv:S.querySelector('.xcv')}}
+ const C=setup(SC,'coupon'),P=setup(SP,'card');
+ function size(o,h){o.grid.style.height=h+'px';o.p2.style.height=(70+h)+'px';o.p3.style.height=(66+70+h)+'px';const tot=Math.max(852,70+66+70+h+40);o.root.style.height=tot+'px';if(o.xcv)o.xcv.style.height=tot+'px'}
+ function empty(o,txt){const d=document.createElement('div');d.className='a fv-empty';d.innerHTML='<i class="fi fi-rr-heart"></i><b>'+txt+'</b><span>กดรูปหัวใจในหน้ารายละเอียด เพื่อบันทึกไว้ดูภายหลัง</span>';o.grid.appendChild(d);size(o,260)}
+ function render(){
+  [SC,SP].forEach(S=>S.querySelectorAll('[data-a^="r:9623:"] .t').forEach(t=>{const base=t.textContent.replace(/\s*\(\d+\)$/,'').trim();t.textContent=base+' ('+(base==='คูปอง'?F.c.length:F.p.length)+')'}));
+  if(C){C.grid.innerHTML='';if(!F.c.length)empty(C,'ยังไม่มีคูปองที่ถูกใจ');else{F.c.forEach((id,i)=>{const r=RCP[id];if(!r)return;const n=C.tpl.cloneNode(true);n.dataset.fvr=id;n.style.cursor='pointer';n.style.left=(i%2?184.5:0)+'px';n.style.top=(Math.floor(i/2)*277.5)+'px';
+    const ims=n.querySelectorAll('img');if(ims[0]){ims[0].src=r.src;ims[0].style.objectFit='cover'}const ts=n.querySelectorAll('.t');if(ts[0])ts[0].textContent=esc(r.brand);if(ts[1]){ts[1].textContent=esc(r.short||r.t);ts[1].style.cssText+=';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}
+    if(ts[2]){if(r.cost>0){ts[2].textContent=r.cost.toLocaleString('en-US');ts[2].style.width='auto'}else{ts[2].textContent='ลงทะเบียน';ts[2].style.width='auto';ts[2].style.left='0px';if(ims[1])ims[1].parentElement.style.display='none'}}
+    C.grid.appendChild(n)});size(C,Math.ceil(F.c.length/2)*277.5-8)}}
+  if(P){P.grid.innerHTML='';if(!F.p.length)empty(P,'ยังไม่มีโปรโมชั่นที่ถูกใจ');else{F.p.forEach((id,i)=>{const p=PROMOS[id];if(!p)return;const n=P.tpl.cloneNode(true);n.dataset.fvp=id;n.style.cursor='pointer';n.style.top=(i*154)+'px';
+    const im=n.querySelector('img');if(im){im.src=p.img;im.style.objectFit='cover'}const ts=n.querySelectorAll('.t');if(ts[0]){ts[0].textContent=esc(p.title);ts[0].style.cssText+=';display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}if(ts[1]){ts[1].textContent=esc(p.period||'');ts[1].style.width='207px';ts[1].style.whiteSpace='nowrap';ts[1].style.overflow='hidden';ts[1].style.textOverflow='ellipsis'}
+    P.grid.appendChild(n)});size(P,F.p.length*154-8)}}}
+ window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-9623-45863 [data-fvr],#S-9623-45955 [data-fvp]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();if(c.dataset.fvr!=null)openRcp(+c.dataset.fvr);else openPromo(+c.dataset.fvp)},true);
+ [SC,SP].forEach(S=>new MutationObserver(()=>{if(!S.hidden)render()}).observe(S,{attributes:true,attributeFilter:['hidden']}));
+ render();
+})();
+</script><style>.fv-empty{left:0;top:40px;width:361px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-family:'IBM Plex Sans Thai',sans-serif;color:#767676}.fv-empty i{font-size:40px;color:#c9c9c9;margin-bottom:6px}.fv-empty b{font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525}.fv-empty span{font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;max-width:260px}</style></body>
 </html>
