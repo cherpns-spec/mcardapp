@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797341019';
+ window.BUILD='1797341042';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3689,6 +3689,13 @@ document.getElementById('topInbox').onclick=null;</script><script>
   const go=()=>{pending=null;loader(false);const end=Math.min(ids.length,shown+PAGE);for(let i=shown;i<end;i++)list.insertBefore(card(ids[i],i),list.querySelector('.cl-load'));shown=end;fit(shown+(shown<ids.length?1:0))};
   if(now)return go();loader(true);fit(shown+2);pending=setTimeout(go,650)}
  {const sc=sec.querySelector('.xsc');sc.addEventListener('scroll',()=>{if(sc.scrollTop+sc.clientHeight>sc.scrollHeight-260)more(false)},{passive:true})}
+ /* reward detail: related = same category */
+ {const CAT={};Object.keys(D).forEach(k=>CAT[IDX[k]]=D[k].cat);const BY={};Object.keys(D).forEach(k=>{(BY[D[k].cat]=BY[D[k].cat]||[]).push(IDX[k])});
+  const orig=window.openRcp;window.openRcp=function(i){orig(i);const c=CAT[i];const box=document.getElementById('rcRel');if(!c||!box)return;
+   const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+   const rel=(BY[c]||[]).filter(k=>k!==i).slice(0,8);
+   box.innerHTML=rel.map(k=>{const x=RCP[k];return '<button class="rw pr" data-rcrel="'+k+'"><img src="'+esc(x.src)+'" alt=""><div><small>'+esc(x.brand)+'</small><b>'+esc(x.short)+'</b></div><div class="st">'+(x.cost>0?'<img src="h/point.png" alt="">'+x.cost.toLocaleString('en-US'):'ลงทะเบียน')+'</div></button>'}).join('');
+   box.scrollLeft=0;const sec=box.closest('.in,section');const h=box.previousElementSibling;if(box.parentElement)box.parentElement.style.display=rel.length?'':'none'}}
  window.openRewardCat=(label,fixedTitle)=>{specPush('7825:23281');apply(label,fixedTitle)};
  /* category chips on the rewards tab */
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a="p:7825:23281"]');if(!el||!tab||!tab.contains(el))return;e.stopImmediatePropagation();e.preventDefault();
