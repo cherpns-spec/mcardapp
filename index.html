@@ -442,7 +442,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 </nav>
 <style>
 #tb{display:none!important}
-#tbx{position:absolute;left:0;right:0;bottom:0;z-index:40;height:94px;background:#fff}
+#tbx{position:absolute;left:0;right:0;bottom:0;z-index:40;height:80px;background:#fff}
 #tbx>.a{left:0!important}
 .navon .t{color:#0023c4!important;font-weight:600!important}.navon svg [fill]:not([fill="none"]):not([fill="white"]):not([fill="#fff"]):not([fill="#FFFFFF"]){fill:#0023c4}
 .navoff .t{color:#767676!important;font-weight:500!important}.navoff svg [fill]:not([fill="none"]):not([fill="white"]):not([fill="#fff"]):not([fill="#FFFFFF"]){fill:#767676}
@@ -2899,7 +2899,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797325907';
+ window.BUILD='1797326369';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
