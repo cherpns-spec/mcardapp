@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797343806';
+ window.BUILD='1797343925';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3831,8 +3831,8 @@ document.getElementById('topInbox').onclick=null;</script><script>
  /* random balance each time the app opens: thousands / ten-thousands / hundred-thousands; counts up once then stays */
  const R=[[1000,9999],[10000,99999],[100000,999999]][Math.floor(Math.random()*3)];
  const target=Math.round((R[0]+Math.random()*(R[1]-R[0]))/10)*10;let anim;
- MP.set(0);const t0=performance.now()+350,D=1600;
- const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);MP.set(target*e);if(k<1)anim=requestAnimationFrame(step);else MP.set(target)};anim=requestAnimationFrame(step);
+ MP.reroll=()=>{const R=[[1000,9999],[10000,99999],[100000,999999]][Math.floor(Math.random()*3)];const target=Math.round((R[0]+Math.random()*(R[1]-R[0]))/10)*10;cancelAnimationFrame(anim);MP.set(0);const t0=performance.now()+350,D=1600;
+ const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);MP.set(target*e);if(k<1)anim=requestAnimationFrame(step);else MP.set(target)};anim=requestAnimationFrame(step)};MP.reroll();
  /* re-check redeem buttons whenever a coupon detail opens */
  if(window.openRcp){const o=window.openRcp;window.openRcp=function(){const nt=document.getElementById('rcNtc');if(nt){delete nt.dataset.mpold;nt.classList.remove('mp-off')}const r=o.apply(this,arguments);MP.refresh();return r}}
  new MutationObserver(()=>MP.refresh()).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
@@ -3869,5 +3869,11 @@ document.getElementById('topInbox').onclick=null;</script><script>
  [SC,SP].forEach(S=>new MutationObserver(()=>{if(!S.hidden)render()}).observe(S,{attributes:true,attributeFilter:['hidden']}));
  render();
 })();
-</script><style>.fv-empty{left:0;top:40px;width:361px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-family:'IBM Plex Sans Thai',sans-serif;color:#767676}.fv-empty i{font-size:40px;color:#c9c9c9;margin-bottom:6px}.fv-empty b{font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525}.fv-empty span{font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;max-width:260px}</style><style>#S-9623-45863 [data-a^="r:9623:"] .t,#S-9623-45955 [data-a^="r:9623:"] .t{left:0!important;top:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center;justify-content:center;text-align:center!important;padding:0!important}</style><style>.bar i.mpgrow{width:0;transition:width 1.4s cubic-bezier(.22,.61,.36,1)}</style><script>/* home M Power progress: grows left -> right on app open */(function(){document.querySelectorAll('#home .bar>i').forEach(b=>{const w=getComputedStyle(b).width,pw=b.parentElement.getBoundingClientRect().width;const pct=pw?Math.round(parseFloat(w)/pw*100):52;b.classList.add('mpgrow');b.style.width='0';setTimeout(()=>{b.style.width=(pct||52)+'%'},450)})})();</script></body>
+</script><style>.fv-empty{left:0;top:40px;width:361px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-family:'IBM Plex Sans Thai',sans-serif;color:#767676}.fv-empty i{font-size:40px;color:#c9c9c9;margin-bottom:6px}.fv-empty b{font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525}.fv-empty span{font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;max-width:260px}</style><style>#S-9623-45863 [data-a^="r:9623:"] .t,#S-9623-45955 [data-a^="r:9623:"] .t{left:0!important;top:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center;justify-content:center;text-align:center!important;padding:0!important}</style><style>.bar i.mpgrow{width:0;transition:width 1.4s cubic-bezier(.22,.61,.36,1)}</style><script>/* home M Power progress: grows left -> right every time the app is opened or brought back */
+(function(){const bars=[...document.querySelectorAll('#home .bar>i')];if(!bars.length)return;
+ const play=()=>{bars.forEach(b=>{b.classList.remove('mpgrow');b.style.width='0%';void b.offsetWidth;b.classList.add('mpgrow')});setTimeout(()=>requestAnimationFrame(()=>bars.forEach(b=>{b.style.width='52%'})),600)};
+ window.playMPower=play;play();
+ let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{play();if(window.MP&&!MP.lock&&Date.now()-hid>60000&&window.MP.reroll)MP.reroll()}});
+ window.addEventListener('pageshow',e=>{if(e.persisted)play()});
+})();</script></body>
 </html>
