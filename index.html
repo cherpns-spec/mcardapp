@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797346387';
+ window.BUILD='1797346528';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4038,10 +4038,13 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  document.querySelectorAll('.op[data-op="4"] span:not(.new)').forEach(x=>{x.textContent='ทั้งหมด ('+pick.length+')'});
  window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.op[data-op="4"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openPromoCat('ทั้งหมด','โปรใกล้ฉัน',pick.slice())},true);
 })();
-</script><style>#pmRel{margin-top:24px}#pmRel h3{font:600 18px/26px 'IBM Plex Sans Thai',sans-serif;margin:0 0 12px}#pmRelS{display:flex!important;flex-direction:row!important;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}#pmRelS::-webkit-scrollbar{display:none}#pmRelS .rw{flex:none!important;width:158px!important;display:flex!important;flex-direction:column;gap:8px;padding:8px;margin:0}#pmRelS .rw img{width:140px;height:140px;object-fit:cover}#pmRelS .rw .st img{width:16px;height:16px}#pmRelS .st{display:flex;align-items:center;gap:4px;font-size:14px}</style><script>
+</script><style>.pm-cptag{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:99px;border:1px solid #FFC9C9;background:#FFF1F1;color:#BB0000;font:600 12px/16px 'IBM Plex Sans Thai',sans-serif;white-space:nowrap;cursor:pointer;flex:none}.pm-flash{animation:pmflash 1.2s ease}@keyframes pmflash{0%,100%{background:transparent}30%{background:#FFF1F1}}#pmRel{margin-top:24px;border-radius:12px}#pmRel h3{font:600 18px/26px 'IBM Plex Sans Thai',sans-serif;margin:0 0 12px}#pmRelS{display:flex!important;flex-direction:row!important;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}#pmRelS::-webkit-scrollbar{display:none}#pmRelS .rw{flex:none!important;width:158px!important;display:flex!important;flex-direction:column;gap:8px;padding:8px;margin:0}#pmRelS .rw img{width:140px;height:140px;object-fit:cover}#pmRelS .rw .st img{width:16px;height:16px}#pmRelS .st{display:flex;align-items:center;gap:4px;font-size:14px}</style><script>
 /* promotion detail: "คูปองที่เกี่ยวข้อง" (same template as coupon detail) */
 (function(){const RW=window.__RW;const pb=document.querySelector('#S-promo .pb');const det=document.querySelector('#S-promo .card.det');if(!RW||!pb||!det)return;const {D,IDX}=RW;
  const box=document.createElement('div');box.className='rel';box.id='pmRel';box.innerHTML='<h3>คูปองที่เกี่ยวข้อง</h3><div class="rels" id="pmRelS"></div>';det.insertAdjacentElement('afterend',box);box.style.display='none';
+ const h3=det.querySelector('h3');let tag=null;if(h3){h3.style.cssText+=';display:flex;align-items:center;justify-content:space-between;gap:8px';tag=document.createElement('button');tag.type='button';tag.className='pm-cptag';tag.style.display='none';
+  tag.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 8.5V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z" stroke="#BB0000" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9.5v1M10 13.5v1" stroke="#BB0000" stroke-width="1.8" stroke-linecap="round"/></svg><span>มีคูปองร่วมรายการ</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#BB0000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';h3.appendChild(tag);
+  tag.addEventListener('click',e=>{e.stopPropagation();const sc=document.querySelector('#S-promo .xsc');if(!sc)return;const y=box.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-96;sc.scrollTo({top:y,behavior:'smooth'});box.classList.remove('pm-flash');void box.offsetWidth;box.classList.add('pm-flash')})}
  const MAP={'8384':['16633','16635'],'6234':['16633','16635'],'7594':['bbl-7594'],'7593':['bbl-7593'],'7592':['bbl-7592'],'7580':['bbl-7580','14652']};
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ก-๙]/g,'');
@@ -4049,7 +4052,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   if(b.length<3)return[];return Object.keys(D).filter(k=>{const kb=norm(D[k].brand);return kb&&(kb.includes(b)||b.includes(kb))}).slice(0,10)}
  const o=window.openPromo;window.openPromo=function(i){const r=o.apply(this,arguments);try{const p=PROMOS[(+i)%PROMOS.length];const ids=related(p);const S=document.getElementById('pmRelS');
   S.innerHTML=ids.map(k=>{const d=D[k],x=RCP[IDX[k]];const pt=d.points||0;return '<button class="rw pr" data-pmr="'+IDX[k]+'"><img src="'+esc((x&&x.src)||d.img)+'" alt=""><div><small>'+esc(d.brand)+'</small><b>'+esc(d.title)+'</b></div><div class="st">'+(pt>0?'<img src="h/point.png" alt="">'+pt.toLocaleString('en-US'):esc(d.label||'ลงทะเบียน'))+'</div></button>'}).join('');
-  box.style.display=ids.length?'':'none';S.scrollLeft=0}catch(e){}return r};
+  box.style.display=ids.length?'':'none';S.scrollLeft=0;if(tag)tag.style.display=ids.length?'':'none'}catch(e){}return r};
  window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pmRelS [data-pmr]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openRcp(+b.dataset.pmr)},true);
 })();
 </script></body>
