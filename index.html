@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797343552';
+ window.BUILD='1797343704';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3856,6 +3856,7 @@ document.getElementById('topInbox').onclick=null;</script><script>
  function size(o,h){o.grid.style.height=h+'px';o.p2.style.height=(70+h)+'px';o.p3.style.height=(66+70+h)+'px';const tot=Math.max(852,70+66+70+h+40);o.root.style.height=tot+'px';if(o.xcv)o.xcv.style.height=tot+'px'}
  function empty(o,txt){const d=document.createElement('div');d.className='a fv-empty';d.innerHTML='<i class="fi fi-rr-heart"></i><b>'+txt+'</b><span>กดรูปหัวใจในหน้ารายละเอียด เพื่อบันทึกไว้ดูภายหลัง</span>';o.grid.appendChild(d);size(o,260)}
  function render(){
+  document.querySelectorAll('.op[data-op="1"] span:not(.new)').forEach(x=>{x.textContent='ทั้งหมด ('+(F.c.length+F.p.length)+')'});
   [SC,SP].forEach(S=>S.querySelectorAll('[data-a^="r:9623:"] .t').forEach(t=>{const base=t.textContent.replace(/\s*\(\d+\)$/,'').trim();t.textContent=base+' ('+(base==='คูปอง'?F.c.length:F.p.length)+')'}));
   if(C){C.grid.innerHTML='';if(!F.c.length)empty(C,'ยังไม่มีคูปองที่ถูกใจ');else{F.c.forEach((id,i)=>{const r=RCP[id];if(!r)return;const n=C.tpl.cloneNode(true);n.dataset.fvr=id;n.style.cursor='pointer';n.style.left=(i%2?184.5:0)+'px';n.style.top=(Math.floor(i/2)*277.5)+'px';
     const ims=n.querySelectorAll('img');if(ims[0]){ims[0].src=r.src;ims[0].style.objectFit='cover'}const ts=n.querySelectorAll('.t');if(ts[0])ts[0].textContent=esc(r.brand);if(ts[1]){ts[1].textContent=esc(r.short||r.t);ts[1].style.cssText+=';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}
