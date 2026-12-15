@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797345358';
+ window.BUILD='1797345404';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3965,7 +3965,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  const paint=()=>chips.forEach(c=>{const on=CK[c.textContent.trim()]===cur;c.style.border=on?'1px solid #252525':'1px solid #e3e3e3';const t=c.querySelector('.t');if(t)t.style.fontWeight=on?'600':'500'});
  const ids1=()=>cur?ONE.filter(k=>D[k].cat===cur):ONE;
  const ar1=S1.firstElementChild.querySelector('[data-a="p:7825:23281"]'),ar2=S2.firstElementChild&&S2.firstElementChild.querySelector('[data-a="p:7825:23281"]');
- chips.forEach(c=>c.setAttribute('data-a','rw1chip'));if(ar1)ar1.setAttribute('data-a','rw1all');if(ar2)ar2.setAttribute('data-a','rw2all');
+ chips.forEach(c=>c.setAttribute('data-a','rw1chip'));chips.filter(c=>c.textContent.trim()==='ท่องเที่ยว').forEach(c=>{c.style.display='none';chips.splice(chips.indexOf(c),1)});if(ar1)ar1.setAttribute('data-a','rw1all');if(ar2)ar2.setAttribute('data-a','rw2all');
  window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#S-7825-23085 [data-rwk]');if(t){e.stopImmediatePropagation();e.preventDefault();return openRcp(IDX[t.dataset.rwk])}
   const ch=e.target.closest&&e.target.closest('#S-7825-23085 [data-a="rw1chip"],#S-7825-23085 [data-a="rw1all"],#S-7825-23085 [data-a="rw2all"]');if(!ch)return;e.stopImmediatePropagation();e.preventDefault();
   if(ch.dataset.a==='rw1chip'){const k=CK[ch.textContent.trim()];cur=cur===k?null:k;paint();render(A,ids1());return}
