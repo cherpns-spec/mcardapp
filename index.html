@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797344089';
+ window.BUILD='1797344150';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3129,7 +3129,7 @@ phFill('M Point');
 window.openRcp=function(i){const r=RCP[i]||RCP[0];window._rcp=r;const e=x=>document.getElementById(x);e('rcImg').src=r.src;e('rcBrand').textContent=r.brand;e('rcLogo').textContent=r.brand.replace(/[^A-Za-z0-9ก-๙]/g,'').slice(0,2).toUpperCase();e('rcTitle').textContent=r.t;e('rcSum').textContent=r.det[0];e('rcPeriod').textContent=r.dt;e('rcBranch').textContent=r.br;
  e('rcDet').innerHTML=r.det.slice(1).concat(r.cond).map(x=>'<li>'+x+'</li>').join('');
  e('rcRel').innerHTML=RCP.map((x,k)=>(k===i||k>i+8||(k<i&&i-k>8&&k>7))?'':`<button class="rw pr" data-rcrel="${k}"><img src="${x.src}" alt=""><div><small>${x.brand}</small><b>${x.short}</b></div><div class="st">${x.cost>0?'<img src="h/point.png" alt="">'+x.cost.toLocaleString('en-US'):'ลงทะเบียน'}</div></button>`).join('');
- const b=e('rcBtn');if(r.cost>0){b.textContent='แลก '+r.cost.toLocaleString('en-US')+' M Point';b.dataset.a='redeem';e('rcNtc').textContent='หลังจากแลกแล้ว คูปองมีอายุ 15 นาที'}else{b.textContent='ลงทะเบียน';b.dataset.a='toast:ลงทะเบียนลุ้นชิงโชคเรียบร้อย';e('rcNtc').textContent='ลงทะเบียนฟรี ไม่ใช้คะแนน M Point'}
+ const b=e('rcBtn');if(r.cost>0){b.textContent='แลก '+r.cost.toLocaleString('en-US')+' M Point';b.dataset.a='redeem';e('rcNtc').textContent='หลังจากแลกแล้ว คูปองมีอายุ 15 นาที'}else if(r.lbl){b.textContent=r.lbl;b.dataset.a='toast:รับสิทธิ์เรียบร้อย แสดงคูปองและบัตร Bangkok Bank M Visa ที่ร้านค้า';e('rcNtc').textContent='สิทธิพิเศษสำหรับผู้ถือบัตร Bangkok Bank M Visa'}else{b.textContent='ลงทะเบียน';b.dataset.a='toast:ลงทะเบียนลุ้นชิงโชคเรียบร้อย';e('rcNtc').textContent='ลงทะเบียนฟรี ไม่ใช้คะแนน M Point'}
  const f=document.querySelector('#S-rcp [data-a=fav]');if(f){f.classList.remove('faved');const p=f.querySelector('.hpath');if(p){p.setAttribute('fill','none');p.setAttribute('stroke','#252525')}}
  const sec=e('S-rcp');if(!sec.hidden){sec.querySelector('.xsc').scrollTop=0;window.fitBranch&&fitBranch('rcBranch');return}
  specPush('rcp')};
@@ -3661,8 +3661,12 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
  const NAME={'อาหารและเครื่องดื่ม':'food','ช้อปปิ้ง':'shop','ความสวยและสปา':'beauty','เด็กและครอบครัว':'kids','บันเทิง':'ent','ทั้งหมด':'all'};
  /* gift-box product coupons -> category แลกรีวอร์ด */
  const GIFT=['17069','17068','17067','17066','17065','17064','17063','17061','17060','17059','17051','17043'].filter(k=>D[k]);GIFT.forEach(k=>{D[k].cat='reward'});ORDER.reward=GIFT;ORDER.shop=ORDER.shop.filter(k=>!GIFT.includes(k));NAME['แลกรีวอร์ด']='reward';NAME['แลกของรางวัล']='reward';
+ /* Bangkok Bank M VISA: card-holder coupons (reward 17094 + BBL M Visa dining privileges) */
+ {const BB=['17094'];['7594','7593','7592','7580'].forEach(pid=>{const p=(typeof PROMOS!=='undefined'?PROMOS:[]).find(x=>x&&String(x.id)===pid);if(!p)return;const k='bbl-'+pid;const m=/^\s*\[([^\]]+)\]\s*(.*)$/.exec(p.title||'');
+   D[k]={cat:'bbl',brand:m?m[1]:'Bangkok Bank M Visa',title:m?m[2]:p.title,points:0,label:'รับสิทธิ์',period:p.period,img:p.img,branches:p.branches||[],summary:p.summary||'',details:p.details||[]};BB.push(k)});
+  ORDER.bbl=BB.filter(k=>D[k]);NAME['Bangkok Bank M VISA']='bbl';NAME['บัตรเครดิตและธนาคาร']='bbl'}
  const IDX={};Object.keys(D).forEach(k=>{const d=D[k];let i=RCP.findIndex(r=>String(r.id)===k);
-  if(i<0){RCP.push({id:+k,brand:d.brand,short:d.title,cost:d.points||0,state:'pt',t:d.title,dt:d.period,det:[d.summary],cond:(d.details||['กดรับสิทธิ์ผ่าน M Card Application เท่านั้น','คะแนนที่แลกแล้วไม่สามารถยกเลิกหรือคืนได้ทุกกรณี','ไม่สามารถแลกเปลี่ยนเป็นเงินสดหรือทอนได้']),br:(d.branches&&d.branches.length?d.branches.join(', '):'M Card Application'),src:d.img});i=RCP.length-1}
+  if(i<0){RCP.push({id:isNaN(+k)?k:+k,lbl:d.label,brand:d.brand,short:d.title,cost:d.points||0,state:'pt',t:d.title,dt:d.period,det:[d.summary],cond:(d.details||['กดรับสิทธิ์ผ่าน M Card Application เท่านั้น','คะแนนที่แลกแล้วไม่สามารถยกเลิกหรือคืนได้ทุกกรณี','ไม่สามารถแลกเปลี่ยนเป็นเงินสดหรือทอนได้']),br:(d.branches&&d.branches.length?d.branches.join(', '):'M Card Application'),src:d.img});i=RCP.length-1}
   else if(d.img)RCP[i].src=RCP[i].src||d.img;IDX[k]=i});
  const L={};Object.keys(ORDER).forEach(k=>L[k]=ORDER[k]);{const seen=new Set(),all=[],Q=Object.values(ORDER).map(a=>a.slice());let m=true;while(m){m=false;Q.forEach(q=>{while(q.length){const x=q.shift();if(!seen.has(x)){seen.add(x);all.push(x);m=true;break}}})}L.all=all}
  const xcv=sec.querySelector('.xcv'),wrap=xcv.firstElementChild,kids=[...wrap.children];
@@ -3672,7 +3676,7 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
  function card(id,i){const d=D[id],r=RCP[IDX[id]],c=tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.rid=id;c.style.cursor='pointer';c.style.left=(i%2?200.5:16)+'px';c.style.top=(Math.floor(i/2)*286.5)+'px';
   const ims=c.querySelectorAll('img');if(ims[0]){ims[0].src=r.src||d.img;ims[0].removeAttribute('loading')}
   const ts=[...c.querySelectorAll('.a.t')];if(ts[0])ts[0].textContent=d.brand;if(ts[1])ts[1].textContent=d.title;
-  if(ts[2]){const p=d.points||0;if(p>0){ts[2].textContent=p.toLocaleString('en-US');ts[2].style.width='auto'}else{ts[2].textContent='ลงทะเบียน';ts[2].style.width='auto';ts[2].style.left='0px';if(ims[1])ims[1].parentElement.style.display='none'}}
+  if(ts[2]){const p=d.points||0;if(p>0){ts[2].textContent=p.toLocaleString('en-US');ts[2].style.width='auto'}else{ts[2].textContent=d.label||'ลงทะเบียน';ts[2].style.width='auto';ts[2].style.left='0px';if(ims[1])ims[1].parentElement.style.display='none'}}
   return c}
  function fit(n){const rows=Math.max(1,Math.ceil(n/2)),h=rows*286.5-8;list.style.height=h+'px';const bottom=parseFloat(list.style.top)+h;wrap.style.height=(bottom+32)+'px';xcv.style.height=(110+bottom+32+34)+'px'}
  let locked=false;const cs=sec.querySelector('[data-a="catsheet"]');const topKids=kids.filter(k=>k!==list&&k!==chips&&parseFloat(k.style.top)<189);function lock(on){locked=on;topKids.forEach(k=>k.style.display=on?'none':'');list.style.top=on?'16px':'189px';if(cs){const ch=[...cs.children].find(c=>!c.classList.contains('t'));if(ch)ch.style.visibility=on?'hidden':'';cs.style.pointerEvents=on?'none':''}}
