@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797346257';
+ window.BUILD='1797346387';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4037,6 +4037,20 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
 (function(){const M=window.__PMIX||[];if(!M.length||!window.openPromoCat)return;const pick=[];const seen={};for(const m of M){const c=(window.__PCAT||{})[m.id];const k=c?c[0]:'x';if((seen[k]||0)<2){seen[k]=(seen[k]||0)+1;pick.push(m.id)}if(pick.length===9)break}
  document.querySelectorAll('.op[data-op="4"] span:not(.new)').forEach(x=>{x.textContent='ทั้งหมด ('+pick.length+')'});
  window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.op[data-op="4"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openPromoCat('ทั้งหมด','โปรใกล้ฉัน',pick.slice())},true);
+})();
+</script><style>#pmRel{margin-top:24px}#pmRel h3{font:600 18px/26px 'IBM Plex Sans Thai',sans-serif;margin:0 0 12px}#pmRelS{display:flex!important;flex-direction:row!important;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}#pmRelS::-webkit-scrollbar{display:none}#pmRelS .rw{flex:none!important;width:158px!important;display:flex!important;flex-direction:column;gap:8px;padding:8px;margin:0}#pmRelS .rw img{width:140px;height:140px;object-fit:cover}#pmRelS .rw .st img{width:16px;height:16px}#pmRelS .st{display:flex;align-items:center;gap:4px;font-size:14px}</style><script>
+/* promotion detail: "คูปองที่เกี่ยวข้อง" (same template as coupon detail) */
+(function(){const RW=window.__RW;const pb=document.querySelector('#S-promo .pb');const det=document.querySelector('#S-promo .card.det');if(!RW||!pb||!det)return;const {D,IDX}=RW;
+ const box=document.createElement('div');box.className='rel';box.id='pmRel';box.innerHTML='<h3>คูปองที่เกี่ยวข้อง</h3><div class="rels" id="pmRelS"></div>';det.insertAdjacentElement('afterend',box);box.style.display='none';
+ const MAP={'8384':['16633','16635'],'6234':['16633','16635'],'7594':['bbl-7594'],'7593':['bbl-7593'],'7592':['bbl-7592'],'7580':['bbl-7580','14652']};
+ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ก-๙]/g,'');
+ function related(p){if(!p)return[];if(MAP[p.id])return MAP[p.id].filter(k=>D[k]);const m=/^\s*\[([^\]]+)\]/.exec(p.title||'');const b=norm(m?m[1]:'');
+  if(b.length<3)return[];return Object.keys(D).filter(k=>{const kb=norm(D[k].brand);return kb&&(kb.includes(b)||b.includes(kb))}).slice(0,10)}
+ const o=window.openPromo;window.openPromo=function(i){const r=o.apply(this,arguments);try{const p=PROMOS[(+i)%PROMOS.length];const ids=related(p);const S=document.getElementById('pmRelS');
+  S.innerHTML=ids.map(k=>{const d=D[k],x=RCP[IDX[k]];const pt=d.points||0;return '<button class="rw pr" data-pmr="'+IDX[k]+'"><img src="'+esc((x&&x.src)||d.img)+'" alt=""><div><small>'+esc(d.brand)+'</small><b>'+esc(d.title)+'</b></div><div class="st">'+(pt>0?'<img src="h/point.png" alt="">'+pt.toLocaleString('en-US'):esc(d.label||'ลงทะเบียน'))+'</div></button>'}).join('');
+  box.style.display=ids.length?'':'none';S.scrollLeft=0}catch(e){}return r};
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pmRelS [data-pmr]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openRcp(+b.dataset.pmr)},true);
 })();
 </script></body>
 </html>
