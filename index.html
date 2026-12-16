@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797400025';
+ window.BUILD='1797400557';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4510,6 +4510,16 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  window.__rwBan=function(label,fixed,custom){const W=window.__RW;if(!W||!rbox||fixed)return;const key=custom?'custom':(W.NAME[label]||'');const ids=(W.L[key]||[]).filter(k=>W.IDX[k]!=null);
   build(rbox,ids.slice(0,5).map(k=>{const d=W.D[k],r=RCP[W.IDX[k]]||{};return {key:k,bg:RBG[key]||'shop',tag:label,title:d.title,sub:(d.points>0?'แลก '+d.points.toLocaleString('en-US')+' M Point · ':'')+d.brand,img:r.src||d.img}}),'data-cbr')};
  window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cbr]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openRcp(window.__RW.IDX[b.dataset.cbr])},true);
+})();
+</script>
+<script>
+/* "เงื่อนไขการโอนคะแนน" links: always centred on the screen, whatever the layout around them */
+(function(){const TX='เงื่อนไขการโอนคะแนน';
+ function fix(sec){if(sec.hidden)return;sec.querySelectorAll('.t,div,span,a').forEach(e=>{if(e.children.length||e.textContent.trim()!==TX)return;const r=e.getBoundingClientRect();if(!r.width)return;const sr=sec.getBoundingClientRect();
+  e.style.textAlign='center';e.style.whiteSpace='nowrap';const d=(sr.left+sr.width/2)-(r.left+r.width/2);if(Math.abs(d)>.5)e.style.left=((parseFloat(getComputedStyle(e).left)||0)+d)+'px'})}
+ const secs=[...document.querySelectorAll('section.spec')].filter(x=>x.textContent.includes(TX));
+ secs.forEach(sec=>{new MutationObserver(()=>{if(!sec.hidden){requestAnimationFrame(()=>requestAnimationFrame(()=>fix(sec)));setTimeout(()=>fix(sec),400)}}).observe(sec,{attributes:true,attributeFilter:['hidden']})});
+ window.addEventListener('resize',()=>secs.forEach(fix));
 })();
 </script>
 </body>
