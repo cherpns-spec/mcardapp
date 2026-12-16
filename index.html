@@ -259,7 +259,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 .npdots i{width:6px;height:6px;border-radius:9px;background:#e3e3e3;transition:width .25s,background .25s}
 .npdots i.on{width:16px;background:#252525}
 </style>
-</head>
+<style>.cpsh .cps-pan{max-height:82%;overflow-y:auto;overscroll-behavior:contain}</style></head>
 <body>
 <div class="phone" id="phone">
 
@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797397905';
+ window.BUILD='1797399243';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3631,11 +3631,11 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-504-552 [data-pid]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(IDX[c.dataset.pid])},true);
  /* header -> category picker */
  window.addEventListener('click',e=>{if(!tbox.contains(e.target)||locked)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
- function open(){let sh=sec.querySelector('.cpsh');if(sh)sh.remove();sh=document.createElement('div');sh.className='cpsh';
+ function open(){const PICK=[['all','ทั้งหมด'],['food','อาหารและเครื่องดื่ม'],['travel','ท่องเที่ยว'],['hospital','โรงพยาบาล'],['beauty','ความสวยและสปา'],['donate','บริจาค'],['sport','กีฬา'],['kids','เด็กและครอบครัว'],['pet','สัตว์เลี้ยง'],['delivery','เดลิเวอรี่'],['shop','ช้อปปิ้ง'],['ent','บันเทิง'],['insure','ประกัน'],['bank','บัตรเครดิตและธนาคาร']];let sh=sec.querySelector('.cpsh');if(sh)sh.remove();sh=document.createElement('div');sh.className='cpsh';
   const ck='<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  sh.innerHTML='<div class="cps-scrim"></div><div class="cps-pan"><div class="cps-hd"></div><h3>เลือกหมวดหมู่</h3>'+CATS.map((c,i)=>'<button class="cps-row'+(c[0]===cur?' on':'')+'" data-ci="'+i+'"><span></span><i>'+(c[0]===cur?ck:'')+'</i></button>').join('')+'</div>';
-  sh.querySelectorAll('.cps-row span').forEach((s,i)=>s.textContent=CATS[i][1]);
-  sh.addEventListener('click',e=>{e.stopPropagation();const r=e.target.closest('[data-ci]');if(r){const c=CATS[+r.dataset.ci];apply(c[0],c[1]);sh.remove();return}if(e.target.classList.contains('cps-scrim'))sh.remove()});
+  sh.innerHTML='<div class="cps-scrim"></div><div class="cps-pan"><div class="cps-hd"></div><h3>เลือกหมวดหมู่</h3>'+PICK.map((c,i)=>'<button class="cps-row'+(c[0]===cur?' on':'')+'" data-ci="'+i+'"><span></span><i>'+(c[0]===cur?ck:'')+'</i></button>').join('')+'</div>';
+  sh.querySelectorAll('.cps-row span').forEach((s,i)=>s.textContent=PICK[i][1]);
+  sh.addEventListener('click',e=>{e.stopPropagation();const r=e.target.closest('[data-ci]');if(r){const c=PICK[+r.dataset.ci];apply(c[0],c[1]);sh.remove();return}if(e.target.classList.contains('cps-scrim'))sh.remove()});
   sec.appendChild(sh);if(window.addSwipe)addSwipe(()=>sh.isConnected?sh.querySelector('.cps-pan'):null,()=>sh.remove())}
  new MutationObserver(()=>{if(sec.hidden){const sh=sec.querySelector('.cpsh');if(sh)sh.remove()}else if(!list.querySelector('[data-pid]')&&cur!=='none')apply(cur,curLabel)}).observe(sec,{attributes:true,attributeFilter:['hidden']});
  apply('all','ทั้งหมด');
