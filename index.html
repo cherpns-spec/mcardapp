@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797417784';
+ window.BUILD='1797417919';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4811,6 +4811,17 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  sl.addEventListener('pointermove',e=>{if(drag)setX(e.clientX-sx)});
  const end=()=>{if(!drag)return;drag=false;if(dx>max()*0.85){sl.classList.add('snap');setX(max());setTimeout(markUsed,280)}else resetSl()};
  sl.addEventListener('pointerup',end);sl.addEventListener('pointercancel',end);
+})();
+</script>
+<script>
+/* coupon detail: notice above the redeem button shows the real validity from the coupon's conditions */
+(function(){const o=window.openRcp;if(!o)return;
+ window.__validLabel=r=>{const txt=[].concat(r&&r.cond||[],r&&r.det||[]).join(' ');
+  if(/หมดอายุในวันที่รับสิทธิ์|ภายในวันที่รับสิทธิ์/.test(txt))return 'หลังจากแลกแล้ว ใช้คูปองได้ภายในวันที่แลก';
+  const m=txt.match(/(?:หมดอายุ(?:ภาย)?ใน|มีอายุ)\s*(\d+)\s*(นาที|ชั่วโมง|ชม\.?|วัน|เดือน|ปี)/);if(!m)return '';
+  return 'หลังจากแลกแล้ว คูปองมีอายุ '+Number(m[1]).toLocaleString('en-US')+' '+(m[2].startsWith('ชม')?'ชั่วโมง':m[2])};
+ window.openRcp=function(i){const r=o.apply(this,arguments);try{const R=(window.RCP||[])[i];const b=document.getElementById('rcBtn'),nt=document.getElementById('rcNtc');
+  if(R&&(!R.rcase||(!/^v/.test(R.rcase)&&b.closest('.rcbar').classList.contains('st-ok')))&&b&&b.dataset.a==='redeem'&&!nt.classList.contains('mp-off')){const l=window.__validLabel(R);if(l)nt.textContent=l}}catch(e){}return r};
 })();
 </script>
 </body>
