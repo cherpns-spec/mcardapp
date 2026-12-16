@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797396298';
+ window.BUILD='1797396550';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4237,6 +4237,11 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 @keyframes sqscan{to{top:calc(100% - 18px)}}
 #S-srch .sqcam p{position:absolute;left:24px;right:24px;bottom:22%;text-align:center;color:#fff;font:500 15px/22px 'IBM Plex Sans Thai',sans-serif;margin:0}
 #S-srch .sqcx{position:absolute;left:16px;top:calc(62px - max(0px, calc(46px - var(--topcut, 54px))));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer}
+#S-srch .sqlv{display:flex;flex-direction:column;gap:8px}
+#S-srch .sqlv .sqp{width:100%}
+#S-srch .sqgr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#S-srch .sqgr .sqw{width:auto}
+#S-srch .sqgr .sqw img.p{width:100%;height:auto;aspect-ratio:1}
 #S-srch .sqn{padding:80px 32px;text-align:center;font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#767676}
 #S-srch .sqn i{display:block;font-size:48px;color:#c8c8c8;margin-bottom:12px}
 #S-srch .sqn b{display:block;font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525;margin-bottom:4px}`;document.head.appendChild(st);
@@ -4286,21 +4291,22 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
    const pts=parseInt((ts[2]||'0').replace(/\D/g,''))||0;add[id]={cat:/อาหาร|เครื่องดื่ม|กาแฟ|ชา|Food|ทาน|Coffee|Tea/i.test(brand+title)?'food':/โรงแรม|ตั๋ว|จอง/.test(title)?'travel':'shop',brand,title,points:pts,img:src,summary:title,period:'1 ม.ค. 69 - 31 ธ.ค. 69',branches:[/Coffee|Cha|Tea|Matcha|Smoothie/i.test(brand)?'Gourmet Eats เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา':'เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา']}});
   if(Object.keys(add).length&&window.addRewards)addRewards(add);
   const RW_=[],seenR=new Set();Object.keys(W.D).forEach(k=>{const i=W.IDX[k];if(i==null)return;const d=W.D[k],r=RCP[i]||{};const sig=N(d.brand+d.title);if(seenR.has(sig))return;seenR.add(sig);
-   RW_.push({k,hay:N([d.brand,d.title,d.summary,(d.branches||[]).join(' '),(d.details||[]).join(' '),r.t,r.short,(r.det||[]).join(' '),(r.cond||[]).join(' '),r.br,d.label].filter(Boolean).join(' '))})});
-  const PR_=[],seenP=new Set();PROMOS.forEach((q,i)=>{const id=String(q.id);if(!q.img||seenP.has(id))return;seenP.add(id);PR_.push({i,hay:N([q.title,q.summary,(q.branches||[]).join(' '),(q.details||[]).join(' ')].filter(Boolean).join(' '))})});
+   RW_.push({k,top:N(d.brand+' '+d.title),hay:N([d.brand,d.title,d.summary,(d.branches||[]).join(' '),(d.details||[]).join(' '),r.t,r.short,(r.det||[]).join(' '),(r.cond||[]).join(' '),r.br,d.label].filter(Boolean).join(' '))})});
+  const PR_=[],seenP=new Set();PROMOS.forEach((q,i)=>{const id=String(q.id);if(!q.img||seenP.has(id))return;seenP.add(id);PR_.push({i,top:N(q.title),hay:N([q.title,q.summary,(q.branches||[]).join(' '),(q.details||[]).join(' ')].filter(Boolean).join(' '))})});
   return {RW_,PR_}}
  let IDXS=null;
  function renderResults(q,showRecent){const n=N(q);const W=RW();if(!IDXS)IDXS=buildIdx();
   const toks=q.trim().split(/\s+/).map(t=>termsOf(t)).filter(t=>t.length&&t[0]);const all=hay=>toks.every(T=>hit(hay,T));
   const bm=brands.concat(partners).filter(b=>all(b.key)||b.key.includes(n));
-  const pm=IDXS.PR_.filter(x=>all(x.hay)).map(x=>x.i);
-  const rm=IDXS.RW_.filter(x=>all(x.hay)).map(x=>x.k);
+  const rank=a=>a.map((x,o)=>({x,o,s:all(x.top)?0:1})).sort((p,q)=>p.s-q.s||p.o-q.o).map(y=>y.x);
+  const pm=rank(IDXS.PR_.filter(x=>all(x.hay))).map(x=>x.i);
+  const rm=rank(IDXS.RW_.filter(x=>all(x.hay))).map(x=>x.k);
   LAST={rw:rm,pr:pm.map(i=>String(PROMOS[i].id)),rwT:'รีวอร์ด “'+q+'”',prT:'โปรโมชัน “'+q+'”'};
   let h=showRecent?recHTML():'';
   if(!bm.length&&!pm.length&&!rm.length){body.innerHTML=h+'<div class="sqn"><i class="fi fi-rr-search"></i><b>ไม่พบผลการค้นหา “'+esc(q)+'”</b>ลองค้นหาด้วยคำอื่น เช่น ชื่อร้าน แบรนด์ หรือประเภทสินค้า</div>';return}
   if(bm.length)h+='<div class="sqx">'+head('แผนกและแบรนด์')+grid2(bm)+'</div>';
-  if(pm.length)h+='<div class="sqx">'+head('โปรโมชัน',pm.length>1?'pr':'',)+'<div class="sqs sqg8">'+pm.slice(0,10).map(pcHTML).join('')+'</div></div>';
-  if(rm.length)h+='<div class="sqx">'+head('รีวอร์ดแนะนำ',rm.length>1?'rw':'')+'<div class="sqs sqg8">'+rm.slice(0,10).map(rwHTML).join('')+'</div></div>';
+  if(pm.length)h+='<div class="sqx">'+head('โปรโมชัน',pm.length>10?'pr':'',pm.length+' รายการ')+'<div class="sqlv">'+pm.slice(0,10).map(pcHTML).join('')+'</div></div>';
+  if(rm.length)h+='<div class="sqx">'+head('รีวอร์ด',rm.length>10?'rw':'',rm.length+' รายการ')+'<div class="sqgr">'+rm.slice(0,10).map(rwHTML).join('')+'</div></div>';
   body.innerHTML=h}
  let focused=false;
  function render(){const q=inp.value.trim();clr.hidden=!inp.value;if(!q)renderDefault();else renderResults(q,focused)}
