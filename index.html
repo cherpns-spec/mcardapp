@@ -267,7 +267,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 #S-ptamt .ptfn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #S-ptamt .ptfn{display:flex;gap:8px;align-items:flex-start;color:#252525}
 #S-ptamt .ptfn svg{flex:none;margin-top:1px}#S-ptamt .ptfn b{display:block;font:600 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#BB0000}#S-ptamt .ptfn span{display:block;font:400 12px/18px 'IBM Plex Sans Thai',sans-serif;color:#5c5c5c}
-</style></head>
+</style><style>#mpin>*:not(.load){margin-top:calc(-1 * max(0px, calc(46px - var(--topcut, 54px))))}#rdpin .top,#rdok .top{margin-top:calc(54px - max(0px, calc(46px - var(--topcut, 54px))))!important}</style></head>
 <body>
 <div class="phone" id="phone">
 
@@ -2919,7 +2919,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797408240';
+ window.BUILD='1797408982';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4564,6 +4564,16 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   const its=[...document.querySelectorAll(SEL)].filter(it=>{const r=it.getBoundingClientRect();if(!(r.width&&r.height&&r.top>window.innerHeight-160))return false;const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!top&&it.contains(top)});if(!its.length)return;
   let best=null,bd=1e9;its.forEach(it=>{const r=it.getBoundingClientRect();const cy=r.top+r.height/2;if(Math.abs(e.clientY-cy)>46)return;const d=Math.abs(e.clientX-(r.left+r.width/2));if(d<bd){bd=d;best=it}});
   if(best&&bd<70){e.stopImmediatePropagation();e.preventDefault();best.click()}},true)})();
+</script>
+<script>
+/* M PIN keypad stays on screen on shorter phones: keypad follows the bottom edge, header part moves up if needed */
+(function(){const m=document.getElementById('mpin');if(!m)return;
+ function fit(){if(m.hidden)return;const H=m.clientHeight;if(!H)return;
+  const kp=Math.min(0,(H-24)-830);const tight=H<770;const tp=Math.max(Math.min(0,H-780),tight?-150:-80);
+  m.querySelectorAll('[data-pk]').forEach(k=>{if(k.classList.contains('mpb')||k.classList.contains('mpf'))return;const row=Math.floor(((parseFloat(k.style.top)||536)-536)/76);const squeeze=H<720?row*-10:0;k.style.transform=(kp||squeeze)?'translateY('+(kp+squeeze+(H<720?30:0))+'px)':''});
+  const l=m.querySelector('.mpl');if(l)l.style.visibility=tight?'hidden':'';
+  m.querySelectorAll('.mpt,.mps,.mpd,.mpf').forEach(e=>e.style.transform=tp?'translateY('+tp+'px)':'')}
+ new MutationObserver(()=>requestAnimationFrame(fit)).observe(m,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',fit)})();
 </script>
 </body>
 </html>
