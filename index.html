@@ -259,7 +259,15 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 .npdots i{width:6px;height:6px;border-radius:9px;background:#e3e3e3;transition:width .25s,background .25s}
 .npdots i.on{width:16px;background:#252525}
 </style>
-<style>.cpsh .cps-pan{max-height:82%;overflow-y:auto;overscroll-behavior:contain}</style></head>
+<style>.cpsh .cps-pan{max-height:82%;overflow-y:auto;overscroll-behavior:contain}</style><style>
+#S-ptamt.ptfull [data-a="ptx:dec"],#S-ptamt.ptfull [data-a="ptx:inc"],#S-ptamt.ptfull .ptpill,#S-ptamt.ptfull [data-a="ptx:review"]{pointer-events:none!important;opacity:.4;filter:grayscale(1)}
+#S-ptamt.ptfull [data-tk~="amtbox"]{background:#f5f5f5;border-color:#e3e3e3!important}
+#S-ptamt.ptfull [data-tk~="amtbox"] input{color:#a3a3a3}
+#S-ptamt .ptfrp{background:#FFF1F0!important;box-shadow:inset 0 0 0 1px #FFCCC7}#S-ptamt [data-tk~="rate"].ptfr{background:none!important}
+#S-ptamt .ptfn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#S-ptamt .ptfn{display:flex;gap:8px;align-items:flex-start;color:#252525}
+#S-ptamt .ptfn svg{flex:none;margin-top:1px}#S-ptamt .ptfn b{display:block;font:600 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#BB0000}#S-ptamt .ptfn span{display:block;font:400 12px/18px 'IBM Plex Sans Thai',sans-serif;color:#5c5c5c}
+</style></head>
 <body>
 <div class="phone" id="phone">
 
@@ -2911,7 +2919,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797407938';
+ window.BUILD='1797408240';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3175,7 +3183,7 @@ const PX={pointx:{bn:'s/ptbn_pointx.jpg',n:'PointX',u:'PointX',m:110,p:100,logo:
 const f=n=>Number(n).toLocaleString('en-US');
 window.PTBAL=window.PTBAL||900000;
 const MKEY='ptxUsed'+new Date().getFullYear()+'-'+(new Date().getMonth()+1);let USED={};try{Object.keys(localStorage).filter(k=>k.startsWith('ptxUsed')).forEach(k=>localStorage.removeItem(k))}catch(e){}
-const left=k=>PX[k].max===Infinity?Infinity:Math.max(0,PX[k].max-(USED[k]||0));
+const left=k=>PX[k].max===Infinity?Infinity:Math.max(0,PX[k].max-(USED[k]||0));window.__ptUSED=USED;
 const cur={k:'pointx',amt:110,note:'',aaid:'',ropid:'',ropfn:'',ropln:''};
 const sec=id=>document.getElementById('S-'+id);
 const q=(id,k)=>sec(id).querySelector('[data-tk~="'+k+'"]');
@@ -3203,7 +3211,12 @@ function errOf(a){const p=PX[cur.k],lf=left(cur.k);
  if(a>lf)return lf?'เกินจำนวนที่โอนได้ต่อเดือน เดือนนี้โอนได้อีก '+f(lf)+' M Point':'เดือนนี้โอนครบ '+f(p.max)+' M Point แล้ว';
  if(p.tiers&&!p.pills.includes(a))return 'เลือกจำนวนตามอัตราที่กำหนด เช่น '+p.pills.slice(0,4).map(f).join(', ')+' M Point';
  if(a%p.m)return 'กรุณาระบุจำนวนทีละ '+f(p.m)+' M Point';return ''}
-function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
+function drawAmt(){try{drawAmt0()}finally{fullUI()}}
+function fullUI(){const id='ptamt',S=sec(id),full=isFull(),p=PX[cur.k],r=q(id,'rate');S.classList.toggle('ptfull',full);
+ if(full){const d=new Date(),nm=new Date(d.getFullYear(),d.getMonth()+1,1),M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  r.innerHTML='<div class="ptfn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#BB0000"/><path d="M12 7v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="#fff"/></svg><div><b>เดือนนี้โอนครบเต็มจำนวนแล้ว</b><span>ครบ '+f(p.max)+' M Point แล้ว · โอนได้อีกครั้ง 1 '+M[nm.getMonth()]+' '+(nm.getFullYear()+543)+'</span></div></div>';r.classList.add('ptfr');r.parentElement.classList.add('ptfrp');
+  const w=q(id,'warn');w.hidden=true;qa(id,'sh').forEach(s=>s.style.transform='')}else{r.classList.remove('ptfr');r.parentElement.classList.remove('ptfrp')}}
+function drawAmt0(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  const inp=q(id,'amt').querySelector('input');if(document.activeElement!==inp)inp.value=a?f(a):'';
  const box=q(id,'pills');let x=0;box.querySelectorAll(':scope>.a').forEach(e=>e.remove());const sp=box.querySelector('i.sp');
  p.pills.forEach(v=>{const w=String(f(v)).length>3?86:74;const d=document.createElement('div');d.className='a ptpill'+(v===a?' on':'')+(v>PTBAL||v>left(cur.k)?' off':'');d.dataset.a='ptx:pill';d.dataset.v=v;d.style.cssText='left:'+x+'px;top:0;width:'+w+'px;height:50px';d.textContent=f(v);box.appendChild(d);x+=w+8});
@@ -3236,7 +3249,8 @@ function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
 function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(id,'bal'),f(PTBAL));logo(id);
  const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input readonly tabindex="-1" inputmode="none" aria-label="จำนวน M Point" style="pointer-events:none;caret-color:transparent;-webkit-user-select:none;user-select:none">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>cur.note=ev.target.value)}
- n.querySelector('input').value=cur.note;cur.amt=Math.min(p.m,PTBAL)>=p.m?p.m:0;drawAmt()}
+ n.querySelector('input').value=cur.note;cur.amt=Math.min(p.m,PTBAL)>=p.m?p.m:0;if(isFull())cur.amt=0;drawAmt()}
+function isFull(){const p=PX[cur.k];return cur.k==='pointx'&&left(cur.k)<(p.tiers?p.pills[0]:p.m)}
 function acc(){if(PX[cur.k].acc==='rop')return ['หมายเลขสมาชิก ROP',cur.ropid];return PX[cur.k].acc==='aa'?['AirAsia Member ID',cur.aaid]:['หมายเลขบัตรประชาชน','1 ••••• •••••• 82 0']}
 function fillSlip(id){const p=PX[cur.k],r=Math.floor(cur.amt/p.m)*p.p,[l,v]=acc();logo(id);setT(q(id,'accl'),l);setT(q(id,'accv'),v);setT(q(id,'vm'),f(cur.amt)+' M Point');setT(q(id,'vpl'),'จำนวน '+p.u+' ที่ได้รับ');setT(q(id,'vp'),f(r)+' '+p.u);noteRow(id)}
 function noteRow(id){const sc=sec(id);sc.querySelectorAll('.ptnote').forEach(e=>e.remove());(sc._grown||[]).forEach(([e,h])=>e.style.height=h);(sc._shift||[]).forEach(([e,t])=>e.style.top=t);sc._grown=[];sc._shift=[];
@@ -3276,7 +3290,7 @@ function celebrate(id){const b=q(id,'banner');b.classList.remove('show');
  setTimeout(()=>b.classList.add('show'),2400)}
 window.__ptCelebrate=celebrate;window.__upBal=upBal;
 window.ptx=(a,t)=>{const p=PX[cur.k];
- if(a.startsWith('go:')&&(()=>{const k=a.slice(3),q=PX[k],lf=left(k),min=q.tiers?q.pills[0]:q.m;if(lf>=min)return false;
+ if(a.startsWith('go:')&&(()=>{const k=a.slice(3),q=PX[k],lf=left(k),min=q.tiers?q.pills[0]:q.m;if(lf>=min||k==='pointx')return false;
    const d=new Date(),nm=new Date(d.getFullYear(),d.getMonth()+1,1),M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
    const nx=' โอนได้อีกครั้งตั้งแต่ 1 '+M[nm.getMonth()]+' '+(nm.getFullYear()+543);document.getElementById('ptFullB').textContent=(lf>0?'เดือนนี้คุณโอนไป '+q.n+' ได้อีก '+f(lf)+' M Point ซึ่งน้อยกว่าขั้นต่ำต่อครั้ง ('+f(min)+' M Point)':'คุณโอนคะแนนไป '+q.n+' ครบ '+f(q.max)+' M Point ของเดือนนี้แล้ว')+nx;
    document.getElementById('ptFull').hidden=false;return true})())return;
