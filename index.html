@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797393244';
+ window.BUILD='1797393587';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4071,7 +4071,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  const h3=det.querySelector('h3');let tag=null;if(h3){h3.style.cssText+=';display:flex;align-items:center;justify-content:space-between;gap:8px';tag=document.createElement('button');tag.type='button';tag.className='pm-cptag';tag.style.display='none';
   tag.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 8.5V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z" stroke="#3F4BE7" stroke-width="2" stroke-linejoin="round"/><path d="M10 9.5v1M10 13.5v1" stroke="#3F4BE7" stroke-width="2" stroke-linecap="round"/></svg><span></span>';h3.appendChild(tag);
   tag.addEventListener('click',e=>{e.stopPropagation();const sc=document.querySelector('#S-promo .xsc');if(!sc)return;const y=box.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-96;sc.scrollTo({top:y,behavior:'smooth'});const b=box.querySelector('.cc-ban');b.classList.remove('pm-flash');void b.offsetWidth;b.classList.add('pm-flash')})}
- const MAP={'8384':['16633','16635'],'6234':['16633','16635'],'7594':['bbl-7594'],'7593':['bbl-7593'],'7592':['bbl-7592'],'7580':['bbl-7580','14652']};
+ const MAP={'8194':['hm-doro','hm-inthanin','hm-kamu','hm-ochaya','hm-olino','hm-alley'],'8384':['16633','16635'],'6234':['16633','16635'],'7594':['bbl-7594'],'7593':['bbl-7593'],'7592':['bbl-7592'],'7580':['bbl-7580','14652']};
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ก-๙]/g,'');
  function related(p){if(!p)return[];if(MAP[p.id])return MAP[p.id].filter(k=>D[k]);const m=/^\s*\[([^\]]+)\]/.exec(p.title||'');const b=norm(m?m[1]:'');
@@ -4151,6 +4151,12 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-rpx]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.rpx)},true)})();
 </script>
 <script>
+/* Happy Monday (promo 8194): one 149 M Point free-drink coupon per participating brand, Mondays only */
+(function(){if(!window.addRewards)return;const B=[['doro',"D'oro"],['inthanin','Inthanin'],['kamu','Kamu'],['ochaya','Ochaya'],['olino','Olino crepe & tea'],['alley','The Alley']];const o={};
+ B.forEach(([k,n])=>{o['hm-'+k]={cat:'food',brand:n,title:'[Happy Monday] แลก 149 M Point รับเครื่องดื่มฟรี 1 แก้ว ที่ '+n+' (เฉพาะวันจันทร์)',points:149,img:'h/hm_'+k+'.jpg',period:'ทุกวันจันทร์ 1 ม.ค. 69 - 31 ธ.ค. 69',branches:[n+' ทุกสาขาที่ร่วมรายการ'],summary:'สมาชิก M Card แลก 149 M Point รับเครื่องดื่มฟรี 1 แก้ว ที่ร้าน '+n+' ทุกวันจันทร์',
+  details:['รับสิทธิ์ได้เฉพาะวันจันทร์ที่ร่วมรายการ','แสดงรหัสรับสิทธิ์ใน M Coupon กับพนักงานขาย รหัสจะหมดอายุใน 60 นาที','จำกัด 1 สิทธิ์ / แบรนด์ / วัน / หมายเลข M Card','ไม่สามารถ Capture หน้าจอโทรศัพท์เพื่อรับสิทธิ์ได้','คะแนนที่แลกแล้วไม่สามารถยกเลิกหรือคืนได้ทุกกรณี']}});
+ addRewards(o)})();
+</script><script>
 /* rewards tab "เฉพาะคุณเท่านั้น": random mix of coupons from every category, no repeats */
 (function(){const RW=window.__RW,S=document.getElementById('S-7825-23085');if(!RW||!S)return;const {D,IDX}=RW;
  const h=[...S.querySelectorAll('.t')].find(t=>t.textContent.trim()==='เฉพาะคุณเท่านั้น');if(!h)return;
