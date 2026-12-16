@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797399716';
+ window.BUILD='1797399838';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3530,6 +3530,7 @@ if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id)
  const PETIDS=["7315", "7029", "7247", "7026", "7764", "7989", "7991", "7990", "8003", "8004", "8005", "8048", "8049"];
  const BBIDS=['8480','8278','8475','8476','8335','8337','7096','8244','m-travel-6934'];
  const CCG=[['บัตรเครดิต Bangkok Bank M Visa',BBIDS],['บัตรเดบิตและบัตรเติมเงิน',['8086','7723','8067']],['บัตรเครดิตธนาคารอื่นๆ',['8314']],['สิทธิพิเศษสำหรับสมาชิก M Card และผู้ถือบัตร Bangkok Bank M Visa',['7832','7575','8127','7454']],['สิทธิพิเศษเกี่ยวกับบัตรเพิ่มเติม',['7673','7711','8022']]];
+ window.__CAMPIDS={plt:PLTIDS,pet:PETIDS,bb:BBIDS,cc:[].concat(...CCG.map(g=>g[1]))};
  function ccGroups(){list.innerHTML='';let y=0,total=0;CCG.forEach(([h,ids])=>{const hd=document.createElement('div');hd.className='a cc-gh';hd.style.cssText='left:16px;top:'+y+'px;width:361px;font:700 16px/24px "IBM Plex Sans Thai",sans-serif;color:#252525;white-space:normal';hd.textContent=h+' ('+ids.length+')';list.appendChild(hd);y+=hd.scrollHeight>30?60:36;
    ids.forEach(id=>{const pi=PROMOS.findIndex(x=>x&&String(x.id)===id);if(pi<0)return;const p=PROMOS[pi];const c=tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.ccp=pi;c.style.cursor='pointer';c.style.top=y+'px';const im=c.querySelector('img');if(im){im.src=p.img;im.style.objectFit='cover'}
     const ts=[...c.querySelectorAll('.a.t')];if(ts[0])ts[0].textContent=p.title;if(ts[1])ts[1].textContent=p.summary||'';if(ts[2])ts[2].textContent=p.period||'';ts.slice(3).forEach((t,j)=>{if(j===0){t.textContent='#บัตรเครดิต';t.style.width='auto'}else t.remove()});list.appendChild(c);y+=156;total++});y+=12});
@@ -3539,7 +3540,7 @@ if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id)
    const ts=[...c.querySelectorAll('.a.t')];if(ts[0])ts[0].textContent=p.title;if(ts[1])ts[1].textContent=p.summary||'';if(ts[2])ts[2].textContent=p.period||'';
    ts.slice(3).forEach((t,j)=>{if(j===0){t.textContent=tag;t.style.width='auto'}else t.remove()});list.appendChild(c);n++});return n}
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-504-654 [data-ccp]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.ccp)},true);
- function apply(n){cur=n;setTitle(n);
+ function apply(n){cur=n;setTitle(n);if(window.__campBan)setTimeout(()=>__campBan(n,ban),0);
   if(n===CC){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards([].concat(...CCG.map(g=>g[1]))))}
   else if(/แพลตินัม/.test(n)){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards(PLTIDS,'#PlatinumM'))}
   else if(/m pet club/i.test(n)){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards(PETIDS,'#MPetClub'))}
@@ -3698,7 +3699,7 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
   return c}
  function fit(n){const rows=Math.max(1,Math.ceil(n/2)),h=rows*286.5-8;list.style.height=h+'px';const bottom=parseFloat(list.style.top)+h;wrap.style.height=(bottom+32)+'px';xcv.style.height=(110+bottom+32+34)+'px'}
  let locked=false;const cs=sec.querySelector('[data-a="catsheet"]');const topKids=kids.filter(k=>k!==list&&k!==chips&&parseFloat(k.style.top)<189);function lock(on){locked=on;topKids.forEach(k=>k.style.display=on?'none':'');list.style.top=on?'16px':'189px';if(cs){const ch=[...cs.children].find(c=>!c.classList.contains('t'));if(ch)ch.style.visibility=on?'hidden':'';cs.style.pointerEvents=on?'none':''}}
- function apply(label,fixedTitle,custom){if(pending){clearTimeout(pending);pending=null}if(custom)L.custom=custom;const key=custom?'custom':fixedTitle?'all':(NAME[label]||'none');cur=key;lock(!!fixedTitle);if(window.setCatTitle)setCatTitle('7825:23281',fixedTitle||label);list.innerHTML='';const ids=L[key];
+ function apply(label,fixedTitle,custom){if(pending){clearTimeout(pending);pending=null}if(window.__rwBan)setTimeout(()=>__rwBan(label,fixedTitle,custom),0);if(custom)L.custom=custom;const key=custom?'custom':fixedTitle?'all':(NAME[label]||'none');cur=key;lock(!!fixedTitle);if(window.setCatTitle)setCatTitle('7825:23281',fixedTitle||label);list.innerHTML='';const ids=L[key];
   if(!ids||!ids.length){const e=document.createElement('div');if(window.emptyCat){topKids.forEach(k=>k.style.display='none');list.style.top='16px';e.className='a rw-empty ec-empty';e.innerHTML=emptyCat(fixedTitle||label,'รีวอร์ด')}else{e.className='a rw-empty';e.style.top='40px';e.textContent='ยังไม่มีรีวอร์ดในหมวดนี้'}list.appendChild(e);fit(3)}
   else{shown=0;more(true)}
   const sc=sec.querySelector('.xsc');if(sc)sc.scrollTop=0}
@@ -4446,6 +4447,38 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  if(RS&&W){const r1=rowOf(RS,'Coffee or Tea'),r2=rowOf(RS,'Bangkok Bank M VISA');reorder(r1,r2,l=>{const k=W.NAME[l];return !!(k&&W.L[k]&&W.L[k].length)})}
  const PS=document.getElementById('S-498-1164');
  if(PS){const r1=rowOf(PS,'แพลตินัมเอ็ม'),r2=rowOf(PS,'โอนคะแนน M Point');const HAS=/แพลตินัม|บัตรเครดิต|Bangkok Bank|Pet Club|โอนคะแนน/i;reorder(r1,r2,l=>HAS.test(l))}
+})();
+</script>
+<style>
+.cbcar{position:absolute;left:16px;top:0;width:361px;height:135px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;z-index:2}
+.cbcar::-webkit-scrollbar{display:none}.cbcar>.pbn{scroll-snap-align:center}
+.cbdots{position:absolute;left:0;right:0;top:141px;display:flex;justify-content:center;gap:4px;z-index:2}
+.cbdots i{width:6px;height:6px;border-radius:99px;background:#d9d9d9;transition:width .2s}.cbdots i.on{width:16px;background:#252525}
+</style><script>
+/* campaign / category pages: banner slider made from the page's own promotions or coupons */
+(function(){const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const strip=t=>String(t||'').replace(/^\s*\[[^\]]+\]\s*/,'');
+ function build(box,slides,clickAttr){let car=box.querySelector('.cbcar'),dots=box.querySelector('.cbdots');if(car)car.remove();if(dots)dots.remove();clearInterval(box._cbT);
+  [...box.children].forEach(c=>c.style.visibility='hidden');if(!slides.length){[...box.children].forEach(c=>c.style.visibility='');return}
+  car=document.createElement('div');car.className='cbcar';car.innerHTML=slides.map(x=>'<button class="pbn pr" '+clickAttr+'="'+esc(x.key)+'"><img src="h/pbg_'+x.bg+'.jpg" alt=""><div class="tx"><span class="tg">'+esc(x.tag)+'</span><b>'+esc(x.title)+'</b><small>'+esc(x.sub)+'</small><span class="go">ดูรายละเอียด</span></div><div class="ph"><img src="'+esc(x.img)+'" alt=""></div></button>').join('');
+  dots=document.createElement('div');dots.className='cbdots';dots.innerHTML=slides.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');box.appendChild(car);box.appendChild(dots);car.scrollLeft=0;
+  const at=()=>Math.round(car.scrollLeft/369);car.addEventListener('scroll',()=>{const k=at();[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
+  if(slides.length>1)box._cbT=setInterval(()=>{if(!box.isConnected||box.closest('section').hidden)return;const k=(at()+1)%slides.length;car.scrollTo({left:k*369,behavior:'smooth'})},4000)}
+ /* promotion campaigns */
+ const PBG=n=>/บัตรเครดิต|Bangkok Bank|แพลตินัม|โอนคะแนน/.test(n)?'bank':/Pet|Junior/.test(n)?(/Pet/.test(n)?'act':'learn'):/M Power/.test(n)?'act':'shop';
+ const KW={'พิเศษ เฉพาะระดับ M Power':/M Power|Scarlet|Platinum M/i,'สมาชิก Junior Club':/Junior|Kids/i,'บางกอกช้อปปิ้งเฟสติวอล':/Shopping Fest|BIG THANKS|GREAT HAPPY|12\.12/i,'Electronica':/Power Mall|Electronica|iPhone|Samsung|OPPO|Electrolux/i,'ช้อปวีคเอ็นด์':/Weekend|Friday|Free Day|เสาร์|อาทิตย์/i,'ช้อปวีคเดย์':/Monday|Weekday|Payday|วันพุธ|จันทร์/i,'สะสม M Point กับร้านดัง':/รับโปร 2 ต่อ|สะสมคะแนน/i};
+ window.__campBan=function(n,box){if(typeof PROMOS==='undefined'||!box)return;const C=window.__CAMPIDS||{};let ids=null;
+  if(/แพลตินัม/.test(n))ids=C.plt;else if(/โปรฯบัตรเครดิต/.test(n))ids=C.cc;else if(/Bangkok Bank/i.test(n))ids=C.bb;else if(/Pet Club/i.test(n))ids=C.pet;else if(/โอนคะแนน/.test(n))ids=['7479','6463','6601','7572','6164'];
+  let idx=[];if(ids)ids.forEach(id=>{const i=PROMOS.findIndex(q=>String(q.id)===String(id));if(i>=0)idx.push(i)});
+  else{const re=KW[n];if(re){const seen=new Set();PROMOS.forEach((q,i)=>{if(idx.length<6&&q.img&&!seen.has(String(q.id))&&re.test((q.title||'')+' '+(q.summary||''))){seen.add(String(q.id));idx.push(i)}})}}
+  build(box,idx.slice(0,5).map(i=>{const q=PROMOS[i];return {key:i,bg:PBG(n),tag:n,title:strip(q.title),sub:q.period||'',img:q.img}}),'data-cbp')};
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cbp]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+b.dataset.cbp)},true);
+ /* reward campaigns + categories */
+ const RS=document.getElementById('S-7825-23281');const rbox=RS&&[...RS.querySelector('.xcv').firstElementChild.children].find(k=>k.style.top==='16px'&&k.querySelector('img'));
+ const RBG={food:'food',drink:'food',travel:'travel',beauty:'beauty',shop:'shop',bbl:'bank',kids:'learn',hospital:'act',sport:'act',reward:'shop',one:'food',free:'food',mpriv:'bank',pwm:'shop',foryou:'shop'};
+ window.__rwBan=function(label,fixed,custom){const W=window.__RW;if(!W||!rbox||fixed)return;const key=custom?'custom':(W.NAME[label]||'');const ids=(W.L[key]||[]).filter(k=>W.IDX[k]!=null);
+  build(rbox,ids.slice(0,5).map(k=>{const d=W.D[k],r=RCP[W.IDX[k]]||{};return {key:k,bg:RBG[key]||'shop',tag:label,title:d.title,sub:(d.points>0?'แลก '+d.points.toLocaleString('en-US')+' M Point · ':'')+d.brand,img:r.src||d.img}}),'data-cbr')};
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cbr]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();openRcp(window.__RW.IDX[b.dataset.cbr])},true);
 })();
 </script>
 </body>
