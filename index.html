@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797396123';
+ window.BUILD='1797396298';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4223,11 +4223,11 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #S-srch .sqph b{font:600 18px/26px 'IBM Plex Sans Thai',sans-serif;color:#252525}
 #S-srch .sqpb{flex:1;overflow-y:auto;padding:16px 16px 40px;scrollbar-width:none}#S-srch .sqpb::-webkit-scrollbar{display:none}
 #S-srch .sqpb h4{margin:8px 0 16px;font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525}
-#S-srch .sqbg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;margin-bottom:24px}
+#S-srch .sqbg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-bottom:24px}
 #S-srch .sqbb{border:0;background:none;padding:0;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:start}
-#S-srch .sqbb span{display:block;width:72px;height:72px;margin:0 auto;border-radius:50%;overflow:hidden;background:#fff;border:1px solid #e3e3e3;box-sizing:border-box}
+#S-srch .sqbb span{display:block;width:64px;height:64px;margin:0 auto;border-radius:50%;overflow:hidden;background:#fff;border:1px solid #e3e3e3;box-sizing:border-box}
 
-#S-srch .sqbb b{display:block;margin-top:8px;font:400 14px/20px 'IBM Plex Sans Thai',sans-serif;color:#252525}
+#S-srch .sqbb b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:40px;margin-top:8px;font:400 12px/20px 'IBM Plex Sans Thai',sans-serif;color:#252525}
 #S-srch .sqcam{position:absolute;inset:0;z-index:9;background:#000;display:flex;align-items:center;justify-content:center}
 #S-srch .sqcam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #S-srch .sqcam.fake{background:radial-gradient(circle at 50% 40%,#3a3a3a,#0d0d0d)}
@@ -4276,13 +4276,25 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   '<div class="sqx">'+head('รีวอร์ดแนะนำ','rw')+'<div class="sqs sqg8">'+d.rw.map(rwHTML).join('')+'</div></div>'+
   '<div class="sqx">'+head('โปรโมชันแนะนำ','pr')+'<div class="sqs sqg8">'+d.pr.map(pcHTML).join('')+'</div></div>'}
  function grid2(list){if(list.length<=5)return '<div class="sqs">'+list.map(brandHTML).join('')+'</div>';const half=Math.ceil(list.length/2);return '<div class="sqs">'+list.slice(0,half).map(brandHTML).join('')+'</div><div class="sqs" style="margin-top:16px">'+list.slice(half).map(brandHTML).join('')+'</div>'}
- const SYN=[['กาแฟ','coffee','cafe','คาเฟ่','เครื่องดื่ม'],['ชา','tea','ชานม'],['เครื่องดื่ม','drink','น้ำ','coffee','tea','juice'],['อาหาร','food','ร้านอาหาร','ทานอาหาร'],['ไก่','chicken','bonchon'],['โรงแรม','hotel','ที่พัก'],['สัตว์เลี้ยง','pet','หมา','แมว'],['บัตรเครดิต','credit','visa','bangkok bank'],['ความสวย','beauty','คลินิก','เลเซอร์','สปา'],['ท่องเที่ยว','travel','เที่ยว','ญี่ปุ่น'],['ฟรี','free'],['ส่วนลด','discount']];
+ const SYN=[['กาแฟ','coffee','cafe','คาเฟ่','เครื่องดื่ม'],['ชา','tea','ชานม'],['เครื่องดื่ม','drink','น้ำ','coffee','tea','juice'],['อาหาร','food','ร้านอาหาร','ทานอาหาร'],['ไก่','chicken','bonchon'],['โรงแรม','hotel','ที่พัก'],['สัตว์เลี้ยง','pet','หมา','แมว'],['บัตรเครดิต','credit','visa','bangkok bank'],['ความสวย','beauty','คลินิก','เลเซอร์','สปา'],['ท่องเที่ยว','travel','เที่ยว','ญี่ปุ่น'],['ฟรี','free'],['ส่วนลด','discount'],['gourmet','กูร์เมต์','gourmeteats','กูร์เมต์อีทส์','gourmetmarket','กูร์เมต์มาร์เก็ต'],['powermall','พาวเวอร์มอลล์','electronica'],['beautyhall','บิวตี้ฮอลล์'],['sportsmall','สปอร์ตมอลล์'],['lifestore','ไลฟ์สโตร์','themall','เดอะมอลล์'],['emporium','เอ็มโพเรียม'],['emquartier','เอ็มควอเทียร์'],['paragon','พารากอน'],['bonchon','บอนชอน'],['starbucks','สตาร์บัคส์'],['ikea','อิเกีย'],['samsung','ซัมซุง'],['airasia','แอร์เอเชีย'],['pointx','พอยท์เอ็กซ์']];
  const termsOf=q=>{const n=N(q);const t=new Set([n]);SYN.forEach(g=>{if(g.some(w=>N(w)===n||(n.length>=3&&N(w).startsWith(n))))g.forEach(w=>t.add(N(w)))});return [...t].filter(Boolean)};
  const hit=(hay,T)=>T.some(t=>hay.includes(t));
- function renderResults(q,showRecent){const n=N(q),T=termsOf(q);const W=RW();
-  const bm=brands.concat(partners).filter(b=>b.key.includes(n));
-  const pm=[],pseen=new Set();PROMOS.forEach((p,i)=>{if(!p.img||pseen.has(String(p.id)))return;const hay=N(p.title+' '+(p.summary||'')+' '+(p.branches||[]).join(' '));if(hit(hay,T)){pseen.add(String(p.id));pm.push(i)}});
-  const rm=[],rseen=new Set();Object.keys(W.D).forEach(k=>{if(W.IDX[k]==null||/^card-/.test(k))return;const d=W.D[k];const sig=N(d.brand+d.title);if(rseen.has(sig))return;const r=RCP[W.IDX[k]]||{};const hay=N(d.brand+' '+d.title+' '+(d.summary||'')+' '+(r.t||''));if(hit(hay,T)){rseen.add(sig);rm.push(k)}});
+ function buildIdx(){const W=RW();
+  /* coupon cards that only exist as designed cards somewhere in the app become real coupons */
+  const add={};document.querySelectorAll('section.spec [data-a="coupon"],section.spec [data-a="rcard"],section.spec [data-a="p:7825:23217"]').forEach(c=>{const sid=(c.closest('section')||{}).id||'';if(/^S-655-|^S-9442-|^S-srch/.test(sid))return;const im=c.querySelector('img');const ts=[...c.querySelectorAll('.a.t')].map(x=>x.textContent.trim()).filter(Boolean);if(!im||ts.length<2)return;
+   const src=im.getAttribute('src'),brand=ts[0],title=ts[1];if(RCP.some(r=>r.src===src||(r.brand===brand&&(r.short===title||r.t===title))))return;const id='card-'+src.replace(/\W/g,'');if(W.IDX[id]!=null||add[id])return;
+   const pts=parseInt((ts[2]||'0').replace(/\D/g,''))||0;add[id]={cat:/อาหาร|เครื่องดื่ม|กาแฟ|ชา|Food|ทาน|Coffee|Tea/i.test(brand+title)?'food':/โรงแรม|ตั๋ว|จอง/.test(title)?'travel':'shop',brand,title,points:pts,img:src,summary:title,period:'1 ม.ค. 69 - 31 ธ.ค. 69',branches:[/Coffee|Cha|Tea|Matcha|Smoothie/i.test(brand)?'Gourmet Eats เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา':'เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา']}});
+  if(Object.keys(add).length&&window.addRewards)addRewards(add);
+  const RW_=[],seenR=new Set();Object.keys(W.D).forEach(k=>{const i=W.IDX[k];if(i==null)return;const d=W.D[k],r=RCP[i]||{};const sig=N(d.brand+d.title);if(seenR.has(sig))return;seenR.add(sig);
+   RW_.push({k,hay:N([d.brand,d.title,d.summary,(d.branches||[]).join(' '),(d.details||[]).join(' '),r.t,r.short,(r.det||[]).join(' '),(r.cond||[]).join(' '),r.br,d.label].filter(Boolean).join(' '))})});
+  const PR_=[],seenP=new Set();PROMOS.forEach((q,i)=>{const id=String(q.id);if(!q.img||seenP.has(id))return;seenP.add(id);PR_.push({i,hay:N([q.title,q.summary,(q.branches||[]).join(' '),(q.details||[]).join(' ')].filter(Boolean).join(' '))})});
+  return {RW_,PR_}}
+ let IDXS=null;
+ function renderResults(q,showRecent){const n=N(q);const W=RW();if(!IDXS)IDXS=buildIdx();
+  const toks=q.trim().split(/\s+/).map(t=>termsOf(t)).filter(t=>t.length&&t[0]);const all=hay=>toks.every(T=>hit(hay,T));
+  const bm=brands.concat(partners).filter(b=>all(b.key)||b.key.includes(n));
+  const pm=IDXS.PR_.filter(x=>all(x.hay)).map(x=>x.i);
+  const rm=IDXS.RW_.filter(x=>all(x.hay)).map(x=>x.k);
   LAST={rw:rm,pr:pm.map(i=>String(PROMOS[i].id)),rwT:'รีวอร์ด “'+q+'”',prT:'โปรโมชัน “'+q+'”'};
   let h=showRecent?recHTML():'';
   if(!bm.length&&!pm.length&&!rm.length){body.innerHTML=h+'<div class="sqn"><i class="fi fi-rr-search"></i><b>ไม่พบผลการค้นหา “'+esc(q)+'”</b>ลองค้นหาด้วยคำอื่น เช่น ชื่อร้าน แบรนด์ หรือประเภทสินค้า</div>';return}
@@ -4331,7 +4343,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  pnl.addEventListener('click',e=>{if(e.target.closest('[data-pback]')){e.stopPropagation();closePanel();return}const b=e.target.closest('[data-sbr]');if(b){e.stopPropagation();closePanel();inp.value=b.dataset.sbr;addR(inp.value);focused=false;render()}});
  cam.addEventListener('click',e=>{if(e.target.closest('[data-cback]')){e.stopPropagation();closeCamS()}});
  new MutationObserver(()=>{if(sec.hidden){closeCamS();closePanel()}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
- window.openSearch=function(q){closePanel();closeCamS();window.__srchHdr&&__srchHdr();inp.value=q||'';DEF=null;focused=true;render();specPush('srch');setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},330)};
+ window.openSearch=function(q){IDXS=null;closePanel();closeCamS();window.__srchHdr&&__srchHdr();inp.value=q||'';DEF=null;focused=true;render();specPush('srch');setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},330)};
  document.querySelectorAll('[data-a="toast:ค้นหารีวอร์ด"],[data-a="search"]').forEach(x=>x.setAttribute('data-a','srch2'));
  window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-go="search"],[data-a="srch2"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();window.openSearch()},true);
 })();
