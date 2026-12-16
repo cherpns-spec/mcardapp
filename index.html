@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797393085';
+ window.BUILD='1797393244';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4149,6 +4149,25 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   r.innerHTML=pick.map(q=>'<button class="pc pr" data-rpx="'+PROMOS.indexOf(q)+'"><img src="'+esc(q.img)+'" alt=""><small>'+esc(brandOf(q))+'</small><b>'+esc((q.title||'').replace(/^\s*\[[^\]]+\]\s*/,''))+'</b></button>').join('');
   row.style.display='none';row.parentElement.appendChild(r)});
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-rpx]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.rpx)},true)})();
+</script>
+<script>
+/* rewards tab "เฉพาะคุณเท่านั้น": random mix of coupons from every category, no repeats */
+(function(){const RW=window.__RW,S=document.getElementById('S-7825-23085');if(!RW||!S)return;const {D,IDX}=RW;
+ const h=[...S.querySelectorAll('.t')].find(t=>t.textContent.trim()==='เฉพาะคุณเท่านั้น');if(!h)return;
+ let box=h;while(box&&box!==S&&!box.querySelector('[data-a="p:7825:23217"],[data-a="rcard"]'))box=box.parentElement;if(!box||box===S)return;
+ const tpl0=box.querySelector('[data-a="p:7825:23217"],[data-a="rcard"]');const wrap=tpl0.parentElement,sc=wrap.parentElement,sp=sc.querySelector('i.sp');const tpl=tpl0.cloneNode(true);
+ let hr=h;while(hr&&hr!==box&&!hr.querySelector('[data-a="p:7825:23281"]'))hr=hr.parentElement;const ar=hr&&hr.querySelector('[data-a="p:7825:23281"]');const base=parseFloat(tpl0.style.left)||0;if(ar)ar.setAttribute('data-a','fyall');
+ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const G={};Object.keys(D).forEach(k=>{if(IDX[k]==null||/^card-/.test(k))return;const c=D[k].cat||'other';(G[c]=G[c]||[]).push(k)});
+ const pools=shuf(Object.keys(G)).map(c=>shuf(G[c]));const pick=[],seen=new Set();
+ while(pick.length<12&&pools.some(p=>p.length))pools.forEach(p=>{while(p.length&&pick.length<12){const k=p.shift();const sig=String(D[k].brand).toLowerCase(),sig2=String(D[k].title).replace(/[^A-Za-z0-9ก-๙]/g,'').toLowerCase().slice(0,10);if(seen.has(sig)||seen.has(sig2))continue;seen.add(sig);seen.add(sig2);pick.push(k);break}});
+ RW.L.foryou=pick.slice();if(RW.NAME)RW.NAME['เฉพาะคุณเท่านั้น']='foryou';
+ wrap.innerHTML='';pick.forEach((k,i)=>{const d=D[k],r=RCP[IDX[k]];const c=tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.rwk=k;c.style.left=(base+i*164)+'px';c.style.cursor='pointer';
+  const im=c.querySelector('img');if(im){im.src=(r&&r.src)||d.img;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=d.brand;if(ts[1]){ts[1].textContent=d.title;ts[1].style.cssText+=';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal'}
+  if(ts[2]){const pt=d.points||0;ts[2].style.width='auto';if(pt>0)ts[2].textContent=pt.toLocaleString('en-US');else{ts[2].textContent=d.label||'ลงทะเบียน';ts[2].style.left='0px';const ic=ts[2].previousElementSibling;if(ic)ic.style.display='none'}}
+  wrap.appendChild(c)});
+ const w=base+pick.length*164-8;wrap.style.width=w+'px';if(sp)sp.style.left=(parseFloat(wrap.style.left||0)+w+16)+'px';sc.scrollLeft=0;
+ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#S-7825-23085 [data-a="fyall"]');if(!a)return;e.stopImmediatePropagation();e.preventDefault();openRewardCat('ทั้งหมด','เฉพาะคุณเท่านั้น',pick.slice())},true)})();
 </script>
 </body>
 </html>
