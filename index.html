@@ -307,6 +307,18 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 #rdx.used .rxtabs button{color:#c9c9c9}#rdx.used .rxtabs button.on{background:#d4d4d4;color:#fff}
 #rdx.used .rxqr,#rdx.used .rxbar,#rdx.used .rxnum{opacity:.18}
 #rdx .stamp{position:absolute;left:50%;top:78px;transform:translate(-50%,-50%) rotate(-30deg);font-size:40px;font-weight:700;white-space:nowrap;color:#252525;text-shadow:0 0 6px #fff,0 0 2px #fff;pointer-events:none}
+</style><style>
+#rdx .rxsc{scrollbar-width:none}#rdx .rxsc::-webkit-scrollbar{display:none}
+#rdx .rxhero{position:relative;height:140px;margin-top:0}
+#rdx .rxill{margin:0 auto!important}
+#rdx .rxill.pop{animation:rxpop .6s cubic-bezier(.2,1.4,.4,1) both,rxfloat 3s ease-in-out .7s infinite}
+#rdx .rxill.used.pop{animation:rxpop .6s cubic-bezier(.2,1.4,.4,1) both,rxpulse 2.4s ease-in-out .7s infinite}
+@keyframes rxpop{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes rxfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes rxpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#rdx .rxcf{position:absolute;left:50%;top:60px;width:0;height:0;pointer-events:none;z-index:2}
+#rdx .rxcf i{position:absolute;left:0;top:0;opacity:0;animation:rxcf 1.1s ease-out forwards}
+@keyframes rxcf{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 30px)) rotate(var(--r)) scale(1)}}
 </style></head>
 <body>
 <div class="phone" id="phone">
@@ -1833,7 +1845,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 <h3>ยืนยันด้วย M PIN</h3><p>กรอกรหัส M PIN 6 หลักของคุณ</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="forgot" data-rd="forgot">ลืม M PIN?</button>
 <div class="pad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><span></span><button data-k="0">0</button><button data-k="del" aria-label="ลบ"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M9 5h11v14H9l-6-7 6-7Z" stroke="#252525" stroke-width="1.6" stroke-linejoin="round"/><path d="m12 9 5 6m0-6-5 6" stroke="#252525" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div>
 <div id="rdx" hidden><div class="rxtop"><button data-rx="close" aria-label="ปิด"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#252525" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-<div class="rxsc"><img class="rxill" id="rxIll" src="s/rd_ok.png" alt=""><h2 id="rxH">แลกคูปองสำเร็จ</h2><p class="rxsub" id="rxSub">ใช้ไป 1 M Point</p><p class="rxins" id="rxIns">แสดงหน้าจอนี้กับพนักงาน เลื่อนปุ่มด้านล่างเพื่อยืนยันการใช้</p>
+<div class="rxsc"><div class="rxhero"><div class="rxcf" id="rxCf"></div><img class="rxill" id="rxIll" src="s/rd_ok.png" alt=""></div><h2 id="rxH">แลกคูปองสำเร็จ</h2><p class="rxsub" id="rxSub">ใช้ไป 1 M Point</p><p class="rxins" id="rxIns">แสดงหน้าจอนี้กับพนักงาน เลื่อนปุ่มด้านล่างเพื่อยืนยันการใช้</p>
 <div class="rxrow"><div><b id="rxL1">กรุณาใช้คูปองภายใน</b><span id="rxL2"></span></div><strong id="rxR"></strong></div>
 <div class="rxtabs"><button class="on" data-rx="qr">QR Code</button><button data-rx="bar">Barcode</button></div>
 <div class="rxcode"><div class="rxqr" id="rxQr"><img src="s/rd_qr.png" alt="QR Code"></div><div class="rxbar" id="rxBar" hidden></div><div class="stamp" id="rxStamp" hidden>คูปองถูกใช้แล้ว</div>
@@ -3001,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797417020';
+ window.BUILD='1797417700';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4163,6 +4175,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  window.addRedeemed=function(title){const r=window._rcp;const c=tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.rdm=r&&r.id!=null?r.id:'x';c.style.cursor='pointer';
   const im=c.querySelector('img');if(im&&r){im.src=r.src;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=(r&&r.brand)||'';if(ts[1])ts[1].textContent=(r&&(r.short||r.t))||title||'';if(ts[2])ts[2].textContent='พร้อมใช้';
   grid.insertBefore(c,grid.firstChild);layout()};
+ window.__mcLayout=layout;
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-655-10039 [data-rdm]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();const i=(window.RCP||[]).findIndex(x=>String(x.id)===c.dataset.rdm);if(window.__rdxOpen&&window.__rdxOpen(c))return;if(i>=0)openRcp(i)},true);
 })();
 </script><script>
@@ -4761,19 +4774,32 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 (function(){const P=document.getElementById('rdx');if(!P)return;const $=id=>document.getElementById(id);const fmt=n=>Number(n).toLocaleString('en-US');
  const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];const td=d=>d.getDate()+' '+TM[d.getMonth()]+' '+String((d.getFullYear()+543)%100);const tt=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  const REC={};let cur=null,tmr=null;
+ const UNIT={'นาที':60e3,'ชั่วโมง':36e5,'ชม':36e5,'วัน':864e5,'เดือน':30*864e5,'ปี':365*864e5};
+ const CASEV={v15m:15*60e3,v1d:864e5,v1m:30*864e5,v1y:365*864e5};
+ function validTo(r){const now=Date.now();if(r&&r.rcase&&CASEV[r.rcase])return now+CASEV[r.rcase];
+  if(r&&r.rcase==='vfix'){const d=new Date();d.setDate(d.getDate()+7);d.setHours(23,59,0,0);return +d}
+  const nt=(document.getElementById('rcNtc')||{}).textContent||'';const txt=[].concat(r&&r.cond||[],r&&r.det||[]).join(' ');
+  if(/หมดอายุในวันที่รับสิทธิ์|ภายในวันที่รับสิทธิ์/.test(txt)){const d=new Date();d.setHours(23,59,0,0);return +d}
+  for(const src of [txt,nt]){const m=src.match(/(?:หมดอายุ(?:ภาย)?ใน|มีอายุ|ภายใน)\s*(\d+)\s*(นาที|ชั่วโมง|ชม|วัน|เดือน|ปี)/);if(m)return now+(+m[1])*UNIT[m[2]]}
+  return now+15*60e3}
+
  function bars(code){let x=0,h='';const r=n=>{let v=0;for(const ch of code)v=(v*31+ch.charCodeAt(0)+n)%9973;return v};for(let i=0;x<296;i++){const w=1+(r(i)%3),g=1+(r(i+7)%3);h+='<rect x="'+x+'" y="0" width="'+w+'" height="110" fill="#000"/>';x+=w+g}return '<svg viewBox="0 0 300 110" preserveAspectRatio="none">'+h+'</svg>'}
  function tab(t){P.querySelectorAll('.rxtabs button').forEach(b=>b.classList.toggle('on',b.dataset.rx===t));$('rxQr').hidden=t!=='qr';$('rxBar').hidden=t!=='bar'}
- function tick(){if(!cur||cur.used)return;let s=Math.max(0,Math.floor((cur.exp-Date.now())/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;$('rxR').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+ function tick(){if(!cur||cur.used)return;let s=Math.max(0,Math.floor((cur.exp-Date.now())/1000));if(s>=86400){$('rxR').textContent=Math.ceil(s/86400).toLocaleString('en-US')+' วัน';return}const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;$('rxR').textContent=s?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):'หมดอายุ'}
  function render(){const c=cur;P.classList.toggle('used',!!c.used);$('rxStamp').hidden=!c.used;$('rxBot').hidden=!!c.used;$('rxBot2').hidden=!c.used;$('rxIll').src=c.used?'s/rd_used.png':'s/rd_ok.png';$('rxIll').classList.toggle('used',!!c.used);
   $('rxH').textContent=c.used?'ใช้คูปองแล้ว':'แลกคูปองสำเร็จ';$('rxSub').textContent=(c.used?'แลกด้วย ':'ใช้ไป ')+fmt(c.cost)+' M Point';$('rxIns').hidden=!!c.used;$('rxCode').textContent=c.code;$('rxBar').innerHTML=bars(c.code);
   if(c.used){$('rxL1').textContent='ใช้คูปองแล้วเมื่อ';$('rxL2').textContent='ที่สาขา'+c.branch;$('rxR').textContent=td(c.usedAt)+', '+tt(c.usedAt)}else{const e=new Date(c.exp);$('rxL1').textContent='กรุณาใช้คูปองภายใน';$('rxL2').textContent=td(e)+', เวลา '+tt(e)+' น.';tick()}
-  tab('qr');resetSl();clearInterval(tmr);if(!c.used)tmr=setInterval(tick,1000);P.querySelector('.rxsc').scrollTop=0}
+  tab('qr');resetSl();clearInterval(tmr);if(!c.used)tmr=setInterval(tick,1000);P.querySelector('.rxsc').scrollTop=0;const ill=$('rxIll');ill.classList.remove('pop');void ill.offsetWidth;ill.classList.add('pop');const cf=$('rxCf');cf.innerHTML='';const C=c.used?['#3b82f6','#22c55e','#ec4899','#f59e0b','#14b8a6']:['#e11d48','#f97316','#eab308','#be123c','#fb923c'];for(let k=0;k<14;k++){const i=document.createElement('i');const a=k/14*Math.PI*2+Math.random()*.4,d=70+Math.random()*50;i.style.cssText='background:'+C[k%C.length]+';--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d*.7)+'px;--r:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+(.15+Math.random()*.15).toFixed(2)+'s;'+(k%3?'width:6px;height:10px;border-radius:2px':'width:7px;height:7px;border-radius:50%');cf.appendChild(i)}}
  function show(c){cur=c;render();P.hidden=false}
  window.__rdxShow=o=>{const r=window._rcp||{};const id=r.id!=null?String(r.id):'x';const br=(r.br||'').split(',')[0].trim()||'เดอะมอลล์ไลฟ์สโตร์ บางกะปิ';
-  const c={id,title:o.title,cost:o.cost,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:Date.now()+24*3600*1000-1000,branch:br.replace(/^สาขา/,''),used:false};REC[id]=c;show(c)};
+  const c={id,title:o.title,cost:o.cost,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:validTo(r),branch:br.replace(/^สาขา/,''),used:false};REC[id]=c;show(c)};
  window.__rdxOpen=card=>{const c=REC[card.dataset.rdm];if(!c)return false;show(c);return true};
  function close(){clearInterval(tmr);P.hidden=true}
- function markUsed(){cur.used=true;cur.usedAt=new Date();document.querySelectorAll('#S-655-10039 [data-rdm="'+cur.id+'"]').forEach(card=>{const ts=card.querySelectorAll('.t');if(ts[2])ts[2].textContent='ใช้แล้ว'});render()}
+ function markUsed(){cur.used=true;cur.usedAt=new Date();const old=[...document.querySelectorAll('#S-655-10039 [data-rdm="'+cur.id+'"]')];old.slice(0,1).forEach(c=>c.remove());try{window.__mcLayout&&__mcLayout()}catch(x){}toHistory(cur);render()}
+ let hn=0;function toHistory(c){const H=document.getElementById('S-655-10060');if(!H)return;const first=H.querySelector('[data-a="coupon"],[data-a="rcard"],[data-rdh]');if(!first)return;const grid=first.parentElement;const r=(window.RCP||[]).find(x=>String(x.id)===c.id)||{};
+  const n=first.cloneNode(true);n.removeAttribute('data-a');n.dataset.rdh=c.id+'#'+(++hn);REC[n.dataset.rdh]=c;n.style.cursor='pointer';const im=n.querySelector('img');if(im&&r.src){im.src=r.src;im.style.objectFit='cover'}const ts=n.querySelectorAll('.t');if(ts[0])ts[0].textContent=r.brand||'';if(ts[1])ts[1].textContent=r.short||r.t||c.title;
+  grid.insertBefore(n,grid.firstChild);const cs=[...grid.children].filter(x=>x.matches('[data-a="coupon"],[data-a="rcard"],[data-rdh]'));cs.forEach((x,i)=>{x.style.left=(i%2?200.5:16)+'px';x.style.top=(Math.floor(i/2)*256.5)+'px'});const h=Math.ceil(cs.length/2)*256.5-8;grid.style.height=h+'px';const root=grid.parentElement;root.style.height=(80+h+32)+'px';const xcv=H.querySelector('.xcv');if(xcv){xcv.style.height=Math.max(852,110+80+h+32+34)+'px';if(xcv.firstElementChild!==root)xcv.firstElementChild.style.height=xcv.style.height}}
+ window.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#S-655-10060 [data-rdh]');if(!h)return;e.stopImmediatePropagation();e.preventDefault();const c=REC[h.dataset.rdh];if(c)show(c)},true);
  P.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-rx]');if(!b)return;const a=b.dataset.rx;
   if(a==='close')close();else if(a==='qr'||a==='bar'){if(!cur.used)tab(a)}else if(a==='copy'){if(cur.used)return;try{navigator.clipboard.writeText(cur.code)}catch(x){}window.toast&&toast('คัดลอกรหัสแล้ว')}
   else if(a==='mine'){close();try{specClose()}catch(x){}specPush('655:10039')}},true);
