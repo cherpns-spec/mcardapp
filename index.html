@@ -2922,7 +2922,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797410331';
+ window.BUILD='1797410759';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3215,7 +3215,7 @@ function inOnlyUI(){const S=sec('ptin'),P=PX[cur.k],io=!!P.inOnly,ob=S.querySele
  const para=[...S.querySelectorAll('.t')].find(e=>e._ptp||/ไปที่แอปของพาร์ทเนอร์ แล้วเลือก/.test(e.textContent));if(!para)return;para._ptp=1;
  const chain=[];{let e=para.parentElement;while(e&&e!==xcv){chain.push(e);e=e.parentElement}}
  if(!S._o){S._o={box:box.style.top,bar:bar.style.top,root:root.style.height,xcv:xcv.style.height,ph:para.style.height,html:para.innerHTML,ch:chain.map(e=>e.style.height)}}
- const o=S._o;row.style.display=io?'none':'';box.style.top=o.box;bar.style.top=o.bar;root.style.height=o.root;xcv.style.height=o.xcv;para.style.height=o.ph;para.innerHTML=o.html;chain.forEach((e,i)=>e.style.height=o.ch[i]);para.classList.remove('ptdet');
+ const o=S._o;row.style.display=io?'none':'';{const bt=S.querySelector('[data-a="ptx:app"] .t');if(bt){if(bt._o===undefined)bt._o=[bt.textContent,bt.style.left,bt.style.width,bt.style.textAlign];if(io){bt.textContent='เข้าใจแล้ว';bt.style.left='0px';bt.style.width='361px';bt.style.textAlign='center'}else{[bt.textContent,bt.style.left,bt.style.width,bt.style.textAlign]=bt._o}}}box.style.top=o.box;bar.style.top=o.bar;root.style.height=o.root;xcv.style.height=o.xcv;para.style.height=o.ph;para.innerHTML=o.html;chain.forEach((e,i)=>e.style.height=o.ch[i]);para.classList.remove('ptdet');
  if(!io)return;
  box.style.top=(parseFloat(o.box)-72)+'px';
  if(P.det){para.classList.add('ptdet');para.innerHTML=P.det;para.style.height='auto';const d=para.offsetHeight-parseFloat(o.ph);
@@ -3314,6 +3314,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];
  if(a==='in')return openIn();if(a==='out')return openOut(true);
  if(a==='cond')return openSheet('view');
  if(a.startsWith('promo:'))return window.openTxPromo(a.slice(6));if(a==='bn')return window.openTxPromo(cur.k);
+ if(a==='app'&&PX[cur.k].inOnly)return specBack();
  if(a==='app')return window.pushPage('ไปที่แอปของพาร์ทเนอร์',window.stubPage('ไปที่แอปของพาร์ทเนอร์'));
  if(a==='next'){if(p.acc==='rop'){const miss=['ropid','ropfn','ropln'].filter(t=>!cur[t].trim());miss.forEach(t=>q('ptoutrop',t+'box').classList.add('err'));if(miss.length)return toast('กรุณากรอกข้อมูลให้ครบถ้วน');return openAmt()}if(p.acc==='aa'&&cur.aaid.length!==10){q('ptoutaa','aabox').classList.add('err');return toast('กรุณากรอก AirAsia Member ID 10 หลัก')}return openAmt()}
  if(a==='dec'){if(p.tiers){const lo=p.pills.filter(v=>v<cur.amt);cur.amt=lo.length?lo.pop():p.pills[0]}else cur.amt=Math.max(0,(Math.ceil(cur.amt/p.m)-1)*p.m);return drawAmt()}
@@ -4590,6 +4591,24 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   const l=m.querySelector('.mpl');if(l)l.style.visibility=tight?'hidden':'';
   m.querySelectorAll('.mpt,.mps,.mpd,.mpf').forEach(e=>e.style.transform=tp?'translateY('+tp+'px)':'')}
  new MutationObserver(()=>requestAnimationFrame(fit)).observe(m,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',fit)})();
+</script>
+<script>
+/* trim empty space under the last content of every page (keeps room for the bottom tab bar on tab pages) */
+(function(){
+ function tabH(){const t=[...document.querySelectorAll('[data-a^="tab:"]')].filter(e=>{const r=e.getBoundingClientRect();if(!(r.width&&r.bottom>innerHeight-140&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]')))return false;const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!t&&(t===e||e.contains(t)||!!t.closest('[data-a^="tab:"],[data-a="r:498:1164"]'))});return t.length?Math.max(0,innerHeight-Math.min(...t.map(e=>e.getBoundingClientRect().top)))+8:0}
+ function trim(S){if(S.hidden)return;const sc=S.querySelector(':scope>.xsc'),xcv=sc&&sc.querySelector(':scope>.xcv');if(!xcv)return;const root=xcv.firstElementChild;
+  const H=Math.max(xcv.offsetHeight,root?root.offsetHeight:0),r0=xcv.getBoundingClientRect().top;let mb=0,win=null;
+  xcv.querySelectorAll('*').forEach(e=>{if(e.closest('[hidden]'))return;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||cs.position==='fixed')return;const r=e.getBoundingClientRect();if(!r.width||!r.height||r.height>=H*.95)return;
+   const bg=cs.backgroundColor,vis=(e.children.length===0&&(e.textContent.trim()||/^(IMG|svg|INPUT|BUTTON|CANVAS|VIDEO)$/.test(e.tagName)))||/^(IMG|svg)$/.test(e.tagName)||(bg!=='rgba(0, 0, 0, 0)'&&bg!=='rgb(255, 255, 255)')||cs.borderTopWidth!=='0px'||cs.borderBottomWidth!=='0px'||cs.backgroundImage!=='none';
+   if(vis&&r.bottom-r0>mb){mb=r.bottom-r0;win=e}});
+  if(!mb)return;const bar=win&&getComputedStyle(win).borderTopWidth!=='0px'&&win.offsetHeight>=60&&win.offsetHeight<=110;
+  const want=Math.ceil(Math.max(mb+(bar?0:24)+tabH(),sc.clientHeight));if(H-want<16)return;
+  S._trimming=1;if(root&&parseFloat(root.style.height)>=want){root.style.height=want+'px';root._tr=1}xcv.style.height=want+'px';xcv.style.overflow='clip';S._trimming=0;if(!xcv._tmo){xcv._tmo=new MutationObserver(()=>{if(S._trimming||!root||!root._tr)return;const xh=parseFloat(xcv.style.height)||0;if(xh>parseFloat(root.style.height))root.style.height=xh+'px'});xcv._tmo.observe(xcv,{attributes:true,attributeFilter:['style']})}if(sc.scrollTop>want-sc.clientHeight)sc.scrollTop=Math.max(0,want-sc.clientHeight)}
+ function sched(S){requestAnimationFrame(()=>requestAnimationFrame(()=>trim(S)));setTimeout(()=>trim(S),450)}
+ const mo=new MutationObserver(ms=>ms.forEach(m=>{if(!m.target.hidden)sched(m.target)}));
+ document.querySelectorAll('section.spec').forEach(S=>mo.observe(S,{attributes:true,attributeFilter:['hidden']}));
+ window.__trimPage=trim;
+})();
 </script>
 </body>
 </html>
