@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797401767';
+ window.BUILD='1797407938';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3234,7 +3234,7 @@ function drawAmt(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  [q(id,'ofs'),q(id,'warn'),q(id,'dinfo'),...qa(id,'sh')].forEach(el=>{if(el)el.style.marginTop=(off+(+el.dataset.d||0))+'px'});sec(id).dataset.off=off}
  {const xcv=sec(id).querySelector('.xcv'),root=xcv.firstElementChild,cond=xcv.querySelector('[data-a="ptx:cond"]'),bar=xcv.querySelector('[data-a="ptx:review"]').parentElement;const m=parseFloat(cond.style.marginTop)||0;const ba=Math.max(792,Math.ceil(752+m+(e?28:0)+24));bar.style.top=(ba-110)+'px';const H=ba+73;bar.parentElement.style.height=(H-110)+'px';root.style.height=H+'px';xcv.style.height=H+'px'}}
 function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(id,'bal'),f(PTBAL));logo(id);
- const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input inputmode="numeric" aria-label="จำนวน M Point">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
+ const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input readonly tabindex="-1" inputmode="none" aria-label="จำนวน M Point" style="pointer-events:none;caret-color:transparent;-webkit-user-select:none;user-select:none">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>cur.note=ev.target.value)}
  n.querySelector('input').value=cur.note;cur.amt=Math.min(p.m,PTBAL)>=p.m?p.m:0;drawAmt()}
 function acc(){if(PX[cur.k].acc==='rop')return ['หมายเลขสมาชิก ROP',cur.ropid];return PX[cur.k].acc==='aa'?['AirAsia Member ID',cur.aaid]:['หมายเลขบัตรประชาชน','1 ••••• •••••• 82 0']}
