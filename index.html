@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797396668';
+ window.BUILD='1797396787';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4351,7 +4351,9 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  new MutationObserver(()=>{if(sec.hidden){closeCamS();closePanel()}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
  window.openSearch=function(q){IDXS=null;closePanel();closeCamS();window.__srchHdr&&__srchHdr();inp.value=q||'';DEF=null;focused=true;render();specPush('srch');setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},330)};
  document.querySelectorAll('[data-a="toast:ค้นหารีวอร์ด"],[data-a="search"]').forEach(x=>x.setAttribute('data-a','srch2'));
- window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-go="search"],[data-a="srch2"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();window.openSearch()},true);
+ const PH='ค้นหาโปรโมชัน หรือ รีวอร์ด ที่สนใจ';inp.placeholder=PH;
+ const relabel=()=>document.querySelectorAll('.t,.sbar').forEach(t=>{if(t.closest('#S-srch'))return;const tx=t.textContent.trim();if(tx==='ค้นหา โปรโมชัน หรือ รีวอร์ด'){if(t.classList.contains('sbar')){const n=[...t.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent=PH}else{t.textContent=PH;t.style.width='auto'}}});relabel();setTimeout(relabel,800);
+ window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-go="search"],[data-a="srch2"],[data-a="search"],[data-a="toast:ค้นหารีวอร์ด"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();window.openSearch()},true);
 })();
 </script>
 <script>
