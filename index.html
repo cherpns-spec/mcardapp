@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797401329';
+ window.BUILD='1797401767';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4542,6 +4542,14 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  box.addEventListener('touchend',e=>{if(!tch)return;tch=false;const t=e.changedTouches[0];if(Math.abs(t.clientX-sx)<12&&Math.abs(t.clientY-sy)<12){e.preventDefault();go(t.clientX)}},{passive:false});
  window.addEventListener('click',e=>{if(!box.contains(e.target))return;e.stopImmediatePropagation();e.preventDefault();go(e.clientX)},true);
  box.style.cursor='pointer';box.style.touchAction='manipulation'})})();
+</script>
+<script>
+/* bottom tab bars: tapping anywhere in a tab's column (not only on its icon/label) opens that tab */
+(function(){const SEL='[data-a^="tab:"],[data-a="r:498:1164"]';
+ window.addEventListener('click',e=>{if(!e.isTrusted||(e.target.closest&&e.target.closest('[data-a],button,a,input')))return;
+  const its=[...document.querySelectorAll(SEL)].filter(it=>{const r=it.getBoundingClientRect();if(!(r.width&&r.height&&r.top>window.innerHeight-160))return false;const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!top&&it.contains(top)});if(!its.length)return;
+  let best=null,bd=1e9;its.forEach(it=>{const r=it.getBoundingClientRect();const cy=r.top+r.height/2;if(Math.abs(e.clientY-cy)>46)return;const d=Math.abs(e.clientX-(r.left+r.width/2));if(d<bd){bd=d;best=it}});
+  if(best&&bd<70){e.stopImmediatePropagation();e.preventDefault();best.click()}},true)})();
 </script>
 </body>
 </html>
