@@ -290,9 +290,9 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 #rdx .rxtabs button{flex:1;height:40px;border:0;border-radius:99px;background:none;font:500 14px/18px 'IBM Plex Sans Thai',sans-serif;color:#252525}
 #rdx .rxtabs button.on{background:#252525;color:#fff;font-weight:600}
 #rdx .rxcode{position:relative}
-#rdx .rxqr img{width:168px;height:168px;display:block;margin:0 auto}
-#rdx .rxbar{height:168px;display:flex;align-items:center;justify-content:center}
-#rdx .rxbar svg{width:300px;height:110px}
+#rdx .rxqr img{width:140px;height:140px;display:block;margin:0 auto}
+#rdx .rxbar{height:140px;display:flex;align-items:center;justify-content:center}
+#rdx .rxbar svg{width:240px;height:84px}
 #rdx .rxnum{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
 #rdx .rxnum span{font-size:18px;font-weight:700;letter-spacing:.3px}
 #rdx .rxnum button{width:32px;height:32px;border-radius:50%;border:0;background:#f2f2f2;display:grid;place-items:center;padding:0}
@@ -306,7 +306,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 #rdx .rxback{width:100%;height:48px;border:0;border-radius:99px;background:#f2f2f2;font:600 16px/20px 'IBM Plex Sans Thai',sans-serif;color:#252525}
 #rdx.used .rxtabs button{color:#c9c9c9}#rdx.used .rxtabs button.on{background:#d4d4d4;color:#fff}
 #rdx.used .rxqr,#rdx.used .rxbar,#rdx.used .rxnum{opacity:.18}
-#rdx .stamp{position:absolute;left:50%;top:78px;transform:translate(-50%,-50%) rotate(-30deg);font-size:40px;font-weight:700;white-space:nowrap;color:#252525;text-shadow:0 0 6px #fff,0 0 2px #fff;pointer-events:none}
+#rdx .stamp{position:absolute;left:50%;top:66px;transform:translate(-50%,-50%) rotate(-30deg);font-size:40px;font-weight:700;white-space:nowrap;color:#252525;text-shadow:0 0 6px #fff,0 0 2px #fff;pointer-events:none}
 </style><style>
 #rdx .rxsc{scrollbar-width:none}#rdx .rxsc::-webkit-scrollbar{display:none}
 #rdx .rxhero{position:relative;height:140px;margin-top:0}
@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797417700';
+ window.BUILD='1797417784';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
