@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797395434';
+ window.BUILD='1797395538';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4335,6 +4335,23 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  document.querySelectorAll('[data-a="toast:ค้นหารีวอร์ด"],[data-a="search"]').forEach(x=>x.setAttribute('data-a','srch2'));
  window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-go="search"],[data-a="srch2"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();window.openSearch()},true);
 })();
+</script>
+<script>
+/* promo tab "โปรโมชันที่คุณอาจสนใจ": rows show real promotions of the searched category */
+(function(){const S=document.getElementById('S-498-1164');if(!S||typeof PROMOS==='undefined'||!window.promoCat)return;
+ const brandOf=p=>{const m=/^\s*\[([^\]]+)\]/.exec(p.title||'');if(m)return m[1];if(p.branches&&p.branches.length&&/ไลฟ์สโตร์|Lifestore/i.test(p.branches[0]))return 'The Mall Lifestore';return 'M Card'};
+ const pick=(cat,n)=>{const seen=new Set(),out=[];PROMOS.forEach((q,i)=>{const id=String(q.id);if(out.length>=n||seen.has(id)||!q.img||promoCat(q)!==cat)return;seen.add(id);out.push(i)});return out};
+ const MAP={'ท่องเที่ยว':'travel','สัตว์เลี้ยง':'pet','ของกิน':'food'};
+ S.querySelectorAll('.t').forEach(t=>{const m=/^เพราะคุณค้นหา “(.+)”$/.exec(t.textContent.trim());if(!m||!MAP[m[1]])return;
+  let row=t.parentElement;while(row&&!row.querySelector('[data-a="card"]'))row=row.parentElement;if(!row)return;
+  const tpl0=row.querySelector('[data-a="card"]');const wrap=tpl0.parentElement,sc=wrap.parentElement,sp=sc.querySelector('i.sp');const tpl=tpl0.cloneNode(true);const base=parseFloat(tpl0.style.left)||0,step=168;
+  const ids=pick(MAP[m[1]],10);if(!ids.length)return;
+  wrap.innerHTML='';ids.forEach((idx,k)=>{const q=PROMOS[idx];const c=tpl.cloneNode(true);c.setAttribute('data-a','pmx');c.dataset.pmx=idx;c.style.left=(base+k*step)+'px';
+   const im=c.querySelector('img');if(im){im.src=q.img;im.style.objectFit='cover';im.removeAttribute('loading')}
+   const ts=[...c.querySelectorAll('.a.t')];if(ts[0])ts[0].textContent=brandOf(q);if(ts[1]){ts[1].textContent=(q.title||'').replace(/^\s*\[[^\]]+\]\s*/,'');ts[1].style.cssText+=';white-space:nowrap;overflow:hidden;text-overflow:ellipsis'}
+   wrap.appendChild(c)});
+  const w=base+ids.length*step-8;wrap.style.width=w+'px';if(sp)sp.style.left=(parseFloat(wrap.style.left||0)+w+16)+'px';sc.scrollLeft=0});
+ window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-498-1164 [data-a="pmx"]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.pmx)},true)})();
 </script>
 </body>
 </html>
