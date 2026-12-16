@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797389768';
+ window.BUILD='1797391459';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3540,7 +3540,7 @@ if(typeof specShow==='function'){const _ss=specShow;window.specShow=function(id)
    ts.slice(3).forEach((t,j)=>{if(j===0){t.textContent=tag;t.style.width='auto'}else t.remove()});list.appendChild(c);n++});return n}
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-504-654 [data-ccp]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.ccp)},true);
  function apply(n){cur=n;setTitle(n);
-  if(n===CC){chips.hidden=true;list.style.top='189px';banImg.src=ORIG.ban;const h=ccGroups();list.style.height=h+'px';fit(Math.ceil(h/156))}
+  if(n===CC){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards([].concat(...CCG.map(g=>g[1]))))}
   else if(/แพลตินัม/.test(n)){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards(PLTIDS,'#PlatinumM'))}
   else if(/m pet club/i.test(n)){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards(PETIDS,'#MPetClub'))}
   else if(/bangkok bank m visa/i.test(n)){chips.hidden=true;list.style.top='189px';list.style.height='';banImg.src=ORIG.ban;fit(ccCards(BBIDS,'#BangkokBankMVisa'))}
