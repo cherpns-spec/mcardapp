@@ -309,7 +309,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 .rw{flex:none;width:158px;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;background:#fff;display:flex;flex-direction:column;gap:8px}
 .rw img{width:140px;height:140px;border-radius:8px}.rw small{font-size:12px}.rw b{font-weight:600;line-height:20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:40px}
 .rw .st{display:flex;align-items:center;gap:4px}.rw .st img{width:16px;height:16px}.rw .st.g{color:var(--mute)}
-.bn img{width:361px;height:135px;border-radius:8px}
+.bn img{width:361px;height:203px;border-radius:8px;object-fit:cover}
 .tabs{gap:8px;margin:0 -16px;padding:0 16px}.tab{flex:none;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:38px;white-space:nowrap}.tab.on{border:1.5px solid var(--ink);font-weight:700}
 .brs{gap:16px;margin:0 -16px;padding:0 16px}.br{flex:none;width:100px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:500;text-align:center;line-height:20px}
 .br .lg{width:64px;height:64px;border-radius:99px;border:1px solid var(--line);overflow:hidden;display:block;background:#fff}.br .lg.nb{border:0}.br .lg img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2702,7 +2702,7 @@ const promos=[
  {img:'pc1',big:'promo2',t:'NUNEW FAN MEET EXCLUSIVE รับสิทธิ์ที่นั่งโซนพิเศษ 100 ที่นั่ง เมื่อช้อปสะสมใบเสร็จภายในห้างฯ และศูนย์การค้า ครบ 6,000 บาทขึ้นไป',d:'29 พ.ค. 69 - 5 มิ.ย. 69'},
  {img:'pc2',big:'mon2',t:'THE MALL LIFESTORE HAPPY WEEKDAY',d:'ตลอดเดือน มิ.ย. 69'},
  {img:'pc3',big:'pc3',t:'[Thai Airways] งานรักคุณเท่าฟ้า 2569 M Card ร่วมฉลองครบรอบ 66 ปี “รักคุณเท่าฟ้า 2569”',d:'1 มิ.ย. 69 - 30 มิ.ย. 69'}];
-const banners=['promo1','promo2','promo3'], monthly=['mon1','mon2','mon3'];
+const banners=['bn_runway.jpg','bn_teeteepor.jpg','bn_dyson.jpg','bn_korat.jpg','bn_piegolf.jpg'], monthly=['mon1','mon2','mon3'];
 const brandSets=[
  {n:'ห้างและแผนก',b:[['กูร์เมต์<br>มาร์เก็ต','logo_d1'],['บิวตี้ฮอลล์','logo_d2'],['พาวเวอร์มอลล์','logo_d3'],['สปอร์ตมอลล์','logo_d4'],['เมนแฟชั่น','logo_d5'],['วูเมนแฟชั่น','logo_d6']]},
  {n:'ร้านค้าชั้นนำ',b:[['Bonchon','logo_b1'],['I Care','logo_b2'],['Banana','logo_b3'],['Samsung','logo_b4'],['Gala Diamond','logo_b5'],['MARRY GEMS','logo_b6'],['Boots','logo_b7'],['Yuedpao','logo_b8'],['H&amp;M','logo_b9'],['CHARLES &amp; KEITH','logo_b10']]},
@@ -2828,7 +2828,7 @@ document.getElementById('phone').addEventListener('click',e=>{const b=e.target.c
  if(d.br)return push(d.br,stub(d.br));
  if(d.pc!==undefined&&window.openPromo){pop();return openPromo(+d.pc)}
  if(d.pc){const p=promos[+d.pc];return push('โปรโมชัน',`<img src="${S(p.big)}" alt="" style="width:100%;border-radius:12px;margin-bottom:16px"><h2 style="font-size:18px;line-height:1.4;margin:0 0 8px">${p.t}</h2><p style="color:var(--mute);margin:0 0 20px">${p.d}</p><button class="btn" data-toast="บันทึกโปรโมชันแล้ว">บันทึกโปรโมชัน</button>`)}
- if(d.bn&&window.openPromo){pop();const k=banners.indexOf(d.bn);return openPromo(k<0?0:k)}
+ if(d.bn&&window.openPromo){pop();const m=window.__BNP&&window.__BNP[d.bn];const k=m!=null?m:banners.indexOf(d.bn);return openPromo(k<0?0:k)}
  if(d.bn){const p=promos.find(p=>p.big===d.bn);return push('โปรโมชัน',`<img src="${S(d.bn)}" alt="" style="width:100%;border-radius:12px;margin-bottom:16px">${p?`<h2 style="font-size:18px;line-height:1.4;margin:0 0 8px">${p.t}</h2><p style="color:var(--mute)">${p.d}</p>`:stub('รายละเอียดแบนเนอร์')}`)}
  if(b.id==='heroHot')return hero.i===0?go.scan():push('Fan meet exclusive',`<img src="${S('pc1')}" alt="" style="width:100%;border-radius:12px;margin-bottom:16px"><h2 style="font-size:18px;line-height:1.4">${promos[0].t}</h2><button class="btn" data-toast="รับสิทธิ์เรียบร้อย">รับสิทธิ์</button>`);
  if(b.id==='snap'){b.disabled=true;b.textContent='กำลังตรวจสอบใบเสร็จ…';return setTimeout(()=>{setPoints(points+120);pop();toast('ได้รับ +120 M Point')},1200)}
@@ -2952,7 +2952,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797416126';
+ window.BUILD='1797416245';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4701,6 +4701,10 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   if(R&&R.rcase&&BTN[R.rcase]){const [lb,ntc,kind]=BTN[R.rcase];if(lb)b.textContent=lb;if(ntc)nt.textContent=ntc;
    if(kind===2){b.classList.add('rcoff');b.setAttribute('aria-disabled','true');b.dataset.a='toast:'+ntc}else if(kind===1){b.dataset.a='toast:'+ntc}else if(R.rcase==='claim'){b.dataset.a='toast:รับสิทธิ์เรียบร้อย'}}}catch(e){}return r};
 })();
+</script>
+<script>
+/* home banner slider: new 16:9 banners open their promotions */
+(function(){try{const L=window.addPromos?window.addPromos({"dyson-give-more": {"title": "[POWER MALL] DYSON GIVE MORE THAN A GIFT", "period": "1 ธ.ค. 69 - 3 ม.ค. 70", "img": "h/bn_dyson_sq.jpg", "branches": ["Power Mall เดอะมอลล์ไลฟ์สโตร์", "Power Mall ดิ เอ็มโพเรียม", "Power Mall สยามพารากอน"], "summary": "Dyson V16 Piston Animal & Purifier Cool Gen1 ราคาพิเศษ 36,900 บาท พร้อมรับของแถมมูลค่าสูงสุด 28,900 บาท", "details": ["Dyson V16 Piston Animal & Purifier Cool Gen1 ราคาพิเศษ 36,900 บาท (ราคาปกติ 52,800 บาท)", "รับฟรี Dyson Purifier Cool PC1 มูลค่าสูงสุด 28,900 บาท เมื่อซื้อสินค้า Dyson ครบ 100,000 บาทขึ้นไป", "เฉพาะที่ Power Mall เดอะมอลล์ไลฟ์สโตร์, ดิ เอ็มโพเรียม และสยามพารากอน", "ระยะเวลา 1 ธันวาคม 2569 - 3 มกราคม 2570", "เงื่อนไขเป็นไปตามที่บริษัทฯ กำหนด"]}}):null;const f=id=>PROMOS.findIndex(p=>String(p.id)===id);window.__BNP={'bn_runway.jpg':f('8514'),'bn_teeteepor.jpg':f('8379'),'bn_dyson.jpg':L?L('dyson-give-more'):f('8381'),'bn_korat.jpg':f('8440'),'bn_piegolf.jpg':f('8399')}}catch(e){}})();
 </script>
 </body>
 </html>
