@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797400557';
+ window.BUILD='1797401329';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4034,10 +4034,10 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
 /* คูปองของฉัน: opens on "แลกพร้อมใช้" (redeemed coupons, original design); coupons redeemed in the app are added there */
 (function(){const S=document.getElementById('S-655-10039');if(!S)return;
  const o=window.specPush;if(typeof o==='function'){window.specPush=function(id){if(id==='655:10018')id='655:10039';return o.call(this,id)}}
- const cards=()=>[...S.querySelectorAll('[data-a="coupon"],[data-rdm]')];const first=S.querySelector('[data-a="coupon"]');if(!first)return;const grid=first.parentElement;
+ const cards=()=>[...S.querySelectorAll('[data-a="coupon"],[data-a="rcard"],[data-rdm]')];const first=S.querySelector('[data-a="coupon"]');if(!first)return;const grid=first.parentElement;
  const ready=cards().find(c=>/พร้อมใช้/.test(c.textContent))||first;const tpl=ready.cloneNode(true);
  const root=grid.parentElement,xcv=S.querySelector('.xcv');
- function layout(){const cs=[...grid.children].filter(c=>c.matches('[data-a="coupon"],[data-rdm]')&&c.style.display!=='none');cs.forEach((c,i)=>{c.style.left=(i%2?200.5:16)+'px';c.style.top=(Math.floor(i/2)*286.5)+'px'});
+ function layout(){const cs=[...grid.children].filter(c=>c.matches('[data-a="coupon"],[data-a="rcard"],[data-rdm]')&&c.style.display!=='none');cs.forEach((c,i)=>{c.style.left=(i%2?200.5:16)+'px';c.style.top=(Math.floor(i/2)*286.5)+'px'});
   const h=Math.ceil(cs.length/2)*286.5-8;grid.style.height=h+'px';root.style.height=(88+h+32)+'px';if(xcv)xcv.style.height=Math.max(852,110+88+h+32+34)+'px'}
  window.addRedeemed=function(title){const r=window._rcp;const c=tpl.cloneNode(true);c.removeAttribute('data-a');c.dataset.rdm=r&&r.id!=null?r.id:'x';c.style.cursor='pointer';
   const im=c.querySelector('img');if(im&&r){im.src=r.src;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=(r&&r.brand)||'';if(ts[1])ts[1].textContent=(r&&(r.short||r.t))||title||'';if(ts[2])ts[2].textContent='พร้อมใช้';
@@ -4134,8 +4134,8 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  function catOf(t){return /อาหาร|เครื่องดื่ม|กาแฟ|ชา|Food|ทาน/.test(t)?'food':/โรงแรม|ท่องเที่ยว|ตั๋ว/.test(t)?'travel':/คลินิก|เลเซอร์|สปา|ผิว/.test(t)?'beauty':'shop'}
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-a="rcard"]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();
   const src=c.querySelector('img').getAttribute('src');const ts=[...c.querySelectorAll('.a.t')].map(x=>x.textContent.trim()).filter(Boolean);const brand=ts[0],title=ts[1],pts=parseInt((ts[2]||'0').replace(/\D/g,''))||0;
-  let i=RCP.findIndex(r=>r.src===src&&r.brand===brand);if(i<0)i=RCP.findIndex(r=>r.brand===brand&&(r.short===title||r.t===title));
-  if(i<0){const id='card-'+src.replace(/\W/g,'');if(window.addRewards)addRewards({[id]:{cat:catOf(title),brand,title,points:pts,img:src,summary:title,period:'1 ม.ค. 69 - 31 ธ.ค. 69',branches:['เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา']}});i=window.__RW.IDX[id]}
+  let i=RCP.findIndex(r=>r.src===src&&r.brand===brand&&(r.short===title||r.t===title||!title));if(i<0)i=RCP.findIndex(r=>r.src===src&&r.brand===brand);
+  if(i<0){const id='card-'+(src+brand).replace(/\W/g,'');if(window.addRewards)addRewards({[id]:{cat:catOf(title),brand,title,points:pts,img:src,summary:title,period:'1 ม.ค. 69 - 31 ธ.ค. 69',branches:['เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา']}});i=window.__RW.IDX[id]}
   openRcp(i)},true)})();
 </script>
 <script>
@@ -4521,6 +4521,27 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  secs.forEach(sec=>{new MutationObserver(()=>{if(!sec.hidden){requestAnimationFrame(()=>requestAnimationFrame(()=>fix(sec)));setTimeout(()=>fix(sec),400)}}).observe(sec,{attributes:true,attributeFilter:['hidden']})});
  window.addEventListener('resize',()=>secs.forEach(fix));
 })();
+</script>
+<script>
+/* คูปองของฉัน (ที่ได้รับ + แลกพร้อมใช้): designed coupon cards open a detail that matches the card */
+['S-655-10018','S-655-10039','S-655-10060'].forEach(id=>{const S=document.getElementById(id);if(!S)return;const ren=()=>S.querySelectorAll('[data-a="coupon"]').forEach(c=>{if(c.querySelector('img'))c.setAttribute('data-a','rcard')});ren();new MutationObserver(ren).observe(S,{childList:true,subtree:true})});
+</script>
+<script>
+/* คูปองของฉัน: "แลกพร้อมใช้" is the first tab (left), "ที่ได้รับ" second; every way in opens แลกพร้อมใช้ */
+(function(){['S-655-10018','S-655-10039'].forEach(id=>{const S=document.getElementById(id);if(!S)return;const a=S.querySelector('[data-a="r:655:10018"]'),b=S.querySelector('[data-a="r:655:10039"]');if(!a||!b)return;const la=a.style.left,lb=b.style.left;a.style.left=lb;b.style.left=la});
+
+})();
+</script>
+<script>
+/* คูปองของฉัน tabs: the whole pill bar is tappable (left half / right half), reacts on touch without delay */
+(function(){['S-655-10018','S-655-10039'].forEach(id=>{const S=document.getElementById(id);if(!S)return;const a=S.querySelector('[data-a="r:655:10039"]');if(!a)return;const box=a.parentElement.parentElement;
+ const left=parseFloat(a.style.left)<100?'655:10039':'655:10018',right=left==='655:10039'?'655:10018':'655:10039';
+ const go=x=>{const r=box.getBoundingClientRect();const t=(x-r.left)<r.width/2?left:right;if(t!==id.slice(2).replace('-',':'))specReplace(t)};
+ let sx=0,sy=0,tch=false;
+ box.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;tch=true},{passive:true});
+ box.addEventListener('touchend',e=>{if(!tch)return;tch=false;const t=e.changedTouches[0];if(Math.abs(t.clientX-sx)<12&&Math.abs(t.clientY-sy)<12){e.preventDefault();go(t.clientX)}},{passive:false});
+ window.addEventListener('click',e=>{if(!box.contains(e.target))return;e.stopImmediatePropagation();e.preventDefault();go(e.clientX)},true);
+ box.style.cursor='pointer';box.style.touchAction='manipulation'})})();
 </script>
 </body>
 </html>
