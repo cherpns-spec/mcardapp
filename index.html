@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797392612';
+ window.BUILD='1797393085';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4097,6 +4097,16 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
 #pmRelP .pc small{display:block;margin-top:8px;font:400 12px/20px 'IBM Plex Sans Thai',sans-serif;color:#252525;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pmRelP .pc b{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 14px/20px 'IBM Plex Sans Thai',sans-serif;color:#252525}
 </style><script>
+/* related promotions: same category only, unique, max n */
+window.promoCat=function(p){const C=window.__PCAT||{};if(C[p.id])return C[p.id][0];const id=String(p.id),t=p.title||'';
+ if(['8504','8439','8488','8331','8379','8490','8440','8314','8480'].includes(id))return 'event';
+ if(/โอนคะแนน/.test(t))return 'transfer';if(/^shop-mpt/.test(id))return 'shop';
+ if(/M Pet Club/i.test(t)||['7764','7989','7990','7991','8003','8004','8005','8048','8049'].includes(id))return 'pet';
+ if(/PLATINUM|Platinum|เลานจ์/.test(t))return 'platinum';
+ if(/Bangkok Bank|บัตรเครดิต|บัตรเดบิต|Debit/i.test(t))return 'bank';
+ if(/โรงพยาบาล|รพ\./.test(t))return 'health';if(/โรงแรม|Hotel|Ascott|Harrods/i.test(t))return 'travel';if(/นวด|Massage|สปา/i.test(t))return 'beauty';return 'other'};
+window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(p.id)]);const out=[];
+ PROMOS.forEach((q,idx)=>{const id=String(q.id);if(out.length>=n||seen.has(id)||!q.img||promoCat(q)!==cat)return;seen.add(id);out.push({id,idx,p:q})});return out};
 /* promotion detail follows Figma "Campaign Detail" (7783:9499): brand row, 18/16 title+description, related promotions carousel */
 (function(){const t=document.getElementById('pmTitle');if(!t||typeof PROMOS==='undefined')return;
  const br=document.createElement('div');br.className='pm-brand';br.innerHTML='<i></i><span></span>';t.parentElement.insertBefore(br,t);
@@ -4105,7 +4115,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
  const brandOf=p=>{const m=/^\s*\[([^\]]+)\]/.exec(p.title||'');if(m)return m[1];if(p.branches&&p.branches.length&&/ไลฟ์สโตร์|Lifestore/i.test(p.branches[0]))return 'The Mall Lifestore';return 'M Card'};
  const o=window.openPromo;window.openPromo=function(i){const r=o.apply(this,arguments);try{const idx=(+i)%PROMOS.length,p=PROMOS[idx];const b=brandOf(p);
   br.querySelector('span').textContent=b;const ic=br.querySelector('i');if(/^M Card$/i.test(b))ic.innerHTML='<img src="icons/icon-192.png" alt="">';else{ic.textContent=b.replace(/[^A-Za-z0-9ก-๙]/g,'').slice(0,2).toUpperCase()}
-  const C=window.__PCAT||{},cat=C[p.id]&&C[p.id][0];let rel=(window.__PMIX||[]).filter(m=>m.idx!==idx&&(!cat||(C[m.id]&&C[m.id][0]===cat)));if(rel.length<3)rel=rel.concat((window.__PMIX||[]).filter(m=>m.idx!==idx&&!rel.includes(m)));rel=rel.slice(0,8);
+  const rel=window.relPromos(p,5);
   rp.querySelector('.rp').innerHTML=rel.map(m=>'<button class="pc pr" data-rpi="'+m.idx+'"><img src="'+esc(m.p.img)+'" alt=""><small>'+esc(brandOf(m.p))+'</small><b>'+esc((m.p.title||'').replace(/^\s*\[[^\]]+\]\s*/,''))+'</b></button>').join('');rp.querySelector('.rp').scrollLeft=0;rp.style.display=rel.length?'':'none'}catch(e){}return r};
  window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#pmRelP [data-rpi]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.rpi);const sc=document.querySelector('#S-promo .xsc');if(sc)sc.scrollTop=0},true);
 })();
@@ -4126,6 +4136,19 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   let i=RCP.findIndex(r=>r.src===src&&r.brand===brand);if(i<0)i=RCP.findIndex(r=>r.brand===brand&&(r.short===title||r.t===title));
   if(i<0){const id='card-'+src.replace(/\W/g,'');if(window.addRewards)addRewards({[id]:{cat:catOf(title),brand,title,points:pts,img:src,summary:title,period:'1 ม.ค. 69 - 31 ธ.ค. 69',branches:['เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา']}});i=window.__RW.IDX[id]}
   openRcp(i)},true)})();
+</script>
+<script>
+(function(){if(typeof PROMOS==='undefined'||!window.relPromos)return;const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const brandOf=p=>{const m=/^\s*\[([^\]]+)\]/.exec(p.title||'');if(m)return m[1];if(p.branches&&p.branches.length&&/ไลฟ์สโตร์|Lifestore/i.test(p.branches[0]))return 'The Mall Lifestore';return 'M Card'};
+ const st=document.createElement('style');st.textContent='.rpx{position:absolute;left:0;width:393px;display:flex;gap:8px;overflow-x:auto;padding:0 16px 4px;box-sizing:border-box;scrollbar-width:none}.rpx::-webkit-scrollbar{display:none}.rpx .pc{flex:none;width:160px;display:flex;flex-direction:column;text-align:left;background:#fff;border:0;padding:0;cursor:pointer}.rpx .pc img{width:160px;height:160px;border-radius:8px;object-fit:cover;display:block}.rpx .pc small{display:block;margin-top:8px;font:400 12px/20px "IBM Plex Sans Thai",sans-serif;color:#252525;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rpx .pc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 14px/20px "IBM Plex Sans Thai",sans-serif;color:#252525}';document.head.appendChild(st);
+ const ev=PROMOS.find(q=>window.promoCat(q)==='event')||{id:'x'};const rel=window.relPromos({id:'none',title:'',img:''},0).length,list=PROMOS.filter(q=>promoCat(q)==='event');
+ const pick=[];const seen=new Set();list.forEach(q=>{if(pick.length<5&&q.img&&!seen.has(String(q.id))){seen.add(String(q.id));pick.push(q)}});
+ ['S-505-668','S-507-883','S-926-1069'].forEach(sid=>{const s=document.getElementById(sid);if(!s)return;const h=[...s.querySelectorAll('.t')].find(t=>t.textContent.trim()==='โปรโมชันที่เกี่ยวข้อง');if(!h)return;
+  const c0=[...s.querySelectorAll('[data-a="card"]')].find(c=>c.querySelector('img')&&c.textContent.includes('NUNEW FAN MEET')&&parseFloat(c.style.width)===160);if(!c0)return;const row=c0.parentElement;
+  const r=document.createElement('div');r.className='rpx';r.style.top=row.style.top;r.style.height='auto';
+  r.innerHTML=pick.map(q=>'<button class="pc pr" data-rpx="'+PROMOS.indexOf(q)+'"><img src="'+esc(q.img)+'" alt=""><small>'+esc(brandOf(q))+'</small><b>'+esc((q.title||'').replace(/^\s*\[[^\]]+\]\s*/,''))+'</b></button>').join('');
+  row.style.display='none';row.parentElement.appendChild(r)});
+ window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-rpx]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();openPromo(+c.dataset.rpx)},true)})();
 </script>
 </body>
 </html>
