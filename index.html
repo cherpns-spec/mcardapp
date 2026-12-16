@@ -2911,7 +2911,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797399340';
+ window.BUILD='1797399716';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4430,6 +4430,22 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   sec.appendChild(sh);if(window.addSwipe)addSwipe(()=>sh.isConnected?sh.querySelector('.cps-pan'):null,()=>sh.remove())}
  window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('#S-7825-23281 [data-a="rwcatsh"]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
  new MutationObserver(()=>{if(sec.hidden){const sh=sec.querySelector('.cpsh');if(sh)sh.remove()}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+/* campaign tiles (rewards + promotions): campaigns with content first, empty ones after, "See more" last */
+(function(){
+ function reorder(row1,row2,has){if(!row1||!row2)return;const kids=r=>[...r.children].filter(c=>c.textContent.trim()&&parseFloat(c.style.width)>0).sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));
+  const a=kids(row1),b=kids(row2),all=a.concat(b),n1=a.length;
+  const score=c=>{const t=c.textContent.trim();if(/^See more$/i.test(t))return 2;return has(t)?0:1};
+  const sorted=all.map((c,i)=>({c,i,s:score(c)})).sort((x,y)=>x.s-y.s||x.i-y.i).map(x=>x.c);
+  let maxR=0;[[row1,sorted.slice(0,n1)],[row2,sorted.slice(n1)]].forEach(([row,list])=>{let x=16;list.forEach(c=>{if(c.parentElement!==row)row.appendChild(c);c.style.left=x+'px';x+=parseFloat(c.style.width)+8});maxR=Math.max(maxR,x-8)});
+  const sc=row1.closest('.xhs');const sp=sc&&sc.querySelector(':scope > i.sp');if(sp)sp.style.left=(maxR+16)+'px';if(sc)sc.scrollLeft=0}
+ const rowOf=(sec,txt)=>{const t=[...sec.querySelectorAll('.t')].find(x=>x.textContent.trim()===txt);if(!t)return null;let el=t;while(el&&!(el.parentElement&&el.parentElement.style.top!==undefined&&el.style.left&&el.parentElement.children.length>2&&[...el.parentElement.children].every(k=>k.style.left)))el=el.parentElement;return el&&el.parentElement};
+ const RS=document.getElementById('S-7825-23085'),W=window.__RW;
+ if(RS&&W){const r1=rowOf(RS,'Coffee or Tea'),r2=rowOf(RS,'Bangkok Bank M VISA');reorder(r1,r2,l=>{const k=W.NAME[l];return !!(k&&W.L[k]&&W.L[k].length)})}
+ const PS=document.getElementById('S-498-1164');
+ if(PS){const r1=rowOf(PS,'แพลตินัมเอ็ม'),r2=rowOf(PS,'โอนคะแนน M Point');const HAS=/แพลตินัม|บัตรเครดิต|Bangkok Bank|Pet Club|โอนคะแนน/i;reorder(r1,r2,l=>HAS.test(l))}
 })();
 </script>
 </body>
