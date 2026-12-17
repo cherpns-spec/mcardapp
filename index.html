@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797480167';
+ window.BUILD='1797480341';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4581,6 +4581,18 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  if(RS&&W){const r1=rowOf(RS,'Coffee or Tea'),r2=rowOf(RS,'Bangkok Bank M VISA');reorder(r1,r2,l=>{const k=W.NAME[l];return !!(k&&W.L[k]&&W.L[k].length)})}
  const PS=document.getElementById('S-498-1164');
  if(PS){const r1=rowOf(PS,'แพลตินัมเอ็ม'),r2=rowOf(PS,'โอนคะแนน M Point');const HAS=/แพลตินัม|บัตรเครดิต|Bangkok Bank|Pet Club|โอนคะแนน/i;reorder(r1,r2,l=>HAS.test(l))}
+})();
+
+/* rewards tab chips: drop "See more", add "Chill Reward" at row 2 position 2 -> gift-reward coupons */
+(function(){const RS=document.getElementById('S-7825-23085');if(!RS)return;
+ const chipOf=txt=>{const t=[...RS.querySelectorAll('.a.t')].find(x=>x.textContent.trim()===txt);return t&&t.closest('[data-a="p:7825:23281"]')};
+ const more=chipOf('See more'),ref=chipOf('Birthday')||chipOf('Happy 1 M Point');if(!ref)return;const row=ref.parentElement;
+ if(more)more.remove();
+ if(!chipOf('Chill Reward')){const c=ref.cloneNode(true);const t=c.querySelector('.a.t');t.textContent='Chill Reward';t.style.width='92px';c.style.width=(56+92+16)+'px';const im=c.querySelector('img');if(im){im.src='s/ic_chill.svg';im.style.objectFit='contain'}
+  const kids=[...row.children].filter(k=>k.matches('[data-a="p:7825:23281"]')).sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));
+  row.insertBefore(c,kids[1]||null);kids.splice(1,0,c);let x=16;kids.forEach(k=>{k.style.left=x+'px';x+=parseFloat(k.style.width)+8});
+  const sc=row.closest('.xhs');if(sc){let m=0;sc.querySelectorAll('[data-a="p:7825:23281"]').forEach(k=>{m=Math.max(m,parseFloat(k.style.left)+parseFloat(k.style.width))});const sp=sc.querySelector(':scope > i.sp');if(sp)sp.style.left=(m+16)+'px'}}
+ const W=window.__RW;if(W&&W.NAME)W.NAME['Chill Reward']='reward';
 })();
 </script>
 <style>
