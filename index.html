@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797482884';
+ window.BUILD='1797483625';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3855,6 +3855,10 @@ window.openPromoCat=(label,fixedTitle,custom)=>{if(custom){lists.custom=custom;s
   const orig=window.openRcp;window.openRcp=function(i){orig(i);reidx();const c=CAT[i];const box=document.getElementById('rcRel');if(!box)return;
    const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
    const me=RID[i];const same=c?(BY[c]||[]).map(k=>RID[k]).filter(k=>k!==me):[];
+   if(c==='reward'&&D[me]){const TY=[['hair',/ไดร์|ทรงผม|หนวด|โกน/],['fr',/Parfum|EDP|Cologne|น้ำหอม|Fragrance|Eau de/i],['lip',/\bLip|ลิป/i],['eye',/Eye|อายครีม|รอบดวงตา|คิ้ว|Brow/i],['face',/Foundation|Primer|Cushion|Powder|Blush|Fix\+|แป้ง|รองพื้น/i],['skin',/Essence|Serum|Cream|Lotion|Mask|Moistur|Hydrat|Cleans|โฟม|ครีม|เซรั่ม|มาสก์|Repair|Gel|Balm/i],['body',/Body|Shampoo|Scrub|อาบน้ำ/i],['air',/ฟอกอากาศ/],['mw',/ไมโครเวฟ|Microwave/i],['hair',/ไดร์|ผม|หนวด|โกน/]];
+    const ty=t=>{for(const [k,re] of TY)if(re.test(t))return k;return ''};const md=D[me],mt=ty(md.title),mb=(md.brand||'').toLowerCase();
+    const sc=k=>{const d=D[k];let v=0;if((d.brand||'').toLowerCase()===mb)v+=2;if(mt&&ty(d.title)===mt)v+=3;return v};
+    same.sort((a,b)=>sc(b)-sc(a)||same.indexOf(a)-same.indexOf(b))}
    RELALL=same;const rel=RELALL.slice(0,5).map(k=>IDX[k]);const hb=document.getElementById('rcRelAll');if(hb)hb.style.display='none';
    box.innerHTML=rel.map(k=>{const x=RCP[k];return '<button class="rw pr" data-rcrel="'+k+'"><img src="'+esc(x.src)+'" alt=""><div><small>'+esc(x.brand)+'</small><b>'+esc(x.short)+'</b></div><div class="st">'+(x.cost>0?'<img src="h/point.png" alt="">'+x.cost.toLocaleString('en-US'):'ลงทะเบียน')+'</div></button>'}).join('');
    box.scrollLeft=0;if(box.parentElement)box.parentElement.style.display=rel.length?'':'none'}}
@@ -4871,7 +4875,18 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #cha input,#cha select,#cha textarea{display:block;width:100%;box-sizing:border-box;height:48px;border:1px solid #d9d9d9;border-radius:8px;padding:0 16px;font:400 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525;background:#fff;outline:none;-webkit-appearance:none;appearance:none}
 #cha input::placeholder,#cha textarea::placeholder{color:#a2a2a2}
 #cha select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%23252525' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px}
-#cha select.ph{color:#a2a2a2}#cha select:disabled{background-color:#fafafa}
+#cha select{height:48px!important;min-height:0!important;max-height:48px;line-height:46px!important;padding-top:0!important;padding-bottom:0!important;font-size:16px!important;box-sizing:border-box!important}#cha select.chph{color:#a2a2a2}#cha select{display:none!important}
+#cha .chsel{display:flex;align-items:center;width:100%;box-sizing:border-box;height:48px;border:1px solid #d9d9d9;border-radius:8px;padding:0 16px;background:#fff;font:400 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525;text-align:left;cursor:pointer}
+#cha .chsel span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cha .chsel.chph span{color:#a2a2a2}
+#cha .chsel:disabled{background:#fafafa;cursor:default}#cha .chsel:disabled svg{opacity:.4}
+#cha select.err+.chsel{border-color:#d92d20;background:#fff6f5}
+#chpk{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;animation:fd .15s}
+#chpk .chpsh{width:100%;max-height:70%;background:#fff;border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding-bottom:20px}
+#chpk .chphd{display:flex;align-items:center;justify-content:space-between;padding:16px;font-size:18px;font-weight:600;border-bottom:1px solid #e3e3e3}
+#chpk .chphd button{width:32px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+#chpk .chpls{overflow-y:auto}#chpk .chpls button{display:flex;justify-content:space-between;align-items:center;width:100%;height:52px;border:0;border-bottom:1px solid #f2f2f2;background:#fff;padding:0 16px;font:400 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525;text-align:left;cursor:pointer}
+#chpk .chpls button.on{font-weight:600}
+#cha select:disabled{background-color:#fafafa}
 #cha input:focus,#cha select:focus,#cha textarea:focus{border-color:#252525}
 #cha .err{border-color:#d92d20!important;background-color:#fff6f5!important}
 #cha .opt{background:#f2f2f2;border-radius:16px;padding:16px;margin-top:16px}
@@ -4889,7 +4904,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #chty .sub{font-size:14px;line-height:22px;color:#767676;margin:0 0 16px;text-align:center}
 .chcard{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;font-size:14px;line-height:22px}
 .chcard h4{font-size:16px;font-weight:600;line-height:24px;margin:0}
-.chcard .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chcard .chhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .chcard .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
 .chcard .kv>span:first-child{color:#767676;flex:none}.chcard .kv>span:last-child{text-align:right}
 .chcard .kv a{color:#252525;text-decoration:underline;cursor:pointer}
@@ -4922,18 +4937,18 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 <label>หมู่บ้าน/อาคาร/ชั้น</label><input id="chVil" placeholder="กรุณากรอกหมู่บ้าน/อาคาร/ชั้น">
 <label>ถนน</label><input id="chRd" placeholder="กรุณากรอกถนน">
 <label>รหัสไปรษณีย์</label><input id="chZip" inputmode="numeric" maxlength="5" placeholder="กรุณากรอกรหัสไปรษณีย์" data-req>
-<label>จังหวัด</label><select id="chPv" class="ph" data-req><option value="">กรุณาเลือกจังหวัด</option></select>
-<label>อำเภอ/เขต</label><select id="chDt" class="ph" data-req disabled><option value="">กรุณาเลือกอำเภอ/เขต</option></select>
-<label>แขวง/ตำบล</label><select id="chSd" class="ph" data-req disabled><option value="">กรุณาเลือกแขวง/ตำบล</option></select>
+<label>จังหวัด</label><select id="chPv" class="chph" data-req><option value="">กรุณาเลือกจังหวัด</option></select>
+<label>อำเภอ/เขต</label><select id="chDt" class="chph" data-req disabled><option value="">กรุณาเลือกอำเภอ/เขต</option></select>
+<label>แขวง/ตำบล</label><select id="chSd" class="chph" data-req disabled><option value="">กรุณาเลือกแขวง/ตำบล</option></select>
 <label style="margin-top:24px">ตัวเลือกเพิ่มเติม</label>
 <div class="opt"><div class="h"><div><b>ต้องการบันทึกที่อยู่หลัก</b><span>บันทึกที่อยู่เพื่อความสะดวกในการแลกครั้งต่อไป</span></div><button class="chsw on" id="chSave" data-ch="sw" aria-label="บันทึกที่อยู่หลัก"></button></div></div>
-<div class="opt"><div class="h"><div><b>บริการห่อของขวัญ</b></div><button class="chsw on" id="chGift" data-ch="sw" aria-label="บริการห่อของขวัญ"></button></div><textarea id="chMsg" maxlength="150" placeholder="เขียนคำอวยพรลงในการ์ด"></textarea></div>
+<div class="opt"><div class="h"><div><b>บริการห่อของขวัญ</b></div><button class="chsw" id="chGift" data-ch="sw" aria-label="บริการห่อของขวัญ"></button></div><textarea id="chMsg" maxlength="150" placeholder="เขียนคำอวยพรลงในการ์ด"></textarea></div>
 <div class="terms"><h4>ข้อกำหนดและเงื่อนไข</h4><ul><li>เราจัดส่งภายในประเทศเท่านั้น</li><li>หากมีข้อสงสัยเกี่ยวกับบริการจัดส่ง กรุณาติดต่อ LINE @MChatShop</li></ul></div></div>
 <div class="chbot"><button class="chbtn" data-ch="confirm">ยืนยัน</button></div></div>
 
 <div id="chty" class="chov" hidden><div class="chtop r"><button data-ch="tclose" aria-label="ปิด"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#252525" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <div class="chsc"><div class="hero"><div class="lot" id="chLot"></div></div><h2>แลกของรางวัลสำเร็จ</h2><p class="sub" id="chTySub"></p>
-<div class="chcard"><div class="hd"><h4>ข้อมูลการจัดส่ง</h4><span class="chpill" id="chPill"></span></div><div id="chShip"></div>
+<div class="chcard"><div class="chhd"><h4>ข้อมูลการจัดส่ง</h4><span class="chpill" id="chPill"></span></div><div id="chShip"></div>
 <div class="chprod"><img id="chPImg" alt=""><div><b id="chPT"></b><span id="chPC"></span><span id="chPB"></span></div></div>
 <p class="note">สินค้าจะถูกจัดส่งไปยังที่อยู่ที่ระบุ ภายใน 10 วัน หลังจากทำการแลกรับสินค้า สำหรับข้อมูลเพิ่มเติม กรุณาติดต่อ LINE: @MChatShop</p></div>
 <div class="chcard" id="chGiftC"><h4>บริการห่อของขวัญ</h4><p class="msg" id="chGM"></p></div>
@@ -4954,11 +4969,26 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   'นครราชสีมา':{'เมืองนครราชสีมา':['ในเมือง','โพธิ์กลาง','หนองจะบก']},
   'เชียงใหม่':{'เมืองเชียงใหม่':['ศรีภูมิ','ช้างเผือก','สุเทพ'],'สันทราย':['สันทรายหลวง','หนองหาร']}};
  const pv=$('chPv'),dt=$('chDt'),sd=$('chSd');
- const fill=(sel,ph,list)=>{sel.innerHTML='<option value="">'+ph+'</option>'+list.map(x=>'<option>'+x+'</option>').join('');sel.disabled=!list.length;sel.classList.add('ph')};
+ let fill=(sel,ph,list)=>{sel.innerHTML='<option value="">'+ph+'</option>'+list.map(x=>'<option>'+x+'</option>').join('');sel.disabled=!list.length;sel.classList.add('chph')};
  fill(pv,'กรุณาเลือกจังหวัด',Object.keys(GEO));
- pv.onchange=()=>{pv.classList.toggle('ph',!pv.value);fill(dt,'กรุณาเลือกอำเภอ/เขต',pv.value?Object.keys(GEO[pv.value]):[]);fill(sd,'กรุณาเลือกแขวง/ตำบล',[])};
- dt.onchange=()=>{dt.classList.toggle('ph',!dt.value);fill(sd,'กรุณาเลือกแขวง/ตำบล',dt.value?GEO[pv.value][dt.value]:[])};
- sd.onchange=()=>sd.classList.toggle('ph',!sd.value);
+ pv.onchange=()=>{pv.classList.toggle('chph',!pv.value);fill(dt,'กรุณาเลือกอำเภอ/เขต',pv.value?Object.keys(GEO[pv.value]):[]);fill(sd,'กรุณาเลือกแขวง/ตำบล',[])};
+ dt.onchange=()=>{dt.classList.toggle('chph',!dt.value);fill(sd,'กรุณาเลือกแขวง/ตำบล',dt.value?GEO[pv.value][dt.value]:[])};
+ sd.onchange=()=>sd.classList.toggle('chph',!sd.value);
+ const CHEV='<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="#252525" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const LBL={chPv:'เลือกจังหวัด',chDt:'เลือกอำเภอ/เขต',chSd:'เลือกแขวง/ตำบล'};
+ [pv,dt,sd].forEach(sel=>{const b=document.createElement('button');b.type='button';b.className='chsel chph';b.dataset.for=sel.id;b.innerHTML='<span></span>'+CHEV;sel.after(b)});
+ function sync(){[pv,dt,sd].forEach(sel=>{const b=sel.nextElementSibling;const o=sel.options[sel.selectedIndex];b.querySelector('span').textContent=o?o.textContent:'';b.classList.toggle('chph',!sel.value);b.disabled=sel.disabled})}
+ [fill].forEach(()=>{});const _fill=fill;fill=(a,b,c)=>{_fill(a,b,c);sync()};
+ ['onchange'].forEach(k=>[pv,dt,sd].forEach(sel=>{const h=sel[k];sel[k]=()=>{h&&h();sync()}}));
+ function picker(sel){const opts=[...sel.options].filter(o=>o.value);const pk=document.createElement('div');pk.id='chpk';
+  pk.innerHTML='<div class="chpsh"><div class="chphd"><span></span><button aria-label="ปิด"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#252525" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="chpls"></div></div>';
+  pk.querySelector('.chphd span').textContent=LBL[sel.id];const ls=pk.querySelector('.chpls');
+  opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent;if(o.value===sel.value){b.classList.add('on');b.insertAdjacentHTML('beforeend','<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="#bb0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
+   b.onclick=e=>{e.stopPropagation();sel.value=o.value;sel.classList.remove('err');sel.onchange();pk.remove()};ls.appendChild(b)});
+  pk.addEventListener('click',e=>{if(e.target===pk||e.target.closest('.chphd button'))pk.remove();e.stopPropagation()});A.appendChild(pk)}
+ A.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.chsel');if(!b||b.disabled)return;e.stopPropagation();picker(document.getElementById(b.dataset.for))},true);
+ sync();
+
  A.addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('err');if(e.target.id==='chTel'||e.target.id==='chZip')e.target.value=e.target.value.replace(/\D/g,'')});
  A.addEventListener('change',e=>{if(e.target.classList)e.target.classList.remove('err')});
  const giftUI=()=>{$('chMsg').hidden=!$('chGift').classList.contains('on')};
@@ -4971,7 +5001,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  function openAddr(r){pending=r;const set=(id,v)=>{$(id).value=v||'';$(id).classList.remove('err')};
   const a=saved||{};set('chFn',a.fn);set('chLn',a.ln);set('chTel',a.tel);set('chNo',a.no);set('chSoi',a.soi);set('chVil',a.vil);set('chRd',a.rd);set('chZip',a.zip);
   pv.value=a.pv||'';pv.onchange();if(a.dt){dt.value=a.dt;dt.onchange();sd.value=a.sd||'';sd.onchange()}[pv,dt,sd].forEach(s=>s.classList.remove('err'));
-  $('chMsg').value='';$('chGift').classList.add('on');giftUI();A.querySelector('.chsc').scrollTop=0;A.hidden=false}
+  $('chMsg').value='';$('chGift').classList.remove('on');giftUI();A.querySelector('.chsc').scrollTop=0;A.hidden=false}
  function confirm(){const bad=[...A.querySelectorAll('[data-req]')].filter(el=>!el.value.trim());const tel=$('chTel').value,zip=$('chZip').value;
   if(tel&&!/^0\d{8,9}$/.test(tel))bad.push($('chTel'));if(zip&&!/^\d{5}$/.test(zip))bad.push($('chZip'));
   bad.forEach(el=>el.classList.add('err'));if(bad.length){(()=>{const sc=A.querySelector('.chsc');sc.scrollTo({top:Math.max(0,bad[0].getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-120),behavior:'smooth'})})();toast('กรุณากรอกข้อมูลให้ครบถ้วน');return}
