@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797482068';
+ window.BUILD='1797482884';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4176,7 +4176,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   const im=c.querySelector('img');if(im&&r){im.src=r.src;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=(r&&r.brand)||'';if(ts[1])ts[1].textContent=(r&&(r.short||r.t))||title||'';if(ts[2])ts[2].textContent='พร้อมใช้';
   grid.insertBefore(c,grid.firstChild);layout()};
  window.__mcLayout=layout;
- window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-655-10039 [data-rdm]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();const i=(window.RCP||[]).findIndex(x=>String(x.id)===c.dataset.rdm);if(window.__rdxOpen&&window.__rdxOpen(c))return;if(i>=0)openRcp(i)},true);
+ window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-655-10039 [data-rdm]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();const i=(window.RCP||[]).findIndex(x=>String(x.id)===c.dataset.rdm);if(c.dataset.chid&&window.__chOpen&&window.__chOpen(c))return;if(window.__rdxOpen&&window.__rdxOpen(c))return;if(i>=0)openRcp(i)},true);
 })();
 </script><script>
 /* home: โปรใกล้ฉัน -> promotion list (9 promotions) */
@@ -4852,5 +4852,165 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 })();
 </script>
 <style>/* standalone: the 110px header wrapper stays taller than the shrunk header; let taps pass through its empty area */.fh>.a{pointer-events:none}.fh>.a>*{pointer-events:auto}</style>
+<style>
+/* ---------- Chill Reward: address -> M PIN -> thank you; ของที่ได้รับ ---------- */
+.chov{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;font-family:'IBM Plex Sans Thai',sans-serif;color:#252525;animation:fd .2s}
+.chov[hidden],.chov [hidden]{display:none!important}
+#cha{z-index:71}#chrl{z-index:70}#chty{z-index:74;background:linear-gradient(180deg,#eaf2ff 0,#f5f8ff 420px,#f7f9ff 100%)}
+.chov .chtop{flex:none;height:56px;margin-top:max(0px,var(--topcut,54px));display:flex;align-items:center;padding:0 12px}
+.chov .chtop button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer}
+.chov .chtop.r{justify-content:flex-end}
+.chov .chtop h3{margin:0 0 0 4px;font-size:18px;font-weight:600}
+.chov .chsc{flex:1;overflow-y:auto;padding:0 16px 24px}
+.chov .chbot{flex:none;border-top:1px solid #e3e3e3;background:#fff;padding:14px 16px calc(14px + 20px)}
+.chbtn{display:block;width:100%;height:48px;border-radius:99px;border:0;background:#bb0000;color:#fff;font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;cursor:pointer}
+.chbtn.ol{background:#fff;color:#252525;border:1px solid #d9d9d9}
+#cha h2{font-size:20px;font-weight:700;line-height:30px;margin:4px 0 0}#cha .sub{font-size:16px;line-height:24px;margin:2px 0 8px}
+#cha label{display:block;font-size:16px;font-weight:600;line-height:24px;margin:16px 0 8px}
+#cha .row2{display:flex;gap:12px}#cha .row2>div{flex:1;min-width:0}
+#cha input,#cha select,#cha textarea{display:block;width:100%;box-sizing:border-box;height:48px;border:1px solid #d9d9d9;border-radius:8px;padding:0 16px;font:400 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525;background:#fff;outline:none;-webkit-appearance:none;appearance:none}
+#cha input::placeholder,#cha textarea::placeholder{color:#a2a2a2}
+#cha select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%23252525' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px}
+#cha select.ph{color:#a2a2a2}#cha select:disabled{background-color:#fafafa}
+#cha input:focus,#cha select:focus,#cha textarea:focus{border-color:#252525}
+#cha .err{border-color:#d92d20!important;background-color:#fff6f5!important}
+#cha .opt{background:#f2f2f2;border-radius:16px;padding:16px;margin-top:16px}
+#cha .opt .h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#cha .opt b{display:block;font-size:16px;font-weight:600;line-height:24px}#cha .opt span{display:block;font-size:14px;line-height:22px;color:#767676}
+#cha textarea{height:96px;padding:12px 16px;margin-top:14px;resize:none}
+.chsw{flex:none;position:relative;width:56px;height:32px;border-radius:99px;background:#d4d4d4;border:0;padding:0;cursor:pointer;transition:background .2s}
+.chsw::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.chsw.on{background:#22c55e}.chsw.on::after{transform:translateX(24px)}
+#cha .terms{margin:24px 0 0}#cha .terms h4{font-size:16px;font-weight:600;margin:0 0 6px}
+#cha .terms ul{margin:0;padding-left:22px;font-size:16px;line-height:26px}
+#chty .hero{position:relative;height:110px}
+#chty .lot{position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);pointer-events:none}#chty .lot img{width:100%;height:100%;display:block}
+#chty h2{font-size:20px;font-weight:700;line-height:30px;margin:6px 0 0;text-align:center}
+#chty .sub{font-size:14px;line-height:22px;color:#767676;margin:0 0 16px;text-align:center}
+.chcard{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;font-size:14px;line-height:22px}
+.chcard h4{font-size:16px;font-weight:600;line-height:24px;margin:0}
+.chcard .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chcard .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.chcard .kv>span:first-child{color:#767676;flex:none}.chcard .kv>span:last-child{text-align:right}
+.chcard .kv a{color:#252525;text-decoration:underline;cursor:pointer}
+.chcard .trk{display:flex;align-items:center;gap:10px}
+.chcard .cp{width:32px;height:32px;border-radius:50%;border:0;background:#f2f2f2;display:grid;place-items:center;padding:0;cursor:pointer}
+.chcard .note{color:#767676;margin:10px 0 0}
+.chcard .msg{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.chpill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid}
+.chpill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chpill.prep{color:#b45309;background:#fffbeb;border-color:#d97706}.chpill.done{color:#15803d;background:#f0fdf4;border-color:#16a34a}
+.chprod{display:flex;gap:12px;border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin-top:6px}
+.chprod img{flex:none;width:80px;height:80px;object-fit:contain;border-radius:8px;background:#fafafa}
+.chprod b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:22px}
+.chprod span{display:block;color:#767676;font-size:13px;line-height:20px;margin-top:2px}
+#chrl .item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #e3e3e3;cursor:pointer}
+#chrl .item img{flex:none;width:72px;height:72px;object-fit:contain;border-radius:8px;background:#fafafa;border:1px solid #f0f0f0}
+#chrl .item .tx{flex:1;min-width:0}
+#chrl .item b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:22px}
+#chrl .item small{display:block;color:#767676;font-size:12px;line-height:18px;margin:2px 0 6px}
+#chrl .item .chpill{height:24px;font-size:12px;padding:0 10px}
+#chrl .empty{text-align:center;color:#767676;font-size:14px;line-height:22px;padding:80px 24px}
+.chbd{position:absolute;right:-7px;top:-6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#bb0000;color:#fff;font:700 10px/16px 'IBM Plex Sans Thai',sans-serif;text-align:center;border:1.5px solid #fff;pointer-events:none}
+</style>
+<div id="cha" class="chov" hidden><div class="chtop"><button data-ch="aback" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4m6-6-6 6 6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="chsc"><h2>ที่อยู่ในการจัดส่ง</h2><p class="sub">กรุณากรอกข้อมูลของคุณ</p>
+<label>ชื่อ</label><input id="chFn" placeholder="กรุณากรอกชื่อ" data-req>
+<label>นามสกุล</label><input id="chLn" placeholder="กรุณากรอกนามสกุล" data-req>
+<label>เบอร์โทรศัพท์มือถือ</label><input id="chTel" inputmode="numeric" maxlength="12" placeholder="กรุณากรอกเบอร์โทรศัพท์มือถือ" data-req>
+<div class="row2"><div><label>เลขที่</label><input id="chNo" placeholder="เลขที่" data-req></div><div><label>ซอย</label><input id="chSoi" placeholder="ซอย"></div></div>
+<label>หมู่บ้าน/อาคาร/ชั้น</label><input id="chVil" placeholder="กรุณากรอกหมู่บ้าน/อาคาร/ชั้น">
+<label>ถนน</label><input id="chRd" placeholder="กรุณากรอกถนน">
+<label>รหัสไปรษณีย์</label><input id="chZip" inputmode="numeric" maxlength="5" placeholder="กรุณากรอกรหัสไปรษณีย์" data-req>
+<label>จังหวัด</label><select id="chPv" class="ph" data-req><option value="">กรุณาเลือกจังหวัด</option></select>
+<label>อำเภอ/เขต</label><select id="chDt" class="ph" data-req disabled><option value="">กรุณาเลือกอำเภอ/เขต</option></select>
+<label>แขวง/ตำบล</label><select id="chSd" class="ph" data-req disabled><option value="">กรุณาเลือกแขวง/ตำบล</option></select>
+<label style="margin-top:24px">ตัวเลือกเพิ่มเติม</label>
+<div class="opt"><div class="h"><div><b>ต้องการบันทึกที่อยู่หลัก</b><span>บันทึกที่อยู่เพื่อความสะดวกในการแลกครั้งต่อไป</span></div><button class="chsw on" id="chSave" data-ch="sw" aria-label="บันทึกที่อยู่หลัก"></button></div></div>
+<div class="opt"><div class="h"><div><b>บริการห่อของขวัญ</b></div><button class="chsw on" id="chGift" data-ch="sw" aria-label="บริการห่อของขวัญ"></button></div><textarea id="chMsg" maxlength="150" placeholder="เขียนคำอวยพรลงในการ์ด"></textarea></div>
+<div class="terms"><h4>ข้อกำหนดและเงื่อนไข</h4><ul><li>เราจัดส่งภายในประเทศเท่านั้น</li><li>หากมีข้อสงสัยเกี่ยวกับบริการจัดส่ง กรุณาติดต่อ LINE @MChatShop</li></ul></div></div>
+<div class="chbot"><button class="chbtn" data-ch="confirm">ยืนยัน</button></div></div>
+
+<div id="chty" class="chov" hidden><div class="chtop r"><button data-ch="tclose" aria-label="ปิด"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#252525" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="chsc"><div class="hero"><div class="lot" id="chLot"></div></div><h2>แลกของรางวัลสำเร็จ</h2><p class="sub" id="chTySub"></p>
+<div class="chcard"><div class="hd"><h4>ข้อมูลการจัดส่ง</h4><span class="chpill" id="chPill"></span></div><div id="chShip"></div>
+<div class="chprod"><img id="chPImg" alt=""><div><b id="chPT"></b><span id="chPC"></span><span id="chPB"></span></div></div>
+<p class="note">สินค้าจะถูกจัดส่งไปยังที่อยู่ที่ระบุ ภายใน 10 วัน หลังจากทำการแลกรับสินค้า สำหรับข้อมูลเพิ่มเติม กรุณาติดต่อ LINE: @MChatShop</p></div>
+<div class="chcard" id="chGiftC"><h4>บริการห่อของขวัญ</h4><p class="msg" id="chGM"></p></div>
+<div class="chcard"><h4>ที่อยู่จัดส่ง</h4><div class="kv"><span>ชื่อ นามสกุล</span><span id="chAN"></span></div><div class="kv"><span>เบอร์โทรศัพท์มือถือ</span><span id="chAT"></span></div><div class="kv" style="align-items:flex-start"><span>ที่อยู่</span><span id="chAA"></span></div></div>
+<div class="chcard"><h4>ข้อมูลการแลกรับของรางวัล</h4><div class="kv"><span>หมายเลข M Card</span><span>7102 3890 2475 0027</span></div><div class="kv"><span>รหัสการแลกรับ</span><span id="chRC"></span></div><div class="kv"><span>คะแนนที่ใช้แลกรับ</span><span id="chRP"></span></div><div class="kv"><span>จำนวน</span><span>1 รายการ</span></div><div class="kv"><span>วันที่แลกรับ</span><span id="chRD"></span></div></div></div>
+<div class="chbot"><button class="chbtn ol" data-ch="home">กลับหน้าหลัก</button></div></div>
+
+<div id="chrl" class="chov" hidden><div class="chtop"><button data-ch="lback" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4m6-6-6 6 6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3>ของที่ได้รับ</h3></div>
+<div class="chsc" id="chList"></div></div>
+<script>
+(function(){const ph=document.getElementById('phone');const A=document.getElementById('cha'),T=document.getElementById('chty'),RL=document.getElementById('chrl');if(!A||!T||!RL)return;
+ [A,T,RL].forEach(el=>{if(ph&&el.parentElement!==ph)ph.appendChild(el)});
+ const $=id=>document.getElementById(id);const toast=m=>window.toast?window.toast(m):0;
+ const GEO={'กรุงเทพมหานคร':{'บางกะปิ':['คลองจั่น','หัวหมาก'],'ปทุมวัน':['ลุมพินี','รองเมือง','วังใหม่','ปทุมวัน'],'บางแค':['บางแค','บางแคเหนือ','หลักสอง'],'จตุจักร':['ลาดยาว','จอมพล','จันทรเกษม','เสนานิคม','จตุจักร'],'คลองเตย':['คลองเตย','คลองตัน','พระโขนง']},
+  'นนทบุรี':{'บางกรวย':['ศาลากลาง','บางกรวย','วัดชลอ','บางสีทอง'],'เมืองนนทบุรี':['บางกระสอ','ตลาดขวัญ','บางเขน'],'ปากเกร็ด':['ปากเกร็ด','บางตลาด','คลองเกลือ']},
+  'ปทุมธานี':{'คลองหลวง':['คลองหนึ่ง','คลองสอง'],'ธัญบุรี':['ประชาธิปัตย์','รังสิต']},
+  'สมุทรปราการ':{'เมืองสมุทรปราการ':['ปากน้ำ','สำโรงเหนือ','เทพารักษ์'],'บางพลี':['บางพลีใหญ่','บางแก้ว']},
+  'นครราชสีมา':{'เมืองนครราชสีมา':['ในเมือง','โพธิ์กลาง','หนองจะบก']},
+  'เชียงใหม่':{'เมืองเชียงใหม่':['ศรีภูมิ','ช้างเผือก','สุเทพ'],'สันทราย':['สันทรายหลวง','หนองหาร']}};
+ const pv=$('chPv'),dt=$('chDt'),sd=$('chSd');
+ const fill=(sel,ph,list)=>{sel.innerHTML='<option value="">'+ph+'</option>'+list.map(x=>'<option>'+x+'</option>').join('');sel.disabled=!list.length;sel.classList.add('ph')};
+ fill(pv,'กรุณาเลือกจังหวัด',Object.keys(GEO));
+ pv.onchange=()=>{pv.classList.toggle('ph',!pv.value);fill(dt,'กรุณาเลือกอำเภอ/เขต',pv.value?Object.keys(GEO[pv.value]):[]);fill(sd,'กรุณาเลือกแขวง/ตำบล',[])};
+ dt.onchange=()=>{dt.classList.toggle('ph',!dt.value);fill(sd,'กรุณาเลือกแขวง/ตำบล',dt.value?GEO[pv.value][dt.value]:[])};
+ sd.onchange=()=>sd.classList.toggle('ph',!sd.value);
+ A.addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('err');if(e.target.id==='chTel'||e.target.id==='chZip')e.target.value=e.target.value.replace(/\D/g,'')});
+ A.addEventListener('change',e=>{if(e.target.classList)e.target.classList.remove('err')});
+ const giftUI=()=>{$('chMsg').hidden=!$('chGift').classList.contains('on')};
+ let saved=null,pending=null,seq=0,unseen=0;const LIST=[];const BY={};
+ const D=()=>(window.__RW&&window.__RW.D)||{};
+ const isChill=r=>{if(!r)return false;const d=D()[r.id];return (d&&d.cat==='reward')||/จัดส่งถึงบ้าน/.test(r.br||'')||r.rcase==='chill'};
+ const fmtTel=t=>t.length===10?t.slice(0,3)+'-'+t.slice(3,6)+'-'+t.slice(6):t;
+ const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];const thd=d=>d.getDate()+' '+TM[d.getMonth()]+' '+((d.getFullYear()+543)%100);
+ function addrText(a){const bkk=a.pv==='กรุงเทพมหานคร';return [a.no,a.soi&&('ซ.'+a.soi),a.vil,a.rd&&('ถ.'+a.rd),(bkk?'แขวง':'ต.')+a.sd,(bkk?'เขต':'อ.')+a.dt,(bkk?'':'จ.')+a.pv,a.zip].filter(Boolean).join(' ')}
+ function openAddr(r){pending=r;const set=(id,v)=>{$(id).value=v||'';$(id).classList.remove('err')};
+  const a=saved||{};set('chFn',a.fn);set('chLn',a.ln);set('chTel',a.tel);set('chNo',a.no);set('chSoi',a.soi);set('chVil',a.vil);set('chRd',a.rd);set('chZip',a.zip);
+  pv.value=a.pv||'';pv.onchange();if(a.dt){dt.value=a.dt;dt.onchange();sd.value=a.sd||'';sd.onchange()}[pv,dt,sd].forEach(s=>s.classList.remove('err'));
+  $('chMsg').value='';$('chGift').classList.add('on');giftUI();A.querySelector('.chsc').scrollTop=0;A.hidden=false}
+ function confirm(){const bad=[...A.querySelectorAll('[data-req]')].filter(el=>!el.value.trim());const tel=$('chTel').value,zip=$('chZip').value;
+  if(tel&&!/^0\d{8,9}$/.test(tel))bad.push($('chTel'));if(zip&&!/^\d{5}$/.test(zip))bad.push($('chZip'));
+  bad.forEach(el=>el.classList.add('err'));if(bad.length){(()=>{const sc=A.querySelector('.chsc');sc.scrollTo({top:Math.max(0,bad[0].getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-120),behavior:'smooth'})})();toast('กรุณากรอกข้อมูลให้ครบถ้วน');return}
+  const a={fn:$('chFn').value.trim(),ln:$('chLn').value.trim(),tel,no:$('chNo').value.trim(),soi:$('chSoi').value.trim(),vil:$('chVil').value.trim(),rd:$('chRd').value.trim(),zip,pv:pv.value,dt:dt.value,sd:sd.value};
+  if($('chSave').classList.contains('on'))saved=a;const gift=$('chGift').classList.contains('on'),msg=$('chMsg').value.trim();const r=pending;
+  window.openMPin(()=>{const cost=r.cost||0;try{if(window.MP){MP.lock=true;MP.set(MP.v-cost)}}catch(x){}
+   const id='ch'+(++seq);const o={id,rid:String(r.id),title:r.t||r.short,brand:r.brand||'',img:r.src,cost,addr:a,gift,msg,code:'msc00'+String(r.id).slice(-3)+'PM'+String(Math.floor(100000+Math.random()*899999)),trk:'TH'+String(Math.floor(1e8+Math.random()*9e8))+'P',date:new Date()};
+   BY[id]=o;LIST.unshift(o);unseen++;badge();
+   try{window.addRedeemed&&addRedeemed(o.title);const g=document.querySelector('#S-655-10039 [data-rdm="'+r.id+'"]:not([data-chid])');if(g){g.dataset.chid=id;const ts=g.querySelectorAll('.t');if(ts[2])ts[2].textContent='เตรียมจัดส่ง'}}catch(x){}
+   A.hidden=true;showTy(o,'prep')})}
+ let LA=null;function lot(){const box=$('chLot');try{LA&&LA.destroy()}catch(x){}LA=null;box.innerHTML='';if(window.lottie){LA=lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,path:'s/lt_coupon.json'})}else box.innerHTML='<img src="s/lt_coupon.webp?t='+Date.now()+'" alt="">'}
+ function showTy(o,st){const done=st==='done';$('chTySub').textContent='ใช้ไป '+o.cost.toLocaleString('en-US')+' M Point';
+  const p=$('chPill');p.className='chpill '+(done?'done':'prep');p.textContent=done?'จัดส่งแล้ว':'เตรียมจัดส่ง';
+  $('chShip').innerHTML=done?'<div class="kv"><span>ติดตามสถานะ</span><span><a data-ch="track">เปิดลิงก์</a></span></div><div class="kv"><span>เลข Tracking</span><span class="trk"><span>'+o.trk+'</span><button class="cp" data-ch="copy" aria-label="คัดลอก"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="3" stroke="#252525" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="#252525" stroke-width="1.6"/></svg></button></span></div>':'<div class="kv"><span>สถานะการติดตามพัสดุ</span><span>รอการจัดส่ง</span></div>';
+  $('chPImg').src=o.img||'';$('chPT').textContent=o.title;$('chPC').textContent='รหัสรายการสินค้า: MCS'+o.rid;$('chPB').textContent=o.brand;
+  $('chGiftC').hidden=!(o.gift&&o.msg);$('chGM').textContent=o.msg;
+  $('chAN').textContent=o.addr.fn+' '+o.addr.ln;$('chAT').textContent=fmtTel(o.addr.tel);$('chAA').textContent=addrText(o.addr);
+  $('chRC').textContent=o.code;$('chRP').textContent=o.cost.toLocaleString('en-US')+' M Point';$('chRD').textContent=thd(o.date);
+  T._o=o;T.querySelector('.chsc').scrollTop=0;T.hidden=false;lot()}
+ function renderList(){const L=$('chList');if(!LIST.length){L.innerHTML='<div class="empty">ยังไม่มีของที่ได้รับ<br>แลก Chill Reward แล้วของรางวัลจะแสดงที่นี่</div>';return}
+  L.innerHTML=LIST.map(o=>'<div class="item" data-chi="'+o.id+'"><img src="'+(o.img||'')+'" alt=""><div class="tx"><b></b><small>แลกเมื่อ '+thd(o.date)+' · '+o.cost.toLocaleString('en-US')+' M Point</small><span class="chpill done">จัดส่งแล้ว</span></div></div>').join('');
+  L.querySelectorAll('[data-chi]').forEach(el=>{el.querySelector('b').textContent=BY[el.dataset.chi].title})}
+ /* member menu: ของที่ได้รับ */
+ let row=null,icon=null;(function(){const S=document.getElementById('S-2392-7928');if(!S)return;const t=[...S.querySelectorAll('.a.t')].find(x=>x.textContent.trim()==='ของที่ได้รับ');if(!t)return;
+  row=t.closest('[data-a]')||t.parentElement;row.setAttribute('data-a','chrl');const box=t.parentElement;icon=[...box.children].find(c=>c!==t&&c.querySelector('svg'));
+  [...box.children].forEach(c=>{if(c!==t&&/#3fa936|rgb\(63, 169, 54\)/i.test(c.getAttribute('style')||''))c.remove()})})();
+ function badge(){if(!icon)return;let b=icon.querySelector('.chbd');if(!unseen){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='chbd';icon.style.overflow='visible';icon.appendChild(b)}b.textContent=unseen>99?'99+':unseen}
+ window.__chOpen=card=>{const o=BY[card.dataset.chid];if(!o)return false;showTy(o,'prep');return true};
+ const orig=window.openRedeem;window.openRedeem=el=>{const r=window._rcp;if(isChill(r)){if(window.MP&&(r.cost||0)>MP.v){toast('M Point ไม่เพียงพอ');return}openAddr(r);return}return orig&&orig(el)};
+ window.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('[data-a="chrl"]');if(m){e.stopImmediatePropagation();e.preventDefault();unseen=0;badge();renderList();RL.querySelector('.chsc').scrollTop=0;RL.hidden=false;return}
+  const it=e.target.closest&&e.target.closest('#chrl [data-chi]');if(it){e.stopImmediatePropagation();showTy(BY[it.dataset.chi],'done');return}
+  const b=e.target.closest&&e.target.closest('[data-ch]');if(!b||!(A.contains(b)||T.contains(b)||RL.contains(b)))return;e.stopImmediatePropagation();e.preventDefault();const a=b.dataset.ch;
+  if(a==='aback')A.hidden=true;else if(a==='sw'){b.classList.toggle('on');giftUI()}else if(a==='confirm')confirm();
+  else if(a==='tclose'){T.hidden=true;try{LA&&LA.destroy()}catch(x){}}
+  else if(a==='lback')RL.hidden=true;
+  else if(a==='copy'){try{navigator.clipboard&&navigator.clipboard.writeText(T._o.trk)}catch(x){}toast('คัดลอกเลข Tracking แล้ว')}
+  else if(a==='track')toast('เปิดหน้าติดตามพัสดุ '+T._o.trk);
+  else if(a==='home'){T.hidden=true;RL.hidden=true;A.hidden=true;try{LA&&LA.destroy()}catch(x){}try{specClose()}catch(x){}const h=document.querySelector('[data-a="tab:home"]');if(h)h.click()}},true);
+})();
+</script>
 </body>
 </html>
