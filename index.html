@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797418463';
+ window.BUILD='1797480167';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4270,7 +4270,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   const src=c.querySelector('img').getAttribute('src');const ts=[...c.querySelectorAll('.a.t')].map(x=>x.textContent.trim()).filter(Boolean);const brand=ts[0],title=ts[1],pts=parseInt((ts[2]||'0').replace(/\D/g,''))||0;
   let i=RCP.findIndex(r=>r.src===src&&r.brand===brand&&(r.short===title||r.t===title||!title));if(i<0)i=RCP.findIndex(r=>r.src===src&&r.brand===brand);
   if(i<0){const id='card-'+(src+brand).replace(/\W/g,'');if(window.addRewards)addRewards({[id]:{cat:catOf(title),brand,title,points:pts,img:src,summary:title,period:'1 ม.ค. 69 - 31 ธ.ค. 69',branches:['เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา']}});i=window.__RW.IDX[id]}
-  openRcp(i)},true)})();
+  if(c.closest('#S-655-10039')&&window.__rdxCard&&window.__rdxCard(c,i))return;openRcp(i)},true)})();
 </script>
 <script>
 (function(){if(typeof PROMOS==='undefined'||!window.relPromos)return;const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -4797,10 +4797,13 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  function show(c){cur=c;render();P.hidden=false}
  window.__rdxShow=o=>{const r=window._rcp||{};const id=r.id!=null?String(r.id):'x';const br=(r.br||'').split(',')[0].trim()||'เดอะมอลล์ไลฟ์สโตร์ บางกะปิ';
   const c={id,title:o.title,cost:o.cost,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:validTo(r),branch:br.replace(/^สาขา/,''),used:false};REC[id]=c;show(c)};
+ window.__rdxCard=(card,i)=>{const r=(window.RCP||[])[i];if(!r)return false;const id='rdy'+i;card.removeAttribute('data-a');card.dataset.rdm=id;
+  if(!REC[id]){const br=(r.br||'').split(',')[0].trim()||'เดอะมอลล์ไลฟ์สโตร์ บางกะปิ';REC[id]={id,rid:String(r.id),title:r.t,cost:r.cost||((window.RCP||[]).find(x=>x.brand===r.brand&&x.cost>0)||{cost:1}).cost,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:validTo(r),branch:br.replace(/^สาขา/,''),used:false}}
+  show(REC[id]);return true};
  window.__rdxOpen=card=>{const c=REC[card.dataset.rdm];if(!c)return false;show(c);return true};
  function close(){clearInterval(tmr);P.hidden=true}
  function markUsed(){cur.used=true;cur.usedAt=new Date();const old=[...document.querySelectorAll('#S-655-10039 [data-rdm="'+cur.id+'"]')];old.slice(0,1).forEach(c=>c.remove());try{window.__mcLayout&&__mcLayout()}catch(x){}toHistory(cur);render()}
- let hn=0;function toHistory(c){const H=document.getElementById('S-655-10060');if(!H)return;const first=H.querySelector('[data-a="coupon"],[data-a="rcard"],[data-rdh]');if(!first)return;const grid=first.parentElement;const r=(window.RCP||[]).find(x=>String(x.id)===c.id)||{};
+ let hn=0;function toHistory(c){const H=document.getElementById('S-655-10060');if(!H)return;const first=H.querySelector('[data-a="coupon"],[data-a="rcard"],[data-rdh]');if(!first)return;const grid=first.parentElement;const r=(window.RCP||[]).find(x=>String(x.id)===(c.rid||c.id))||{};
   const n=first.cloneNode(true);n.removeAttribute('data-a');n.dataset.rdh=c.id+'#'+(++hn);REC[n.dataset.rdh]=c;n.style.cursor='pointer';const im=n.querySelector('img');if(im&&r.src){im.src=r.src;im.style.objectFit='cover'}const ts=n.querySelectorAll('.t');if(ts[0])ts[0].textContent=r.brand||'';if(ts[1])ts[1].textContent=r.short||r.t||c.title;
   grid.insertBefore(n,grid.firstChild);const cs=[...grid.children].filter(x=>x.matches('[data-a="coupon"],[data-a="rcard"],[data-rdh]'));cs.forEach((x,i)=>{x.style.left=(i%2?200.5:16)+'px';x.style.top=(Math.floor(i/2)*256.5)+'px'});const h=Math.ceil(cs.length/2)*256.5-8;grid.style.height=h+'px';const root=grid.parentElement;root.style.height=(80+h+32)+'px';const xcv=H.querySelector('.xcv');if(xcv){xcv.style.height=Math.max(852,110+80+h+32+34)+'px';if(xcv.firstElementChild!==root)xcv.firstElementChild.style.height=xcv.style.height}}
  window.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#S-655-10060 [data-rdh]');if(!h)return;e.stopImmediatePropagation();e.preventDefault();const c=REC[h.dataset.rdh];if(c)show(c)},true);
