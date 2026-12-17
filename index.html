@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797480879';
+ window.BUILD='1797481112';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4851,5 +4851,6 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  addEventListener('load',()=>{if(window.lottie)fetch('s/lt_loading.json').catch(()=>{})});
 })();
 </script>
+<style>/* standalone: the 110px header wrapper stays taller than the shrunk header; let taps pass through its empty area */.fh>.a{pointer-events:none}.fh>.a>*{pointer-events:auto}</style>
 </body>
 </html>
