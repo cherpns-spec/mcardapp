@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797496593';
+ window.BUILD='1797496775';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5049,18 +5049,26 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 })();
 </script>
 <style>
-#dnty{z-index:74;background:linear-gradient(180deg,#eaf2ff 0,#f5f8ff 420px,#f7f9ff 100%)}
+#dnty{z-index:74;background:#fff}
 #dnty .hero{position:relative;height:110px}#dnty .lot{position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);pointer-events:none}#dnty .lot img{width:100%;height:100%;display:block}
-#dnty h2{font-size:20px;font-weight:700;line-height:30px;margin:6px 0 0;text-align:center}#dnty .sub{font-size:14px;line-height:22px;color:#767676;margin:0 0 16px;text-align:center}
-#dnty .chbot{padding:12px 16px 12px}
-#dnty .thx{font-size:14px;line-height:22px;color:#252525;margin:10px 0 0}
+#dnty h2{font-size:20px;font-weight:700;line-height:30px;margin:6px 0 0;text-align:center}
+#dnty .thx{font-size:14px;line-height:22px;color:#252525;margin:12px 8px 0;text-align:center}
+#dnty .tabs{display:flex;background:#fafafa;border-radius:99px;padding:4px;margin:20px 0 14px}
+#dnty .tabs button{flex:1;height:40px;border:0;border-radius:99px;background:none;font:500 14px/18px 'IBM Plex Sans Thai',sans-serif;color:#c9c9c9;cursor:pointer}
+#dnty .tabs button.on{background:#d4d4d4;color:#fff;font-weight:600}
+#dnty .code{position:relative}#dnty .qr img{width:140px;height:140px;display:block;margin:0 auto}#dnty .bar svg{display:block;margin:0 auto}
+#dnty .qr,#dnty .bar,#dnty .num{opacity:.18}
+#dnty .num{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}#dnty .num span{font-size:18px;font-weight:700;letter-spacing:.3px}
+#dnty .num button{width:32px;height:32px;border-radius:50%;border:0;background:#f2f2f2;display:grid;place-items:center;padding:0}
+#dnty .stamp{position:absolute;left:50%;top:66px;transform:translate(-50%,-50%) rotate(-30deg);font-size:40px;font-weight:700;white-space:nowrap;color:#252525;text-shadow:0 0 6px #fff,0 0 2px #fff;pointer-events:none}
+#dnty .chbot{padding:12px 16px 12px}#dnty .chbtn.gy{background:#f2f2f2;color:#252525}
 </style>
 <div id="dnty" class="chov" hidden><div class="chtop r"><button data-dn="close" aria-label="ปิด"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#252525" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-<div class="chsc"><div class="hero"><div class="lot" id="dnLot"></div></div><h2>บริจาคสำเร็จ</h2><p class="sub" id="dnSub"></p>
-<div class="chcard"><h4>ขอบคุณที่ร่วมเป็นผู้ให้</h4><div class="chprod"><img id="dnImg" alt=""><div><b id="dnT"></b><span id="dnB"></span></div></div><p class="thx" id="dnThx"></p></div>
-<div class="chcard"><h4>ข้อมูลการบริจาค</h4><div class="kv"><span>หมายเลข M Card</span><span>7102 3890 2475 0027</span></div><div class="kv"><span>รหัสอ้างอิง</span><span id="dnRef"></span></div><div class="kv"><span>คะแนนที่บริจาค</span><span id="dnP"></span></div><div class="kv"><span>วันที่บริจาค</span><span id="dnD"></span></div></div>
-<p class="sub" style="margin:4px 8px 16px;font-size:12px;line-height:18px">การบริจาค M Point ไม่สามารถนำไปลดหย่อนภาษีได้ สอบถามเพิ่มเติมได้ที่จุด Inspector ภายในห้างฯ ทุกสาขา</p></div>
-<div class="chbot"><button class="chbtn ol" data-dn="home">กลับหน้าหลัก</button></div></div>
+<div class="chsc"><div class="hero"><div class="lot" id="dnLot"></div></div><h2>บริจาคสำเร็จ</h2><p class="thx" id="dnThx"></p>
+<div class="tabs"><button class="on" data-dn="qr">QR Code</button><button data-dn="bar">Barcode</button></div>
+<div class="code"><div class="qr" id="dnQr"><img src="s/rd_qr.png" alt=""></div><div class="bar" id="dnBar" hidden></div><div class="stamp">คูปองถูกใช้แล้ว</div>
+<div class="num"><span id="dnCode"></span><button aria-label="คัดลอก" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="3" stroke="#252525" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="#252525" stroke-width="1.6"/></svg></button></div></div></div>
+<div class="chbot"><button class="chbtn gy" data-dn="home">กลับหน้าหลัก</button></div></div>
 <script>
 (function(){const ph=document.getElementById('phone'),T=document.getElementById('dnty');if(!T)return;if(ph&&T.parentElement!==ph)ph.appendChild(T);const $=id=>document.getElementById(id);
  const DN=['9877','9878','10787','10789','10790','16149','16150'];const W=window.__RW;
@@ -5068,13 +5076,15 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  const isDn=r=>!!r&&(r.rcase==='donate'||/^dn\d/.test(r.rcase||'')||(W&&W.D&&W.D[r.id]&&W.D[r.id].cat==='donate'));
  const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];const thd=d=>d.getDate()+' '+TM[d.getMonth()]+' '+((d.getFullYear()+543)%100);
  let LA=null;function lot(){const box=$('dnLot');try{LA&&LA.destroy()}catch(x){}LA=null;box.innerHTML='';if(window.lottie){LA=lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,path:'s/lt_coupon.json'})}else box.innerHTML='<img src="s/lt_coupon.webp?t='+Date.now()+'" alt="">'}
- function show(r){const cost=r.cost||0;$('dnSub').textContent='ใช้ไป '+cost.toLocaleString('en-US')+' M Point';$('dnImg').src=r.src||'';$('dnT').textContent=r.t||r.short||'';$('dnB').textContent=r.brand||'';
-  $('dnThx').textContent='M Point ของคุณจะถูกส่งต่อให้ '+(r.brand||'โครงการ')+' เพื่อนำไปช่วยเหลือผู้ที่ต้องการ ขอบคุณที่ร่วมแบ่งปัน';
-  $('dnRef').textContent='DN'+String(r.id).replace(/\D/g,'').slice(-5)+String(Math.floor(100000+Math.random()*899999));$('dnP').textContent=cost.toLocaleString('en-US')+' M Point';$('dnD').textContent=thd(new Date());
+ function bars(code){let x=0,h='';const r=n=>{let v=0;for(const ch of code)v=(v*31+ch.charCodeAt(0)+n)%9973;return v};for(let i=0;x<236;i++){const w=1+(r(i)%3),g=1+(r(i+7)%3);h+='<rect x="'+x+'" y="0" width="'+w+'" height="84" fill="#000"/>';x+=w+g}return '<svg width="240" height="84" viewBox="0 0 240 84">'+h+'</svg>'}
+ function show(r){const t=(r.t||r.short||'').replace(/^บริจาค\s*[\d,]+\s*M\s*Point\s*/,'').trim();
+  $('dnThx').innerHTML='ขอบคุณที่ร่วมเป็นส่วนหนึ่งในการบริจาค<br>';$('dnThx').appendChild(document.createTextNode(t||('ให้ '+(r.brand||'โครงการ'))));
+  const code='SCANME'+String(Math.floor(10000+Math.random()*89999));$('dnCode').textContent=code;$('dnBar').innerHTML=bars(code);
+  $('dnQr').hidden=false;$('dnBar').hidden=true;T.querySelectorAll('.tabs button').forEach((b,k)=>b.classList.toggle('on',k===0));
   T.querySelector('.chsc').scrollTop=0;T.hidden=false;lot()}
  const orig=window.openRedeem;window.openRedeem=el=>{const r=window._rcp;if(isDn(r)){if(window.MP&&(r.cost||0)>MP.v){window.toast&&toast('M Point ไม่เพียงพอ');return}
    window.openMPin(()=>{try{if(window.MP){MP.lock=true;MP.set(MP.v-(r.cost||0))}}catch(x){}show(r)});return}return orig&&orig(el)};
- window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dn]');if(!b||!T.contains(b))return;e.stopImmediatePropagation();e.preventDefault();try{LA&&LA.destroy()}catch(x){}T.hidden=true;
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dn]');if(!b||!T.contains(b))return;e.stopImmediatePropagation();e.preventDefault();if(b.dataset.dn==='qr'||b.dataset.dn==='bar'){const q=b.dataset.dn==='qr';$('dnQr').hidden=!q;$('dnBar').hidden=q;T.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));return}try{LA&&LA.destroy()}catch(x){}T.hidden=true;
   if(b.dataset.dn==='home'){try{specClose()}catch(x){}const h=document.querySelector('[data-a="tab:home"]');if(h)h.click()}},true);
 })();
 </script>
