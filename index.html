@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797847448';
+ window.BUILD='1797847587';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3328,7 +3328,7 @@ function inOnlyUI(){const S=sec('ptin'),P=PX[cur.k],io=!!P.inOnly,ob=S.querySele
  const para=[...S.querySelectorAll('.t')].find(e=>e._ptp||/ไปที่แอปของพาร์ทเนอร์ แล้วเลือก/.test(e.textContent));if(!para)return;para._ptp=1;
  const chain=[];{let e=para.parentElement;while(e&&e!==xcv){chain.push(e);e=e.parentElement}}
  if(!S._o){S._o={box:box.style.top,bar:bar.style.top,root:root.style.height,xcv:xcv.style.height,ph:para.style.height,html:para.innerHTML,ch:chain.map(e=>e.style.height)}}
- const o=S._o;row.style.display='none';{const bt=S.querySelector('[data-a="ptx:app"] .t');if(bt){if(bt._o===undefined)bt._o=[bt.textContent,bt.style.left,bt.style.width,bt.style.textAlign];if(io){bt.textContent='เข้าใจแล้ว';bt.style.left='0px';bt.style.width='361px';bt.style.textAlign='center'}else{[bt.textContent,bt.style.left,bt.style.width,bt.style.textAlign]=bt._o}}}box.style.top=o.box;bar.style.top=o.bar;root.style.height=o.root;xcv.style.height=o.xcv;para.style.height=o.ph;para.innerHTML=o.html;chain.forEach((e,i)=>e.style.height=o.ch[i]);para.classList.remove('ptdet');
+ const o=S._o;row.style.display='none';{const bt=S.querySelector('[data-a="ptx:app"] .t');if(bt){if(bt._o===undefined)bt._o=[bt.textContent,bt.style.left,bt.style.width,bt.style.textAlign];if(cur.via==='app'){bt.textContent='ไปยังแอปพาร์ทเนอร์';bt.style.left='0px';bt.style.width='361px';bt.style.textAlign='center'}else if(io){bt.textContent='เข้าใจแล้ว';bt.style.left='0px';bt.style.width='361px';bt.style.textAlign='center'}else{[bt.textContent,bt.style.left,bt.style.width,bt.style.textAlign]=bt._o}}}box.style.top=o.box;bar.style.top=o.bar;root.style.height=o.root;xcv.style.height=o.xcv;para.style.height=o.ph;para.innerHTML=o.html;chain.forEach((e,i)=>e.style.height=o.ch[i]);para.classList.remove('ptdet');
  box.style.top=(parseFloat(o.box)-72)+'px';
  if(!io){bar.style.top=(parseFloat(o.bar)-72)+'px';root.style.height=(parseFloat(o.root)-72)+'px';xcv.style.height=(parseFloat(o.xcv)-72)+'px';return}
  if(P.det){para.classList.add('ptdet');para.innerHTML=P.det;para.style.height='auto';const d=para.offsetHeight-parseFloat(o.ph);
@@ -3418,17 +3418,17 @@ function celebrate(id){const b=q(id,'banner');b.classList.remove('show');
  setTimeout(()=>{for(let i=0;i<16;i++){const d=document.createElement('i');d.className='ptcf';const c=CC[i%CC.length];d.style.left=(20+Math.random()*353)+'px';d.style.background=c;if(c==='#ffffff')d.style.boxShadow='0 0 0 1px #e3e3e3';d.style.setProperty('--d',(1.6+Math.random()*.9)+'s');d.style.setProperty('--w',(Math.random()*.6)+'s');d.style.setProperty('--x',((Math.random()-.5)*80)+'px');d.style.setProperty('--r',((Math.random()>.5?1:-1)*(300+Math.random()*300))+'deg');xc.appendChild(d)}setTimeout(()=>xc.querySelectorAll('.ptcf').forEach(e=>e.remove()),3400)},1850);
  setTimeout(()=>b.classList.add('show'),2400)}
 window.__ptCelebrate=celebrate;window.__upBal=upBal;
-window.ptx=(a,t)=>{const p=PX[cur.k];let DEST='';if(a.startsWith('goin:')){DEST='in';a='go:'+a.slice(5)}else if(a.startsWith('goout:')){DEST='out';a='go:'+a.slice(6)}
+window.ptx=(a,t)=>{const p=PX[cur.k];let DEST='',VIA='';if(a.startsWith('goapp:')){DEST='in';VIA='app';a='go:'+a.slice(6)}else if(a.startsWith('goin:')){DEST='in';a='go:'+a.slice(5)}else if(a.startsWith('goout:')){DEST='out';a='go:'+a.slice(6)}
  if(DEST!=='in'&&a.startsWith('go:')&&(()=>{const k=a.slice(3),q=PX[k],lf=left(k),min=q.tiers?q.pills[0]:q.m;if(true)return false;
    const d=new Date(),nm=new Date(d.getFullYear(),d.getMonth()+1,1),M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
    const nx=' โอนได้อีกครั้งตั้งแต่ 1 '+M[nm.getMonth()]+' '+(nm.getFullYear()+543);document.getElementById('ptFullB').textContent=(lf>0?'เดือนนี้คุณโอนไป '+q.n+' ได้อีก '+f(lf)+' M Point ซึ่งน้อยกว่าขั้นต่ำต่อครั้ง ('+f(min)+' M Point)':'คุณโอนคะแนนไป '+q.n+' ครบ '+f(q.max)+' M Point ของเดือนนี้แล้ว')+nx;
    document.getElementById('ptFull').hidden=false;return true})())return;
- if(a.startsWith('go:')){cur.k=a.slice(3);cur.dest=DEST;cur.aaid='';cur.note='';cur.ropid=cur.ropfn=cur.ropln='';if(cur.dest==='in')return openIn(true);if(consent[cur.k])return cur.dest==='out'?openOut():openIn(true);return openSheet('accept')}
+ if(a.startsWith('go:')){cur.k=a.slice(3);cur.dest=DEST;cur.via=VIA;cur.aaid='';cur.note='';cur.ropid=cur.ropfn=cur.ropln='';if(cur.dest==='in')return openIn(true);if(consent[cur.k])return cur.dest==='out'?openOut():openIn(true);return openSheet('accept')}
  if(a==='in')return openIn();if(a==='out')return openOut(true);
  if(a==='cond')return openSheet('view');
  if(a.startsWith('promo:'))return window.openTxPromo(a.slice(6));if(a==='bn')return window.openTxPromo(cur.k);
- if(a==='app'&&PX[cur.k].inOnly)return specBack();
- if(a==='app')return window.pushPage('ไปที่แอปของพาร์ทเนอร์',window.stubPage('ไปที่แอปของพาร์ทเนอร์'));
+ if(a==='app'&&PX[cur.k].inOnly&&cur.via!=='app')return specBack();
+ if(a==='app')return window.pushPage('ไปยังแอปพาร์ทเนอร์',window.stubPage('ไปยังแอปพาร์ทเนอร์'));
  if(a==='next'){if(p.acc==='rop'){const miss=['ropid','ropfn','ropln'].filter(t=>!cur[t].trim());miss.forEach(t=>q('ptoutrop',t+'box').classList.add('err'));if(miss.length)return toast('กรุณากรอกข้อมูลให้ครบถ้วน');return openAmt()}if(p.acc==='aa'&&cur.aaid.length!==10){q('ptoutaa','aabox').classList.add('err');return toast('กรุณากรอก AirAsia Member ID 10 หลัก')}return openAmt()}
  if(a==='dec'){if(p.tiers){const lo=p.pills.filter(v=>v<cur.amt);cur.amt=lo.length?lo.pop():p.pills[0]}else cur.amt=Math.max(0,(Math.ceil(cur.amt/p.m)-1)*p.m);return drawAmt()}
  if(a==='inc'){if(p.tiers){const hi=p.pills.find(v=>v>cur.amt);cur.amt=hi||p.pills[p.pills.length-1]}else cur.amt=(Math.floor(cur.amt/p.m)+1)*p.m;return drawAmt()}
@@ -5312,7 +5312,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  const CS='นำบัตรเครดิตและบัตรประชาชนมาติดต่อเคาน์เตอร์ Customer Service ในห้างฯ เครือเดอะมอลล์ กรุ๊ป เพื่อโอนคะแนนเข้า M Card';
  const G=[
   {t:'โอนคะแนนเข้า',tabs:[
-   {t:'โอนผ่าน App Partner',a:'goin',r:inRate,ks:['krungsri','fc','gsb','icbc','airasia','ais','blueplus','maai','pointx']},
+   {t:'โอนผ่าน App Partner',a:'goapp',r:inRate,ks:['krungsri','fc','gsb','icbc','airasia','ais','blueplus','maai','pointx']},
    {t:'โอนผ่าน LINE',a:'goin',r:inRate,ks:['uob','jpoint','scg']},
    {t:'โอนผ่าน Customer Service',a:'goin',r:inRate,note:CS,ks:['bbl','kbank','cardx','uob']}]},
   {t:'โอนคะแนนออก',tabs:[
