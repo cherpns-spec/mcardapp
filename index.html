@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797843108';
+ window.BUILD='1797843519';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5137,7 +5137,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 .csbtn:disabled{background:#d9d9d9;color:#a2a2a2;cursor:default}
 .csbtn.ol{background:#fff;color:#252525;border:1px solid #d9d9d9}
 #csa .bal{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-#csa .bal img{width:40px;height:40px;object-fit:contain}
+#csa .bal img{width:24px;height:24px;object-fit:contain}#csa .bal .bl{flex:1;font-size:14px;line-height:22px;color:#252525}#csa .box{cursor:default!important}#csa .box input{pointer-events:none}#csa .pills{margin-top:4px!important}
 #csa .bal b{font-size:16px;font-weight:700}#csa .bal small{font-size:14px;font-weight:400}#csa .bal p{margin:2px 0 0;font-size:14px;line-height:22px}
 #csa h4{margin:24px 0 2px;font-size:16px;font-weight:600;line-height:24px;display:flex;align-items:center;gap:8px}
 #csa .sub{margin:0 0 12px;font-size:14px;line-height:22px}
@@ -5191,11 +5191,10 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 <div id="csa" class="csov" hidden><div class="csbg"></div>
 <div class="cstop"><button data-cs="aback" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4m6-6-6 6 6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3>แลกคูปองเงินสด</h3></div>
 <div class="cssc">
- <div class="bal"><img src="h/mp_coin.png" alt=""><div><b id="csBal">0</b> <small>M Point</small><p>คิดเป็นเงิน ~ <span id="csBalB">0</span> บาท</p></div></div>
- <h4>จำนวนที่ต้องการแลก</h4><p class="sub">ระบบจะคำนวณให้อัตโนมัติ 80 M Point = 10 บาท</p>
- <div class="pair"><div class="fld"><label class="box" id="csPb"><input id="csP" inputmode="numeric" enterkeyhint="done" placeholder="800" aria-label="จำนวน M Point"><span>M Point</span></label><div class="em" id="csPe"></div></div><i>=</i>
-  <div class="fld"><label class="box" id="csBb"><input id="csB" inputmode="decimal" enterkeyhint="done" placeholder="100" aria-label="จำนวนบาท"><span>บาท</span></label><div class="em" id="csBe"></div></div></div>
- <h4 style="margin-top:12px">จำนวน M Point <span class="tag">แนะนำ</span></h4>
+ <div class="bal"><img src="h/mp_coin.png" alt=""><span class="bl">M Point คงเหลือ</span><span><b id="csBal">0</b> <small>M Point</small></span><span id="csBalB" hidden>0</span></div>
+ <h4 style="margin-bottom:12px">จำนวนที่ต้องการแลก</h4>
+ <div class="pair"><div class="fld"><label class="box" id="csPb"><input id="csP" readonly tabindex="-1" inputmode="numeric" enterkeyhint="done" placeholder="800" aria-label="จำนวน M Point"><span>M Point</span></label><div class="em" id="csPe"></div></div><i>=</i>
+  <div class="fld"><label class="box" id="csBb"><input id="csB" readonly tabindex="-1" inputmode="decimal" enterkeyhint="done" placeholder="100" aria-label="จำนวนบาท"><span>บาท</span></label><div class="em" id="csBe"></div></div></div>
  <div class="pills" id="csPills"></div>
  <ul class="note"><li>รับส่วนลดเพิ่ม 12.5% จากยอดคะแนนที่ใช้แลก</li><li>จำกัดการแลกขั้นต่ำ 80 M Point สูงสุด 50,000 M Point ต่อการแลก 1 ครั้ง</li></ul>
  <hr><h4>คูปองใช้ได้ ทุกแผนกในห้างฯเครือเดอะมอลล์กรุ๊ป</h4>
@@ -5231,7 +5230,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  let pts=0,last='p';
  const LOG=[['กูร์เมต์ มาร์เก็ต',1],['บิวตี้ฮอลล์',2],['พาวเวอร์มอลล์',3],['สปอร์ตมอลล์',4],['The Living',5],['BeTrends',6],['วูเมนแฟชั่น',7],['เมนแฟชั่น',8],['Watch Galleria',9],['Kid’s Planet',10]];
  $('csLogos').innerHTML=LOG.map(([n,i])=>'<div><img src="s/cl_'+i+'.png" alt=""><span></span></div>').join('');[...$('csLogos').children].forEach((d,i)=>d.querySelector('span').textContent=LOG[i][0]);
- const PILLS=[100,200,400,800,1000,2000,5000];
+ const PILLS=[80,100,200,400,800,1000,2000,5000];
  $('csPills').innerHTML=PILLS.map(v=>'<button data-cs="pill" data-v="'+v+'">'+fi(v)+'</button>').join('');
  const parse=s=>{const v=parseFloat(String(s).replace(/,/g,''));return isFinite(v)?v:0};
  function errs(p){if(!p)return null;if(p<MIN)return['ขั้นต่ำ '+fi(MIN)+' M Point','ขั้นต่ำ '+fb(MIN*RATE)+' บาท'];const mx=maxP();if(p>mx)return['แลกได้สูงสุด '+fi(mx)+' M Point','สูงสุด '+fb(mx*RATE)+' บาท'];return null}
@@ -5253,7 +5252,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  $('csB').addEventListener('input',e=>{let v=e.target.value.replace(/[^\d.]/g,'');const k=v.indexOf('.');if(k>=0)v=v.slice(0,k+1)+v.slice(k+1).replace(/\./g,'').slice(0,2);const [a,c]=v.split('.');e.target.value=(a?parseInt(a,10).toLocaleString('en-US'):(c!=null?'0':''))+(c!=null?'.'+c:'');fromB(v)});
  ['csP','csB'].forEach(id=>{const el=$(id);el.addEventListener('focus',()=>{$(id+'b').classList.add('on')});el.addEventListener('blur',()=>{$(id+'b').classList.remove('on');setTimeout(()=>{if(document.activeElement!==$('csP')&&document.activeElement!==$('csB'))clamp()},0)});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}})});
  const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
- function open(){lastY=0;acc=0;setS(true);pts=0;$('csP').value='';$('csB').value='';$('csBal').textContent=fi(bal());$('csBalB').textContent=fb(bal()*RATE);paint();A.querySelector('.cssc').scrollTop=0;A.hidden=false}
+ function open(){lastY=0;acc=0;setS(true);pts=80;$('csP').value=fi(80);$('csB').value=fb(80*RATE);$('csBal').textContent=fi(bal());$('csBalB').textContent=fb(bal()*RATE);paint();A.querySelector('.cssc').scrollTop=0;A.hidden=false}
  function review(){const e=errs(pts);if(!pts||e)return;$('csRp').textContent=fi(pts)+' M Point';$('csRb').textContent=fb(pts*RATE)+' บาท';$('csRl').textContent=fi(bal())+' M Point';R.hidden=false}
  function bars(code){let x=0,h='';const r=n=>{let v=0;for(const ch of code)v=(v*31+ch.charCodeAt(0)+n)%9973;return v};for(let i=0;x<236;i++){const w=1+(r(i)%3),g=1+(r(i+7)%3);h+='<rect x="'+x+'" y="0" width="'+w+'" height="64" fill="#000"/>';x+=w+g}return '<svg class="csbar" width="240" height="64" viewBox="0 0 240 64">'+h+'</svg>'}
  let LA=null,TK=null;const REC={};let seq=0;
