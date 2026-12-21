@@ -3014,7 +3014,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797836671';
+ window.BUILD='1797839274';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5270,6 +5270,20 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  window.__cashOpenPage=open;
  /* every 'แลกส่วนลด / แลกส่วนลดเงินสด' menu opens this flow too */
  document.querySelectorAll('.t').forEach(t=>{const s=t.textContent.replace(/\s+/g,'');if(s!=='แลกส่วนลดเงินสด'&&s!=='แลกส่วนลด')return;const W=e=>parseFloat(e&&e.style&&e.style.width)||0;let tile=t;while(tile.parentElement&&W(tile.parentElement)>0&&W(tile.parentElement)<=120&&!tile.dataset.a)tile=tile.parentElement;const own=t.closest('[data-a]');if(own&&W(own)<=200)tile=own;if(tile){tile.dataset.a='toast:แลกเงินสด';tile.style.cursor='pointer'}});
+})();
+</script>
+<script>
+/* pages whose header scrolled away with the content: keep it pinned while scrolling (translate with scrollTop, no layout change) so back is always reachable */
+(function(){const T=e=>parseFloat(e&&e.style&&e.style.top)||0,L=e=>parseFloat(e&&e.style&&e.style.left)||0;
+ document.querySelectorAll('section.spec').forEach(sec=>{try{if(sec.querySelector(':scope>.fh'))return;const sc=sec.querySelector(':scope>.xsc'),xcv=sc&&sc.querySelector(':scope>.xcv');if(!xcv)return;
+  const root=xcv.firstElementChild;const bk=[...sec.querySelectorAll('[data-a="back"]')].find(b=>root&&root.contains(b));if(!bk)return;
+  let row=bk.parentElement;while(row&&row!==root&&row.parentElement!==root&&root.contains(row.parentElement)&&!(parseFloat(row.style.height)>=40&&parseFloat(row.style.width)>=300))row=row.parentElement;if(!row||row===root)return;
+  let abs=0,lf=0,e=row;while(e&&e!==root){abs+=T(e);lf+=L(e);e=e.parentElement}if(abs>100)return;
+  const h=parseFloat(row.style.height)||48;
+  const bg=document.createElement('div');bg.className='a pinbg';bg.style.cssText='left:'+(-lf)+'px;top:'+(-abs)+'px;width:393px;height:'+(abs+h+4)+'px;background:#fff;box-shadow:0 1px 0 #e3e3e3;opacity:0;transition:opacity .15s;pointer-events:none;z-index:-1';
+  row.style.zIndex='50';row.insertBefore(bg,row.firstChild);row.style.overflow='visible';{let a=row.parentElement;while(a&&a!==root){a.style.overflow='visible';a=a.parentElement}}
+  let tk=false;const upd=()=>{tk=false;const y=Math.max(0,sc.scrollTop);if(!bg._ok){const rr=row.getBoundingClientRect(),sr=sec.getBoundingClientRect();if(rr.width&&sr.width){const z=rr.width/(parseFloat(row.style.width)||rr.width)||1;bg.style.left=((sr.left-rr.left)/z)+'px';bg.style.width=(sr.width/z)+'px';bg._ok=1}}row.style.transform=y?'translate3d(0,'+y+'px,0)':'';bg.style.opacity=y>4?1:0};
+  sc.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()}catch(err){console.warn('pin header',sec.id,err)}});
 })();
 </script>
 </body>
