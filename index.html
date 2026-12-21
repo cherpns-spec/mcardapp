@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797847587';
+ window.BUILD='1797847656';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5325,7 +5325,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  let cg=0,ci=0;
  function draw(g,i){cg=g;ci=i||0;const T=G[g].tabs[ci];
   L.querySelectorAll('.ptlg b').forEach((b,j)=>b.classList.toggle('on',j===g));
-  L.querySelector('.ptlc').innerHTML=G[g].tabs.map((x,j)=>'<b data-i="'+j+'"'+(j===ci?' class="on"':'')+'>'+x.t+'</b>').join('');
+  L.querySelector('.ptlc').style.display=G[g].tabs.length>1?'':'none';L.querySelector('.ptlc').innerHTML=G[g].tabs.map((x,j)=>'<b data-i="'+j+'"'+(j===ci?' class="on"':'')+'>'+x.t+'</b>').join('');
   L.querySelector('.ptlb').innerHTML=(T.note?'<p class="ptln">'+T.note+'</p>':'<div style="height:8px"></div>')+T.ks.filter(k=>PX[k]).map(k=>{const p=PX[k],[a,ua,b,ub]=T.r(k);
    return '<div class="ptlr" data-a="ptx:'+T.a+':'+k+'"><img src="'+p.logo+'" alt=""><div><div class="n">'+p.n+'</div><div class="r"><em>'+fm(a)+'</em> '+ua+' = <em>'+fm(b)+'</em> '+ub+'</div></div>'+AR+'</div>'}).join('');
   requestAnimationFrame(fit)}
