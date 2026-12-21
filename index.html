@@ -3014,7 +3014,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797833680';
+ window.BUILD='1797833860';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3576,7 +3576,7 @@ const ED=()=>{let e=document.getElementById('mbEdit');if(e)return e;const src=SH
  const h=T('เพิ่มสมาชิกเพื่อโอนคะแนน');if(h)h.textContent='แก้ไขชื่อสมาชิก';
  const q0=e.querySelector('[data-tk~=shq]');let wb=q0;while(wb&&wb.parentElement&&!/background/.test(wb.getAttribute('style')||''))wb=wb.parentElement;
  const b0=e.querySelector('[data-tk~=shbtn]');if(wb&&b0&&wb!==e){const wt=parseFloat(wb.style.top)||0,bt0=parseFloat(b0.style.top)||0,d=bt0-wt;if(wb.parentElement===b0.parentElement&&d>0){b0.style.top=wt+'px';const pn=e.querySelector('.mbp');if(pn&&pn.style.height){const H=parseFloat(pn.style.height)-d;pn.style.height=H+'px';if(pn.style.top)pn.style.top=(parseFloat(pn.style.top)+d)+'px'}}wb.style.display='none'}
- const b=e.querySelector('[data-tk~=shbtn]');b.dataset.a='mb:editgo';const bt=b.querySelector('.t');if(bt)bt.textContent='บันทึก';
+ const b=e.querySelector('[data-tk~=shbtn]');b.dataset.a='mb:editgo';const bt=b.querySelector('.t');if(bt){bt.textContent='บันทึก';bt.style.left='0px';bt.style.right='0px';bt.style.width='100%';bt.style.textAlign='center'}
  const inEl=e.querySelector('[data-tk~=shin]');inEl.style.width='329px';inEl.innerHTML='<input maxlength="20" placeholder="กรุณาตั้งชื่อสมาชิก">';
  inEl.querySelector('input').addEventListener('input',syncEdit);
  src.parentElement.appendChild(e);
