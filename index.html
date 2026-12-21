@@ -126,6 +126,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 .pbx .sw{position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:2}
 </style>
 <style>
+#mbEdit{position:absolute;inset:0;z-index:60;font-family:'IBM Plex Sans Thai',sans-serif}#mbEdit .pss{position:absolute;inset:0;background:rgba(37,37,37,.8);animation:fd .2s}#mbEdit .mbp{animation:su .28s cubic-bezier(.2,.8,.2,1)}#mbEdit input{border:0;outline:0;background:transparent;font:400 14px/23px 'IBM Plex Sans Thai',sans-serif;color:#252525;padding:0;width:100%;height:23px}#mbEdit input::placeholder{color:#a2a2a2}
 #mbSheet{position:absolute;inset:0;z-index:60;font-family:'IBM Plex Sans Thai',sans-serif}
 #mbSheet .pss{position:absolute;inset:0;background:rgba(37,37,37,.8);animation:fd .2s}
 #mbSheet .mbp{animation:su .28s cubic-bezier(.2,.8,.2,1)}
@@ -3013,7 +3014,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797833156';
+ window.BUILD='1797833680';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3481,7 +3482,7 @@ function drawList(){const id='mlst';setT(q(id,'mcnt'),MEM.length+'/'+MAX+' ค�
  box.querySelectorAll('.mbrow').forEach(e=>e.remove());
  MEM.forEach((m,i)=>{const r=tp._t.cloneNode(true);r.classList.add('mbrow');r.style.top=(i*78)+'px';r.dataset.a='mb:to:'+i;r.style.cursor='pointer';
   r.querySelector('[data-tk~=mini]').textContent=ini(m.nick);r.querySelector('[data-tk~=mnm]').textContent=m.nick;r.querySelector('[data-tk~=mcard]').textContent=m.c;
-  const nm=r.querySelector('[data-tk~=mnm]');nm.style.width='auto';const ed=r.querySelector('[data-tk~=medit]');box.appendChild(r);ed.style.left=(nm.offsetLeft+nm.offsetWidth+6)+'px';ed.dataset.a='stub:แก้ไขชื่อสมาชิก'});
+  const nm=r.querySelector('[data-tk~=mnm]');nm.style.width='auto';const ed=r.querySelector('[data-tk~=medit]');box.appendChild(r);ed.style.left=(nm.offsetLeft+nm.offsetWidth+6)+'px';ed.dataset.a='mb:edit:'+i;ed.style.cursor='pointer'});
  box.style.height=Math.max(0,MEM.length*78-16)+'px';
  q(id,'madd').hidden=MEM.length>=MAX}
 function openTab(){if(MEM.length){specReplace('mlst');drawList()}else specReplace('7348:12490')}
@@ -3569,7 +3570,26 @@ function confirm(){const o=window.PTBAL;try{window.__upBal(o,o-st.amt)}catch(e){
  setT(q('mok','ref'),'AFO'+String(Math.floor(Math.random()*1e10)).padStart(10,'0'));
  if(window.__ptCelebrate)window.__ptCelebrate('mok')}
 function home(){specClose();specPush('7413:3514');specPush('7348:14347');openTab()}
+/* ---------- edit member name (bottom sheet) ---------- */
+const ED=()=>{let e=document.getElementById('mbEdit');if(e)return e;const src=SH();e=src.cloneNode(true);e.id='mbEdit';e.hidden=true;
+ const tt=[...e.querySelectorAll('.t')];const T=x=>tt.find(t=>t.textContent.trim()===x);
+ const h=T('เพิ่มสมาชิกเพื่อโอนคะแนน');if(h)h.textContent='แก้ไขชื่อสมาชิก';
+ const q0=e.querySelector('[data-tk~=shq]');let wb=q0;while(wb&&wb.parentElement&&!/background/.test(wb.getAttribute('style')||''))wb=wb.parentElement;
+ const b0=e.querySelector('[data-tk~=shbtn]');if(wb&&b0&&wb!==e){const wt=parseFloat(wb.style.top)||0,bt0=parseFloat(b0.style.top)||0,d=bt0-wt;if(wb.parentElement===b0.parentElement&&d>0){b0.style.top=wt+'px';const pn=e.querySelector('.mbp');if(pn&&pn.style.height){const H=parseFloat(pn.style.height)-d;pn.style.height=H+'px';if(pn.style.top)pn.style.top=(parseFloat(pn.style.top)+d)+'px'}}wb.style.display='none'}
+ const b=e.querySelector('[data-tk~=shbtn]');b.dataset.a='mb:editgo';const bt=b.querySelector('.t');if(bt)bt.textContent='บันทึก';
+ const inEl=e.querySelector('[data-tk~=shin]');inEl.style.width='329px';inEl.innerHTML='<input maxlength="20" placeholder="กรุณาตั้งชื่อสมาชิก">';
+ inEl.querySelector('input').addEventListener('input',syncEdit);
+ src.parentElement.appendChild(e);
+ e.addEventListener('click',ev=>{ev.stopPropagation();if(ev.target.classList.contains('pss')){e.hidden=true;return}const t=ev.target.closest('[data-a]');if(t&&t.dataset.a==='mb:editgo'){ev.preventDefault();editGo()}},true);
+ if(window.addSwipe)addSwipe(()=>e.hidden?null:e.querySelector('.mbp'),()=>{e.hidden=true});return e};
+let editI=-1;
+function syncEdit(){const e=ED(),v=e.querySelector('[data-tk~=shin] input').value.trim();const ch=v&&MEM[editI]&&v!==MEM[editI].nick;const b=e.querySelector('[data-tk~=shbtn]');btnOn(b,!!ch);b.style.opacity=1;e.querySelector('[data-tk~=shbox]').style.borderColor=v?'#252525':''}
+function openEdit(i){const m=MEM[i];if(!m)return;editI=i;const e=ED();const t=k=>e.querySelector('[data-tk~="'+k+'"]');t('shn').textContent=m.n||m.nick;t('shc').textContent='M Card  '+m.c;
+ const inp=t('shin').querySelector('input');inp.value=m.nick;syncEdit();e.hidden=false}
+function editGo(){const e=ED(),v=e.querySelector('[data-tk~=shin] input').value.trim();if(!v){toast('กรุณาตั้งชื่อสมาชิก');return}const m=MEM[editI];if(!m)return;
+ if(v===m.nick){e.hidden=true;return}m.nick=v;e.hidden=true;drawList();toast('แก้ไขชื่อสมาชิกแล้ว')}
 window.mb=(a,t)=>{
+ if(a.startsWith('edit:'))return openEdit(+a.slice(5));
  if(a==='tab')return openTab();if(a==='qr')return openCam();if(a==='book')return openBook();if(a==='add')return openSearch();if(a==='find')return find();
  if(a==='clr'){const i=ensureInput();i.value='';st.done=false;st.pick=-1;drawSearch(true);i.focus();return}
  if(a.startsWith('pick:')){if(st.kind==='multi'){st.pick=+a.slice(5);drawSearch(false)}return}
