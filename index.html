@@ -3014,7 +3014,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797835853';
+ window.BUILD='1797836404';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5145,13 +5145,16 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #csa .pills::-webkit-scrollbar{display:none}
 #csa .pills button{flex:none;min-width:70px;height:48px;padding:0 20px;border-radius:99px;border:1px solid #e3e3e3;background:#fff;font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#252525;cursor:pointer}
 #csa .pills button.on{border:2px solid #252525;font-weight:600}
-#csa .note{margin:16px 0 0;background:#fff8e6;border-radius:12px;padding:12px 16px 12px 32px;font-size:14px;line-height:22px}
-#csa .note li{margin:0}
+#csa .note{margin:16px 0 0;background:#fffbeb;border-radius:8px;padding:8px 16px 8px 36px;font-size:14px;font-weight:400;line-height:22px;color:#252525}
+#csa .note li{margin:0;color:#252525!important;font-size:14px!important;line-height:22px!important}
 #csa hr{border:0;border-top:1px solid #e3e3e3;margin:24px 0 0}
 #csa .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-top:16px}
 #csa .logos div{text-align:center;font-size:14px;line-height:20px}
 #csa .logos img{display:block;width:48px;height:48px;border-radius:50%;margin:0 auto 8px;border:1px solid #e3e3e3;object-fit:cover}
 #csa .terms{display:block;margin:24px auto 0;border:0;background:none;font:500 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#252525;text-decoration:underline;cursor:pointer}
+#csa .csbot{position:absolute;left:0;right:0;bottom:0;z-index:3;transform:translate3d(0,0,0);transition:transform .32s cubic-bezier(.22,.61,.36,1);box-shadow:0 -1px 0 #e3e3e3,0 -6px 16px #0000000d;will-change:transform}
+#csa .csbot.hide{transform:translate3d(0,100%,0)}
+#csa .csinflow{margin:24px -16px -24px;padding:12px 16px;border-top:1px solid #e3e3e3;background:#fff}
 #csr .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 #csr .card h4{margin:0;text-align:center;font-size:16px;font-weight:600;line-height:24px}
 #csr .card p{margin:2px 0 12px;text-align:center;font-size:14px;line-height:22px;color:#767676}
@@ -5188,6 +5191,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  <hr><h4>คูปองใช้ได้ ทุกแผนกในห้างฯเครือเดอะมอลล์กรุ๊ป</h4>
  <div class="logos" id="csLogos"></div>
  <button class="terms" data-cs="terms">เงื่อนไขการแลก</button>
+ <div class="csinflow" id="csIn" hidden><button class="csbtn" id="csGo2" data-cs="go">แลกคะแนน</button></div>
 </div>
 <div class="csbot" id="csBot" hidden><button class="csbtn" id="csGo" data-cs="go">แลกคะแนน</button></div></div>
 
@@ -5223,7 +5227,15 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  function errs(p){if(!p)return null;if(p<MIN)return['ขั้นต่ำ '+fi(MIN)+' M Point','ขั้นต่ำ '+fb(MIN*RATE)+' บาท'];const mx=maxP();if(p>mx)return['แลกได้สูงสุด '+fi(mx)+' M Point','สูงสุด '+fb(mx*RATE)+' บาท'];return null}
  function paint(){const e=pts?errs(pts):null;$('csPb').classList.toggle('err',!!e);$('csBb').classList.toggle('err',!!e);$('csPe').textContent=e?e[0]:'';$('csBe').textContent=e?e[1]:'';
   $('csPills').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===pts));
-  $('csBot').hidden=!pts;$('csGo').disabled=!!e||!pts}
+  $('csBot').hidden=!pts;$('csIn').hidden=!pts;$('csGo').disabled=$('csGo2').disabled=!!e||!pts;stick()}
+ /* sticky button like coupon detail: hide on scroll down, show on scroll up, in-flow copy at the end */
+ const sc=A.querySelector('.cssc'),fb0=$('csBot');let lastY=0,acc=0,shown=true,tk=false;
+ const setS=v=>{shown=v;fb0.classList.toggle('hide',!v)};
+ const inView=()=>{const r=$('csIn');return !r.hidden&&r.getBoundingClientRect().top<sc.getBoundingClientRect().bottom-40};
+ function stick(){if(!pts)return;const max=sc.scrollHeight-sc.clientHeight;const y=Math.max(0,Math.min(sc.scrollTop,max));const dy=y-lastY;lastY=y;
+  if(inView()){setS(false);acc=0;return}if(y<80){acc=0;setS(true);return}
+  if((dy>0&&acc<0)||(dy<0&&acc>0))acc=0;acc+=dy;if(acc>28){setS(false);acc=0}else if(acc<-28){setS(true);acc=0}}
+ sc.addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;stick()})},{passive:true});
  function fromP(raw,fmt){pts=Math.floor(parse(raw));last='p';const P=$('csP'),B=$('csB');if(fmt)P.value=pts?fi(pts):'';B.value=pts?fb(pts*RATE):'';paint()}
  function fromB(raw){const b=parse(raw);last='b';pts=b?Math.ceil(Math.round(b/RATE*100)/100):0;$('csP').value=pts?fi(pts):'';paint()}
  function clamp(){if(!$('csP').value&&!$('csB').value){pts=0;paint();return}let p=pts;const mx=maxP();if(mx<MIN){p=0}else{if(p<MIN)p=MIN;if(p>mx)p=mx}pts=p;$('csP').value=p?fi(p):'';$('csB').value=p?fb(p*RATE):'';paint()}
@@ -5231,7 +5243,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  $('csB').addEventListener('input',e=>{let v=e.target.value.replace(/[^\d.]/g,'');const k=v.indexOf('.');if(k>=0)v=v.slice(0,k+1)+v.slice(k+1).replace(/\./g,'').slice(0,2);const [a,c]=v.split('.');e.target.value=(a?parseInt(a,10).toLocaleString('en-US'):(c!=null?'0':''))+(c!=null?'.'+c:'');fromB(v)});
  ['csP','csB'].forEach(id=>{const el=$(id);el.addEventListener('focus',()=>{$(id+'b').classList.add('on')});el.addEventListener('blur',()=>{$(id+'b').classList.remove('on');setTimeout(()=>{if(document.activeElement!==$('csP')&&document.activeElement!==$('csB'))clamp()},0)});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}})});
  const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
- function open(){pts=0;$('csP').value='';$('csB').value='';$('csBal').textContent=fi(bal());$('csBalB').textContent=fb(bal()*RATE);paint();A.querySelector('.cssc').scrollTop=0;A.hidden=false}
+ function open(){lastY=0;acc=0;setS(true);pts=0;$('csP').value='';$('csB').value='';$('csBal').textContent=fi(bal());$('csBalB').textContent=fb(bal()*RATE);paint();A.querySelector('.cssc').scrollTop=0;A.hidden=false}
  function review(){const e=errs(pts);if(!pts||e)return;$('csRp').textContent=fi(pts)+' M Point';$('csRb').textContent=fb(pts*RATE)+' บาท';$('csRl').textContent=fi(bal())+' M Point';R.hidden=false}
  function bars(code){let x=0,h='';const r=n=>{let v=0;for(const ch of code)v=(v*31+ch.charCodeAt(0)+n)%9973;return v};for(let i=0;x<236;i++){const w=1+(r(i)%3),g=1+(r(i+7)%3);h+='<rect x="'+x+'" y="0" width="'+w+'" height="64" fill="#000"/>';x+=w+g}return '<svg class="csbar" width="240" height="64" viewBox="0 0 240 64">'+h+'</svg>'}
  let LA=null,TK=null;const REC={};let seq=0;
