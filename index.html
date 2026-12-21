@@ -3014,7 +3014,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797833860';
+ window.BUILD='1797835853';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4200,7 +4200,7 @@ window.__uniqIds=function(h){const n=(window.__uidN=(window.__uidN||0)+1);return
   const im=c.querySelector('img');if(im&&r){im.src=r.src;im.style.objectFit='cover'}const ts=c.querySelectorAll('.t');if(ts[0])ts[0].textContent=(r&&r.brand)||'';if(ts[1])ts[1].textContent=(r&&(r.short||r.t))||title||'';if(ts[2])ts[2].textContent='พร้อมใช้';
   grid.insertBefore(c,grid.firstChild);layout()};
  window.__mcLayout=layout;
- window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-655-10039 [data-rdm]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();const i=(window.RCP||[]).findIndex(x=>String(x.id)===c.dataset.rdm);if(c.dataset.chid&&window.__chOpen&&window.__chOpen(c))return;if(window.__rdxOpen&&window.__rdxOpen(c))return;if(i>=0)openRcp(i)},true);
+ window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-655-10039 [data-rdm]');if(!c)return;e.stopImmediatePropagation();e.preventDefault();const i=(window.RCP||[]).findIndex(x=>String(x.id)===c.dataset.rdm);if(c.dataset.cash&&window.__cashOpen&&window.__cashOpen(c))return;if(c.dataset.chid&&window.__chOpen&&window.__chOpen(c))return;if(window.__rdxOpen&&window.__rdxOpen(c))return;if(i>=0)openRcp(i)},true);
 })();
 </script><script>
 /* home: โปรใกล้ฉัน -> promotion list (9 promotions) */
@@ -5109,6 +5109,153 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  window.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#S-655-10060 [data-dnh]');if(!h)return;e.stopImmediatePropagation();e.preventDefault();const d=DNH[h.dataset.dnh];if(d)show(d.r,d.code)},true);
  window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dn]');if(!b||!T.contains(b))return;e.stopImmediatePropagation();e.preventDefault();if(b.dataset.dn==='qr'||b.dataset.dn==='bar'){const q=b.dataset.dn==='qr';$('dnQr').hidden=!q;$('dnBar').hidden=q;T.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));return}try{LA&&LA.destroy()}catch(x){}T.hidden=true;
   if(b.dataset.dn==='home'){try{specClose()}catch(x){}const h=document.querySelector('[data-a="tab:home"]');if(h)h.click()}},true);
+})();
+</script>
+<style>
+/* ---------- แลกคูปองเงินสด (Figma: M Card Revamp New Look & Feel / OK) ---------- */
+.csov{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;font-family:'IBM Plex Sans Thai',sans-serif;color:#252525;animation:fd .2s}
+.csov[hidden],.csov [hidden]{display:none!important}
+#csa{z-index:70}#csr{z-index:71}#css{z-index:74}
+.csov .csbg{position:absolute;left:0;top:0;right:0;height:163px;background:linear-gradient(180deg,#ddecff,#fff);pointer-events:none}
+.csov .cstop{position:relative;flex:none;height:56px;margin-top:max(0px,var(--topcut,54px));display:flex;align-items:center;gap:8px;padding:0 16px}
+.csov .cstop button{width:32px;height:32px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer}
+.csov .cstop h3{margin:0;font-size:18px;font-weight:600;line-height:26px}
+.csov .cstop.r{justify-content:flex-end}
+.csov .cssc{position:relative;flex:1;overflow-y:auto;padding:8px 16px 24px}
+.csov .csbot{flex:none;background:#fff;padding:12px 16px 12px;display:flex;flex-direction:column;gap:12px}
+.csbtn{display:block;width:100%;height:50px;border-radius:99px;border:0;background:#bb0000;color:#fff;font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;cursor:pointer}
+.csbtn:disabled{background:#d9d9d9;color:#a2a2a2;cursor:default}
+.csbtn.ol{background:#fff;color:#252525;border:1px solid #d9d9d9}
+#csa .bal{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+#csa .bal img{width:40px;height:40px;object-fit:contain}
+#csa .bal b{font-size:16px;font-weight:700}#csa .bal small{font-size:14px;font-weight:400}#csa .bal p{margin:2px 0 0;font-size:14px;line-height:22px}
+#csa h4{margin:24px 0 2px;font-size:16px;font-weight:600;line-height:24px;display:flex;align-items:center;gap:8px}
+#csa .sub{margin:0 0 12px;font-size:14px;line-height:22px}
+#csa .tag{display:inline-block;background:#252525;color:#fff;font-size:12px;font-weight:600;line-height:20px;padding:0 10px;border-radius:99px}
+#csa .pair{display:flex;align-items:flex-start;gap:10px}
+#csa .pair>i{font-style:normal;font-size:20px;font-weight:600;line-height:64px}
+#csa .fld{flex:1;min-width:0}
+#csa .box{display:flex;align-items:center;height:64px;border:1px solid #d9d9d9;border-radius:12px;padding:0 16px;background:#fff;cursor:text}
+#csa .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:700 20px/28px 'IBM Plex Sans Thai',sans-serif;color:#252525;padding:0}
+#csa .box input::placeholder{color:#a2a2a2;font-weight:700}
+#csa .box span{flex:none;font-size:14px;color:#767676}
+#csa .box.on{border-color:#252525}#csa .box.err{border-color:#bb0000}
+#csa .em{min-height:18px;margin-top:4px;font-size:12px;line-height:18px;color:#bb0000}
+#csa .pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+#csa .pills::-webkit-scrollbar{display:none}
+#csa .pills button{flex:none;min-width:70px;height:48px;padding:0 20px;border-radius:99px;border:1px solid #e3e3e3;background:#fff;font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#252525;cursor:pointer}
+#csa .pills button.on{border:2px solid #252525;font-weight:600}
+#csa .note{margin:16px 0 0;background:#fff8e6;border-radius:12px;padding:12px 16px 12px 32px;font-size:14px;line-height:22px}
+#csa .note li{margin:0}
+#csa hr{border:0;border-top:1px solid #e3e3e3;margin:24px 0 0}
+#csa .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-top:16px}
+#csa .logos div{text-align:center;font-size:14px;line-height:20px}
+#csa .logos img{display:block;width:48px;height:48px;border-radius:50%;margin:0 auto 8px;border:1px solid #e3e3e3;object-fit:cover}
+#csa .terms{display:block;margin:24px auto 0;border:0;background:none;font:500 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#252525;text-decoration:underline;cursor:pointer}
+#csr .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+#csr .card h4{margin:0;text-align:center;font-size:16px;font-weight:600;line-height:24px}
+#csr .card p{margin:2px 0 12px;text-align:center;font-size:14px;line-height:22px;color:#767676}
+#csr .kv{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;line-height:22px}#csr .kv b{font-weight:600}
+#css .hero{position:relative;height:110px}#css .lot{position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);pointer-events:none}#css .lot img{width:100%;height:100%;display:block}
+#css h2{margin:6px 0 16px;text-align:center;font-size:20px;font-weight:700;line-height:30px}
+#css .cd{display:flex;align-items:center;justify-content:center;gap:6px}
+#css .cd div{width:64px;height:64px;border-radius:8px;background:#f7f7f7;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#css .cd b{font-size:18px;font-weight:700;line-height:26px}#css .cd small{font-size:12px;line-height:18px}#css .cd>i{font-style:normal;font-weight:700}
+#css .exp{margin:16px 0 12px;text-align:center;font-size:14px;line-height:22px}
+#css .qr{width:110px;height:110px;display:block;margin:0 auto}
+#css .csbar{display:block;margin:12px auto 0}
+#css .keep{margin:12px 0 16px;text-align:center;font-size:14px;line-height:22px}
+#css .row{display:flex;align-items:center;gap:12px;background:#f7f7f7;border-radius:12px;padding:12px 16px;margin-top:8px;font-size:14px;line-height:22px}
+#css .row .cp{margin-left:auto;width:32px;height:32px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+#css .row .thumb{width:52px;height:32px;border-radius:4px;background:#d9d9d9;flex:none}
+#css .row b{display:block;font-size:12px;font-weight:600;line-height:18px}#css .row small{display:block;font-size:12px;line-height:18px;color:#a2a2a2}
+#cstm{position:absolute;inset:0;z-index:72;background:rgba(37,37,37,.8);display:flex;align-items:flex-end;animation:fd .15s}
+#cstm .sh{width:100%;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 40px;font-family:'IBM Plex Sans Thai',sans-serif}
+#cstm .gr{width:30px;height:6px;border-radius:9px;background:#d9d9d9;margin:0 auto 24px}
+#cstm h4{margin:0 0 12px;text-align:center;font-size:16px;font-weight:600}
+#cstm ol{margin:0 0 24px;padding-left:20px;font-size:14px;line-height:22px}
+</style>
+<div id="csa" class="csov" hidden><div class="csbg"></div>
+<div class="cstop"><button data-cs="aback" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4m6-6-6 6 6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3>แลกคูปองเงินสด</h3></div>
+<div class="cssc">
+ <div class="bal"><img src="h/mp_coin.png" alt=""><div><b id="csBal">0</b> <small>M Point</small><p>คิดเป็นเงิน ~ <span id="csBalB">0</span> บาท</p></div></div>
+ <h4>จำนวนที่ต้องการแลก</h4><p class="sub">ระบบจะคำนวณให้อัตโนมัติ 80 M Point = 10 บาท</p>
+ <div class="pair"><div class="fld"><label class="box" id="csPb"><input id="csP" inputmode="numeric" enterkeyhint="done" placeholder="800" aria-label="จำนวน M Point"><span>M Point</span></label><div class="em" id="csPe"></div></div><i>=</i>
+  <div class="fld"><label class="box" id="csBb"><input id="csB" inputmode="decimal" enterkeyhint="done" placeholder="100" aria-label="จำนวนบาท"><span>บาท</span></label><div class="em" id="csBe"></div></div></div>
+ <h4 style="margin-top:12px">จำนวน M Point <span class="tag">แนะนำ</span></h4>
+ <div class="pills" id="csPills"></div>
+ <ul class="note"><li>รับส่วนลดเพิ่ม 12.5% จากยอดคะแนนที่ใช้แลก</li><li>จำกัดการแลกขั้นต่ำ 80 M Point สูงสุด 50,000 M Point ต่อการแลก 1 ครั้ง</li></ul>
+ <hr><h4>คูปองใช้ได้ ทุกแผนกในห้างฯเครือเดอะมอลล์กรุ๊ป</h4>
+ <div class="logos" id="csLogos"></div>
+ <button class="terms" data-cs="terms">เงื่อนไขการแลก</button>
+</div>
+<div class="csbot" id="csBot" hidden><button class="csbtn" id="csGo" data-cs="go">แลกคะแนน</button></div></div>
+
+<div id="csr" class="csov" hidden><div class="csbg"></div>
+<div class="cstop"><button data-cs="rback" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4m6-6-6 6 6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3>ตรวจสอบข้อมูล</h3></div>
+<div class="cssc"><div class="card"><h4>ตรวจสอบข้อมูล</h4><p>หากยืนยันแล้ว จะไม่สามารถเปลี่ยนแปลงได้</p>
+ <div class="kv"><span>จำนวน M Point ที่แลก</span><b id="csRp"></b></div><div class="kv"><span>คูปองเงินสด</span><b id="csRb"></b></div><div class="kv"><span>M Point คงเหลือ</span><b id="csRl"></b></div></div></div>
+<div class="csbot"><button class="csbtn ol" data-cs="rback">แก้ไข</button><button class="csbtn" data-cs="confirm">ยืนยันการแลก</button></div></div>
+
+<div id="css" class="csov" hidden>
+<div class="cstop r"><button data-cs="sclose" aria-label="ปิด"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#252525" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="cssc"><div class="hero"><div class="lot" id="csLot"></div></div><h2>แลกคูปองสำเร็จ</h2>
+ <div class="cd"><div><b id="csD">0</b><small>วัน</small></div><i>:</i><div><b id="csH">0</b><small>ชั่วโมง</small></div><i>:</i><div><b id="csM">0</b><small>นาที</small></div><i>:</i><div><b id="csS">0</b><small>วินาที</small></div></div>
+ <p class="exp">กรุณาใช้คูปองภายใน<br><span id="csExp"></span></p>
+ <img class="qr" src="s/rd_qr.png" alt="QR Code"><div id="csBar"></div>
+ <p class="keep">หากคุณยังไม่ใช้คูปองตอนนี้<br>คูปองของคุณจะถูกเก็บอยู่ใน <b>“คูปองของฉัน”</b></p>
+ <div class="row"><span>Code : <b style="display:inline;font-size:14px" id="csCode"></b></span><button class="cp" data-cs="copy" aria-label="คัดลอก"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="3" stroke="#252525" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="#252525" stroke-width="1.6"/></svg></button></div>
+ <div class="row"><span class="thumb"></span><div><b>M Card</b><small>7102 XXXX XXXX 0027</small></div></div>
+</div></div>
+<script>
+(function(){const ph=document.getElementById('phone');const A=document.getElementById('csa'),R=document.getElementById('csr'),S=document.getElementById('css');if(!A||!R||!S)return;
+ [A,R,S].forEach(e=>{if(ph&&e.parentElement!==ph)ph.appendChild(e)});
+ const $=id=>document.getElementById(id);const toast=m=>window.toast&&window.toast(m);
+ const MIN=80,MAXC=50000,RATE=0.125;
+ const fi=n=>Math.round(n).toLocaleString('en-US');const fb=n=>{const r=Math.round(n*100)/100;return r%1?r.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):r.toLocaleString('en-US')};
+ const bal=()=>Math.max(0,Math.floor((window.MP&&MP.v)||0));const maxP=()=>Math.min(bal(),MAXC);
+ let pts=0,last='p';
+ const LOG=[['กูร์เมต์ มาร์เก็ต',1],['บิวตี้ฮอลล์',2],['พาวเวอร์มอลล์',3],['สปอร์ตมอลล์',4],['The Living',5],['BeTrends',6],['วูเมนแฟชั่น',7],['เมนแฟชั่น',8],['Watch Galleria',9],['Kid’s Planet',10]];
+ $('csLogos').innerHTML=LOG.map(([n,i])=>'<div><img src="s/cl_'+i+'.png" alt=""><span></span></div>').join('');[...$('csLogos').children].forEach((d,i)=>d.querySelector('span').textContent=LOG[i][0]);
+ const PILLS=[100,200,400,800,1000,2000,5000];
+ $('csPills').innerHTML=PILLS.map(v=>'<button data-cs="pill" data-v="'+v+'">'+fi(v)+'</button>').join('');
+ const parse=s=>{const v=parseFloat(String(s).replace(/,/g,''));return isFinite(v)?v:0};
+ function errs(p){if(!p)return null;if(p<MIN)return['ขั้นต่ำ '+fi(MIN)+' M Point','ขั้นต่ำ '+fb(MIN*RATE)+' บาท'];const mx=maxP();if(p>mx)return['แลกได้สูงสุด '+fi(mx)+' M Point','สูงสุด '+fb(mx*RATE)+' บาท'];return null}
+ function paint(){const e=pts?errs(pts):null;$('csPb').classList.toggle('err',!!e);$('csBb').classList.toggle('err',!!e);$('csPe').textContent=e?e[0]:'';$('csBe').textContent=e?e[1]:'';
+  $('csPills').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===pts));
+  $('csBot').hidden=!pts;$('csGo').disabled=!!e||!pts}
+ function fromP(raw,fmt){pts=Math.floor(parse(raw));last='p';const P=$('csP'),B=$('csB');if(fmt)P.value=pts?fi(pts):'';B.value=pts?fb(pts*RATE):'';paint()}
+ function fromB(raw){const b=parse(raw);last='b';pts=b?Math.ceil(Math.round(b/RATE*100)/100):0;$('csP').value=pts?fi(pts):'';paint()}
+ function clamp(){if(!$('csP').value&&!$('csB').value){pts=0;paint();return}let p=pts;const mx=maxP();if(mx<MIN){p=0}else{if(p<MIN)p=MIN;if(p>mx)p=mx}pts=p;$('csP').value=p?fi(p):'';$('csB').value=p?fb(p*RATE):'';paint()}
+ $('csP').addEventListener('input',e=>{const v=e.target.value.replace(/[^\d]/g,'');const n=v?parseInt(v,10):0;e.target.value=n?fi(n):'';fromP(n,false)});
+ $('csB').addEventListener('input',e=>{let v=e.target.value.replace(/[^\d.]/g,'');const k=v.indexOf('.');if(k>=0)v=v.slice(0,k+1)+v.slice(k+1).replace(/\./g,'').slice(0,2);const [a,c]=v.split('.');e.target.value=(a?parseInt(a,10).toLocaleString('en-US'):(c!=null?'0':''))+(c!=null?'.'+c:'');fromB(v)});
+ ['csP','csB'].forEach(id=>{const el=$(id);el.addEventListener('focus',()=>{$(id+'b').classList.add('on')});el.addEventListener('blur',()=>{$(id+'b').classList.remove('on');setTimeout(()=>{if(document.activeElement!==$('csP')&&document.activeElement!==$('csB'))clamp()},0)});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}})});
+ const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+ function open(){pts=0;$('csP').value='';$('csB').value='';$('csBal').textContent=fi(bal());$('csBalB').textContent=fb(bal()*RATE);paint();A.querySelector('.cssc').scrollTop=0;A.hidden=false}
+ function review(){const e=errs(pts);if(!pts||e)return;$('csRp').textContent=fi(pts)+' M Point';$('csRb').textContent=fb(pts*RATE)+' บาท';$('csRl').textContent=fi(bal())+' M Point';R.hidden=false}
+ function bars(code){let x=0,h='';const r=n=>{let v=0;for(const ch of code)v=(v*31+ch.charCodeAt(0)+n)%9973;return v};for(let i=0;x<236;i++){const w=1+(r(i)%3),g=1+(r(i+7)%3);h+='<rect x="'+x+'" y="0" width="'+w+'" height="64" fill="#000"/>';x+=w+g}return '<svg class="csbar" width="240" height="64" viewBox="0 0 240 64">'+h+'</svg>'}
+ let LA=null,TK=null;const REC={};let seq=0;
+ function lot(){const box=$('csLot');try{LA&&LA.destroy()}catch(x){}LA=null;box.innerHTML='';if(window.lottie){LA=lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,path:'s/lt_coupon.json'})}else box.innerHTML='<img src="s/lt_coupon.webp?t='+Date.now()+'" alt="">'}
+ function tick(c){const ms=Math.max(0,c.exp-Date.now());const s=Math.floor(ms/1000);$('csD').textContent=Math.floor(s/86400);$('csH').textContent=Math.floor(s%86400/3600);$('csM').textContent=Math.floor(s%3600/60);$('csS').textContent=s%60}
+ function show(c){$('csExp').textContent='วันที่ '+c.expD.getDate()+' '+TM[c.expD.getMonth()]+' '+((c.expD.getFullYear()+543)%100)+' เวลา 24:00 น.';$('csCode').textContent=c.code;$('csBar').innerHTML=bars(c.code);
+  clearInterval(TK);tick(c);TK=setInterval(()=>tick(c),1000);S._c=c;S.querySelector('.cssc').scrollTop=0;S.hidden=false;lot()}
+ function thumb(b){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#bb0000"/><rect x="24" y="24" width="352" height="352" rx="24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-dasharray="12 10"/><text x="200" y="150" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="40" font-weight="600" fill="#fff">คูปองเงินสด</text><text x="200" y="250" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="88" font-weight="700" fill="#fff">'+b+'</text><text x="200" y="310" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="36" fill="#fff">บาท</text></svg>';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+ function confirmGo(){const p=pts,b=p*RATE;window.openMPin(()=>{try{if(window.MP){MP.lock=true;MP.set(MP.v-p)}}catch(x){}
+   const d=new Date();d.setDate(d.getDate()+30);d.setHours(23,59,59,999);const c={id:'cash'+(++seq),p,b,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:d.getTime(),expD:d};REC[c.id]=c;
+   try{const keep=window._rcp;window._rcp={id:c.id,brand:'The Mall Group',t:'คูปองเงินสด '+fb(b)+' บาท',short:'คูปองเงินสด '+fb(b)+' บาท',src:thumb(fb(b))};window.addRedeemed&&addRedeemed(window._rcp.t);window._rcp=keep;const g=document.querySelector('#S-655-10039 [data-rdm="'+c.id+'"]');if(g)g.dataset.cash=c.id}catch(x){}
+   R.hidden=true;A.hidden=true;show(c)})}
+ window.__cashOpen=card=>{const c=REC[card.dataset.cash];if(!c)return false;show(c);return true};
+ function terms(){const m=document.createElement('div');m.id='cstm';m.innerHTML='<div class="sh"><div class="gr"></div><h4>เงื่อนไขการแลก</h4><ol><li>อัตราแลก 80 M Point = คูปองเงินสด 10 บาท (รับส่วนลดเพิ่ม 12.5% จากยอดคะแนนที่ใช้แลก)</li><li>แลกขั้นต่ำ 80 M Point สูงสุด 50,000 M Point ต่อการแลก 1 ครั้ง</li><li>ใช้ได้ทุกแผนกในห้างฯ เครือเดอะมอลล์กรุ๊ป</li><li>เมื่อยืนยันการแลกแล้ว ไม่สามารถยกเลิกหรือเปลี่ยนแปลงได้</li></ol><button class="csbtn">เข้าใจแล้ว</button></div>';
+  m.addEventListener('click',e=>{e.stopPropagation();if(e.target===m||e.target.closest('.csbtn'))m.remove()});(ph||document.body).appendChild(m)}
+ window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="toast:แลกเงินสด"]');if(t){e.stopImmediatePropagation();e.preventDefault();open();return}
+  const b=e.target.closest&&e.target.closest('[data-cs]');if(!b||!(A.contains(b)||R.contains(b)||S.contains(b)))return;e.stopImmediatePropagation();e.preventDefault();const a=b.dataset.cs;
+  if(a==='aback'){A.hidden=true}else if(a==='pill'){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();fromP(+b.dataset.v,true)}
+  else if(a==='go'){clamp();review()}else if(a==='rback'){R.hidden=true}else if(a==='confirm'){confirmGo()}else if(a==='terms'){terms()}
+  else if(a==='copy'){try{navigator.clipboard&&navigator.clipboard.writeText(S._c.code)}catch(x){}toast('คัดลอก Code แล้ว')}
+  else if(a==='sclose'){S.hidden=true;clearInterval(TK);try{LA&&LA.destroy()}catch(x){}}},true);
+ window.__cashOpenPage=open;
+ /* every 'แลกส่วนลด / แลกส่วนลดเงินสด' menu opens this flow too */
+ document.querySelectorAll('.t').forEach(t=>{const s=t.textContent.replace(/\s+/g,'');if(s!=='แลกส่วนลดเงินสด'&&s!=='แลกส่วนลด')return;const W=e=>parseFloat(e&&e.style&&e.style.width)||0;let tile=t;while(tile.parentElement&&W(tile.parentElement)>0&&W(tile.parentElement)<=120&&!tile.dataset.a)tile=tile.parentElement;const own=t.closest('[data-a]');if(own&&W(own)<=200)tile=own;if(tile){tile.dataset.a='toast:แลกเงินสด';tile.style.cursor='pointer'}});
 })();
 </script>
 </body>
