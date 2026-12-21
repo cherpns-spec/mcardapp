@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797842858';
+ window.BUILD='1797843108';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3350,7 +3350,7 @@ function drawAmt0(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  const box=q(id,'pills');let x=0;box.querySelectorAll(':scope>.a').forEach(e=>e.remove());const sp=box.querySelector('i.sp');
  p.pills.forEach(v=>{const w=String(f(v)).length>3?86:74;const d=document.createElement('div');d.className='a ptpill'+(v===a?' on':'')+(v>PTBAL||v>left(cur.k)?' off':'');d.dataset.a='ptx:pill';d.dataset.v=v;d.style.cssText='left:'+x+'px;top:0;width:'+w+'px;height:50px';d.textContent=f(v);box.appendChild(d);x+=w+8});
  if(sp)sp.style.left=(x+8)+'px';
- const r=q(id,'rate');r.innerHTML='<ul style="margin:0;padding-left:20px"><li>อัตราแลกเปลี่ยน '+f(p.m)+' M Point = '+f(p.p)+' '+p.u+'</li>'+(p.mx?'<li>'+p.mx+'</li>':'')+'</ul>';
+ const r=q(id,'rate');if(isFull())fullUI();else r.innerHTML='<ul style="margin:0;padding-left:20px"><li>อัตราแลกเปลี่ยน '+f(p.m)+' M Point = '+f(p.p)+' '+p.u+'</li>'+(p.mx?'<li>'+p.mx+'</li>':'')+'</ul>';
  setT(q(id,'rt'),'คะแนนที่ได้รับ');setT(q(id,'rn'),f(Math.floor(a/p.m)*p.p));setT(q(id,'ru'),p.u.replace(/^คะแนน\s*/,''));{const rn=q(id,'rn'),ru=q(id,'ru');rn.style.left=(ru.offsetLeft-8-rn.offsetWidth)+'px'}
  const e=errOf(a),wn=q(id,'warn');wn.textContent=e;wn.hidden=!e;
  qa(id,'sh').forEach(s=>s.style.transform=e?'translateY(28px)':'');
@@ -3379,7 +3379,7 @@ function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(i
  const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input readonly tabindex="-1" inputmode="none" aria-label="จำนวน M Point" style="pointer-events:none;caret-color:transparent;-webkit-user-select:none;user-select:none">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>cur.note=ev.target.value)}
  n.querySelector('input').value=cur.note;cur.amt=Math.min(p.m,PTBAL)>=p.m?p.m:0;if(isFull())cur.amt=0;drawAmt()}
-function isFull(){const p=PX[cur.k];return cur.k==='pointx'&&left(cur.k)<(p.tiers?p.pills[0]:p.m)}
+function isFull(){const p=PX[cur.k];return left(cur.k)<(p.tiers?p.pills[0]:p.m)}
 function acc(){if(PX[cur.k].acc==='rop')return ['หมายเลขสมาชิก ROP',cur.ropid];return PX[cur.k].acc==='aa'?['AirAsia Member ID',cur.aaid]:['หมายเลขบัตรประชาชน','1 ••••• •••••• 82 0']}
 function fillSlip(id){const p=PX[cur.k],r=Math.floor(cur.amt/p.m)*p.p,[l,v]=acc();logo(id);setT(q(id,'accl'),l);setT(q(id,'accv'),v);setT(q(id,'vm'),f(cur.amt)+' M Point');setT(q(id,'vpl'),'จำนวน '+p.u+' ที่ได้รับ');setT(q(id,'vp'),f(r)+' '+p.u);noteRow(id)}
 function noteRow(id){const sc=sec(id);sc.querySelectorAll('.ptnote').forEach(e=>e.remove());(sc._grown||[]).forEach(([e,h])=>e.style.height=h);(sc._shift||[]).forEach(([e,t])=>e.style.top=t);sc._grown=[];sc._shift=[];
@@ -3419,7 +3419,7 @@ function celebrate(id){const b=q(id,'banner');b.classList.remove('show');
  setTimeout(()=>b.classList.add('show'),2400)}
 window.__ptCelebrate=celebrate;window.__upBal=upBal;
 window.ptx=(a,t)=>{const p=PX[cur.k];let DEST='';if(a.startsWith('goin:')){DEST='in';a='go:'+a.slice(5)}else if(a.startsWith('goout:')){DEST='out';a='go:'+a.slice(6)}
- if(DEST!=='in'&&a.startsWith('go:')&&(()=>{const k=a.slice(3),q=PX[k],lf=left(k),min=q.tiers?q.pills[0]:q.m;if(lf>=min||k==='pointx')return false;
+ if(DEST!=='in'&&a.startsWith('go:')&&(()=>{const k=a.slice(3),q=PX[k],lf=left(k),min=q.tiers?q.pills[0]:q.m;if(true)return false;
    const d=new Date(),nm=new Date(d.getFullYear(),d.getMonth()+1,1),M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
    const nx=' โอนได้อีกครั้งตั้งแต่ 1 '+M[nm.getMonth()]+' '+(nm.getFullYear()+543);document.getElementById('ptFullB').textContent=(lf>0?'เดือนนี้คุณโอนไป '+q.n+' ได้อีก '+f(lf)+' M Point ซึ่งน้อยกว่าขั้นต่ำต่อครั้ง ('+f(min)+' M Point)':'คุณโอนคะแนนไป '+q.n+' ครบ '+f(q.max)+' M Point ของเดือนนี้แล้ว')+nx;
    document.getElementById('ptFull').hidden=false;return true})())return;
