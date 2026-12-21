@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797845048';
+ window.BUILD='1797845093';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5154,7 +5154,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #csa .pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 #csa .pills::-webkit-scrollbar{display:none}
 #csa .pills button{flex:none;min-width:70px;height:48px;padding:0 20px;border-radius:99px;border:1px solid #e3e3e3;background:#fff;font:400 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#252525;cursor:pointer}
-#csa .pills button.on{border:2px solid #252525;font-weight:600}
+#csa .pills button.on{border:2px solid #252525;font-weight:600}#csa .pills button:disabled{background:#f5f5f5;border-color:#f0f0f0;color:#c4c4c4;cursor:default}
 #csa .note{margin:16px 0 0;background:#fffbeb;border-radius:8px;padding:8px 16px 8px 36px;font-size:14px;font-weight:400;line-height:22px;color:#252525}
 #csa .note li{margin:0;color:#252525!important;font-size:14px!important;line-height:22px!important}
 #csa hr{border:0;border-top:1px solid #e3e3e3;margin:24px 0 0}
@@ -5235,7 +5235,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  const parse=s=>{const v=parseFloat(String(s).replace(/,/g,''));return isFinite(v)?v:0};
  function errs(p){if(!p)return null;if(p<MIN)return['ขั้นต่ำ '+fi(MIN)+' M Point','ขั้นต่ำ '+fb(MIN*RATE)+' บาท'];const mx=maxP();if(p>mx)return['แลกได้สูงสุด '+fi(mx)+' M Point','สูงสุด '+fb(mx*RATE)+' บาท'];return null}
  function paint(){const e=pts?errs(pts):null;$('csPb').classList.toggle('err',!!e);$('csBb').classList.toggle('err',!!e);$('csPe').textContent=e?e[0]:'';$('csBe').textContent=e?e[1]:'';
-  $('csPills').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===pts));
+  $('csPills').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.v===pts);b.disabled=+b.dataset.v>maxP()});
   $('csBot').hidden=!pts;$('csIn').hidden=!pts;$('csGo').disabled=$('csGo2').disabled=!!e||!pts;stick()}
  /* sticky button like coupon detail: hide on scroll down, show on scroll up, in-flow copy at the end */
  const sc=A.querySelector('.cssc'),fb0=$('csBot');let lastY=0,acc=0,shown=true,tk=false;
