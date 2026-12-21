@@ -3013,7 +3013,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797497043';
+ window.BUILD='1797833156';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3541,7 +3541,7 @@ function drawAmt(){const id='mamt',a=st.amt,B=window.PTBAL;const inp=q(id,'amt')
  qa(id,'sh').forEach(s=>s.style.transform=e?'translateY(24px)':'');sec(id).classList.toggle('mbdis',!a||!!e);sec(id).querySelectorAll('[data-a="mb:dec"]').forEach(x=>x.classList.toggle('stdis',a<=PMIN));sec(id).querySelectorAll('[data-a="mb:inc"]').forEach(x=>x.classList.toggle('stdis',a+100>Math.min(PMAX,B)))}
 function openAmt(fromSheet){const id='mamt';(fromSheet&&sec('msrch')&&!sec('msrch').hidden?specReplace:specPush)(id);const m=st.to;
  setT(q(id,'mbal'),f(window.PTBAL));setT(q(id,'aini'),ini(m.n));q(id,'anm').textContent=m.n;q(id,'acard').textContent=m.c;
- const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input inputmode="numeric" placeholder="100" aria-label="จำนวน M Point">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;st.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
+ const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input readonly tabindex="-1" inputmode="none" placeholder="100" aria-label="จำนวน M Point" style="pointer-events:none;caret-color:transparent;-webkit-user-select:none;user-select:none">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;st.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>st.note=ev.target.value)}
  st.amt=window.PTBAL>=PMIN?PMIN:0;st.note='';n.querySelector('input').value='';drawAmt()}
 /* ---------- review / success ---------- */
