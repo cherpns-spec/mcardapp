@@ -3014,7 +3014,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797836404';
+ window.BUILD='1797836671';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4834,14 +4834,14 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   tab('qr');resetSl();clearInterval(tmr);if(!c.used)tmr=setInterval(tick,1000);P.querySelector('.rxsc').scrollTop=0;playLot(!!c.used)}
  function show(c){cur=c;render();P.hidden=false}
  window.__rdxShow=o=>{const r=window._rcp||{};const id=r.id!=null?String(r.id):'x';const br=(r.br||'').split(',')[0].trim()||'เดอะมอลล์ไลฟ์สโตร์ บางกะปิ';
-  const c={id,title:o.title,cost:o.cost,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:validTo(r),branch:br.replace(/^สาขา/,''),used:false};REC[id]=c;show(c)};
+  const c={id,title:o.title,cost:o.cost,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:o.exp||validTo(r),branch:o.branch||br.replace(/^สาขา/,''),used:false,src:o.src,brand:o.brand};REC[id]=c;show(c)};
  window.__rdxCard=(card,i)=>{const r=(window.RCP||[])[i];if(!r)return false;const id='rdy'+i;card.removeAttribute('data-a');card.dataset.rdm=id;
   if(!REC[id]){const br=(r.br||'').split(',')[0].trim()||'เดอะมอลล์ไลฟ์สโตร์ บางกะปิ';REC[id]={id,rid:String(r.id),title:r.t,cost:r.cost||((window.RCP||[]).find(x=>x.brand===r.brand&&x.cost>0)||{cost:1}).cost,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:validTo(r),branch:br.replace(/^สาขา/,''),used:false}}
   show(REC[id]);return true};
  window.__rdxOpen=card=>{const c=REC[card.dataset.rdm];if(!c)return false;show(c);return true};
  function close(){clearInterval(tmr);P.hidden=true}
  function markUsed(){cur.used=true;cur.usedAt=new Date();const old=[...document.querySelectorAll('#S-655-10039 [data-rdm="'+cur.id+'"]')];old.slice(0,1).forEach(c=>c.remove());try{window.__mcLayout&&__mcLayout()}catch(x){}toHistory(cur);render()}
- let hn=0;window.__rdxToHistory=c=>toHistory(c);function toHistory(c){const H=document.getElementById('S-655-10060');if(!H)return;const first=H.querySelector('[data-a="coupon"],[data-a="rcard"],[data-rdh]');if(!first)return;const grid=first.parentElement;const r=(window.RCP||[]).find(x=>String(x.id)===(c.rid||c.id))||{};
+ let hn=0;window.__rdxToHistory=c=>toHistory(c);function toHistory(c){const H=document.getElementById('S-655-10060');if(!H)return;const first=H.querySelector('[data-a="coupon"],[data-a="rcard"],[data-rdh]');if(!first)return;const grid=first.parentElement;const r=(window.RCP||[]).find(x=>String(x.id)===(c.rid||c.id))||{src:c.src,brand:c.brand,short:c.title};
   const n=first.cloneNode(true);n.removeAttribute('data-a');n.dataset.rdh=c.id+'#'+(++hn);REC[n.dataset.rdh]=c;n.style.cursor='pointer';const im=n.querySelector('img');if(im&&r.src){im.src=r.src;im.style.objectFit='cover'}const ts=n.querySelectorAll('.t');if(ts[0])ts[0].textContent=r.brand||'';if(ts[1])ts[1].textContent=r.short||r.t||c.title;
   grid.insertBefore(n,grid.firstChild);const cs=[...grid.children].filter(x=>x.matches('[data-a="coupon"],[data-a="rcard"],[data-rdh]'));cs.forEach((x,i)=>{x.style.left=(i%2?200.5:16)+'px';x.style.top=(Math.floor(i/2)*256.5)+'px'});const h=Math.ceil(cs.length/2)*256.5-8;grid.style.height=h+'px';const root=grid.parentElement;root.style.height=(80+h+32)+'px';const xcv=H.querySelector('.xcv');if(xcv){xcv.style.height=Math.max(852,110+80+h+32+34)+'px';if(xcv.firstElementChild!==root)xcv.firstElementChild.style.height=xcv.style.height}}
  window.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#S-655-10060 [data-rdh]');if(!h)return;e.stopImmediatePropagation();e.preventDefault();const c=REC[h.dataset.rdh];if(c)show(c)},true);
@@ -5253,9 +5253,11 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   clearInterval(TK);tick(c);TK=setInterval(()=>tick(c),1000);S._c=c;S.querySelector('.cssc').scrollTop=0;S.hidden=false;lot()}
  function thumb(b){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#bb0000"/><rect x="24" y="24" width="352" height="352" rx="24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-dasharray="12 10"/><text x="200" y="150" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="40" font-weight="600" fill="#fff">คูปองเงินสด</text><text x="200" y="250" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="88" font-weight="700" fill="#fff">'+b+'</text><text x="200" y="310" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="36" fill="#fff">บาท</text></svg>';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
  function confirmGo(){const p=pts,b=p*RATE;window.openMPin(()=>{try{if(window.MP){MP.lock=true;MP.set(MP.v-p)}}catch(x){}
-   const d=new Date();d.setDate(d.getDate()+30);d.setHours(23,59,59,999);const c={id:'cash'+(++seq),p,b,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:d.getTime(),expD:d};REC[c.id]=c;
-   try{const keep=window._rcp;window._rcp={id:c.id,brand:'The Mall Group',t:'คูปองเงินสด '+fb(b)+' บาท',short:'คูปองเงินสด '+fb(b)+' บาท',src:thumb(fb(b))};window.addRedeemed&&addRedeemed(window._rcp.t);window._rcp=keep;const g=document.querySelector('#S-655-10039 [data-rdm="'+c.id+'"]');if(g)g.dataset.cash=c.id}catch(x){}
-   R.hidden=true;A.hidden=true;show(c)})}
+   const d=new Date();d.setDate(d.getDate()+29);d.setHours(23,59,59,999);const c={id:'cash'+(++seq),p,b,code:'SCANME'+String(Math.floor(10000+Math.random()*89999)),exp:d.getTime(),expD:d};REC[c.id]=c;
+   const t='คูปองเงินสด '+fb(b)+' บาท',src=thumb(fb(b));const keep=window._rcp;window._rcp={id:c.id,brand:'The Mall Group',t,short:t,src,cost:p};
+   try{window.addRedeemed&&addRedeemed(t)}catch(x){}
+   R.hidden=true;A.hidden=true;
+   if(window.__rdxShow)__rdxShow({title:t,cost:p,exp:c.exp,src,brand:'The Mall Group',branch:'ทุกแผนกในห้างฯ เครือเดอะมอลล์กรุ๊ป'});else show(c);window._rcp=keep})}
  window.__cashOpen=card=>{const c=REC[card.dataset.cash];if(!c)return false;show(c);return true};
  function terms(){const m=document.createElement('div');m.id='cstm';m.innerHTML='<div class="sh"><div class="gr"></div><h4>เงื่อนไขการแลก</h4><ol><li>อัตราแลก 80 M Point = คูปองเงินสด 10 บาท (รับส่วนลดเพิ่ม 12.5% จากยอดคะแนนที่ใช้แลก)</li><li>แลกขั้นต่ำ 80 M Point สูงสุด 50,000 M Point ต่อการแลก 1 ครั้ง</li><li>ใช้ได้ทุกแผนกในห้างฯ เครือเดอะมอลล์กรุ๊ป</li><li>เมื่อยืนยันการแลกแล้ว ไม่สามารถยกเลิกหรือเปลี่ยนแปลงได้</li></ol><button class="csbtn">เข้าใจแล้ว</button></div>';
   m.addEventListener('click',e=>{e.stopPropagation();if(e.target===m||e.target.closest('.csbtn'))m.remove()});(ph||document.body).appendChild(m)}
