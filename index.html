@@ -2673,7 +2673,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 .ptx [data-tk~=sh]{transition:transform .2s}
 .ptx .ptpill{border-radius:99px;border:1px solid #dbdbdb;background:#fff;display:flex;align-items:center;justify-content:center;font:500 14px/22px 'IBM Plex Sans Thai',sans-serif;color:#252525;cursor:pointer}
 .ptx .ptpill.on{border:2px solid #252525;font-weight:600}.ptx .ptpill.off{background:#f7f7f7;border-color:#f7f7f7;color:#a2a2a2}
-.ptx [data-tk~=banner]{opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s}.ptx [data-tk~=banner].show{opacity:1;transform:none}
+.ptx [data-tk~=banner]{opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s}.ptx [data-tk~=banner],.ptx [data-tk~=banner].show{display:none!important}
 .ptx [data-tk~=aabox].err,.ptx [data-tk~=ropidbox].err,.ptx [data-tk~=ropfnbox].err,.ptx [data-tk~=roplnbox].err{border:1px solid #bb0000!important}
 .ptx [data-tk~=ropid] input,.ptx [data-tk~=ropfn] input,.ptx [data-tk~=ropln] input{font-size:16px;height:24px}.ptx [data-tk~=ropid] input::placeholder,.ptx [data-tk~=ropfn] input::placeholder,.ptx [data-tk~=ropln] input::placeholder{color:#767676}
 </style>
@@ -3026,7 +3026,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797848501';
+ window.BUILD='1797848939';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3347,8 +3347,7 @@ function inOnlyUI(){const S=sec('ptin'),P=PX[cur.k],io=!!P.inOnly,ob=S.querySele
   bar.style.top=(parseFloat(o.bar)+d-72)+'px';root.style.height=(parseFloat(o.root)+d-72)+'px';xcv.style.height=(parseFloat(o.xcv)+d-72)+'px'}
  else{bar.style.top=(parseFloat(o.bar)-72)+'px';root.style.height=(parseFloat(o.root)-72)+'px';xcv.style.height=(parseFloat(o.xcv)-72)+'px'}}
 function errOf(a){const p=PX[cur.k],lf=left(cur.k);
- if(a>PTBAL){const ok=p.tiers?p.pills.filter(v=>v<=PTBAL&&v<=lf).pop()||0:Math.floor(Math.min(PTBAL,lf)/p.m)*p.m;return 'จำนวน M Point ไม่เพียงพอ โอนได้สูงสุด '+f(ok)+' M Point'}
- if(a>lf)return lf?'เกินจำนวนที่โอนได้ต่อเดือน เดือนนี้โอนได้อีก '+f(lf)+' M Point':'เดือนนี้โอนครบ '+f(p.max)+' M Point แล้ว';
+ if(a>PTBAL){const ok=p.tiers?p.pills.filter(v=>v<=PTBAL).pop()||0:Math.floor(PTBAL/p.m)*p.m;return 'จำนวน M Point ไม่เพียงพอ โอนได้สูงสุด '+f(ok)+' M Point'}
  if(p.tiers&&!p.pills.includes(a))return 'เลือกจำนวนตามอัตราที่กำหนด เช่น '+p.pills.slice(0,4).map(f).join(', ')+' M Point';
  if(a%p.m)return 'กรุณาระบุจำนวนทีละ '+f(p.m)+' M Point';return ''}
 function drawAmt(){try{drawAmt0()}finally{fullUI();try{amtCond()}catch(x){}}}
@@ -3364,7 +3363,7 @@ function fullUI(){const id='ptamt',S=sec(id),full=isFull(),p=PX[cur.k],r=q(id,'r
 function drawAmt0(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  const inp=q(id,'amt').querySelector('input');if(document.activeElement!==inp)inp.value=a?f(a):'';
  const box=q(id,'pills');let x=0;box.querySelectorAll(':scope>.a').forEach(e=>e.remove());const sp=box.querySelector('i.sp');
- p.pills.forEach(v=>{const w=String(f(v)).length>3?86:74;const d=document.createElement('div');d.className='a ptpill'+(v===a?' on':'')+(v>PTBAL||v>left(cur.k)?' off':'');d.dataset.a='ptx:pill';d.dataset.v=v;d.style.cssText='left:'+x+'px;top:0;width:'+w+'px;height:50px';d.textContent=f(v);box.appendChild(d);x+=w+8});
+ p.pills.forEach(v=>{const w=String(f(v)).length>3?86:74;const d=document.createElement('div');d.className='a ptpill'+(v===a?' on':'')+(v>PTBAL?' off':'');d.dataset.a='ptx:pill';d.dataset.v=v;d.style.cssText='left:'+x+'px;top:0;width:'+w+'px;height:50px';d.textContent=f(v);box.appendChild(d);x+=w+8});
  if(sp)sp.style.left=(x+8)+'px';
  const r=q(id,'rate');if(isFull())fullUI();else r.innerHTML='<ul style="margin:0;padding-left:20px"><li>อัตราแลกเปลี่ยน '+f(p.m)+' M Point = '+f(p.p)+' '+p.u+'</li>'+(p.mx?'<li>'+p.mx+'</li>':'')+'</ul>';
  setT(q(id,'rt'),'คะแนนที่ได้รับ');setT(q(id,'rn'),f(Math.floor(a/p.m)*p.p));setT(q(id,'ru'),p.u.replace(/^คะแนน\s*/,''));{const rn=q(id,'rn'),ru=q(id,'ru');rn.style.left=(ru.offsetLeft-8-rn.offsetWidth)+'px'}
@@ -3372,16 +3371,16 @@ function drawAmt0(){const id='ptamt',p=PX[cur.k],a=cur.amt;
  qa(id,'sh').forEach(s=>s.style.transform=e?'translateY(28px)':'');
  const rb=q(id,'rn').closest('[data-tk~=sh]');if(rb)rb.style.background=e?'#f2f2f2':'';
  if(!e&&a)q(id,'amtbox').style.borderColor='';
- {const cap=Math.min(PTBAL,left(cur.k)),dn=p.tiers?a<=p.pills[0]:a<=p.m,up=p.tiers?!p.pills.some(v=>v>a&&v<=cap):a+p.m>cap;sec(id).querySelectorAll('[data-a="ptx:dec"]').forEach(x=>x.classList.toggle('stdis',dn));sec(id).querySelectorAll('[data-a="ptx:inc"]').forEach(x=>x.classList.toggle('stdis',up))}
+ {const cap=PTBAL,dn=p.tiers?a<=p.pills[0]:a<=p.m,up=p.tiers?!p.pills.some(v=>v>a&&v<=cap):a+p.m>cap;sec(id).querySelectorAll('[data-a="ptx:dec"]').forEach(x=>x.classList.toggle('stdis',dn));sec(id).querySelectorAll('[data-a="ptx:inc"]').forEach(x=>x.classList.toggle('stdis',up))}
  {const on=false,c=q(id,'xcard');c.hidden=!on;q(id,'oldchev').hidden=on;q(id,'oldrcv').hidden=on;
  if(on){c.querySelector('[data-tk~=xsend]').textContent=f(a||0);c.querySelector('[data-tk~=xget]').textContent=q(id,'rn').textContent;c.querySelector('[data-tk~=xunit]').textContent=q(id,'ru').textContent;
   const lg=q(id,'plogo').querySelector('img');c.querySelector('[data-tk~=xlogo]').src=lg?lg.src:p.logo;c.querySelector('[data-tk~=xname]').textContent=p.n+' ที่ได้รับ';c.classList.toggle('dim',!a||!!e)}}
  {const dm=true,bx=q(id,'amtbox');let dr=bx.querySelector('.drow'),da=bx.querySelector('.darr');
  if(!dr){dr=document.createElement('div');dr.className='drow';dr.innerHTML='<img alt=""><span class="dl"></span><span class="dv"><b></b></span><small></small>';bx.appendChild(dr);da=document.createElement('div');da.className='darr';da.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v9.5m0 0-3.6-3.6M8 12.5l3.6-3.6" stroke="#252525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';bx.appendChild(da)}
- dr.hidden=da.hidden=!dm;let bu=bx.querySelector('.bunit');if(!bu){bu=document.createElement('div');bu.className='bunit';bu.textContent='M Point';bx.appendChild(bu)}bx.classList.toggle('bigst',dm);bx.style.height=dm?'156px':'60px';bx.style.overflow=dm?'hidden':'';bx.parentElement.style.height=dm?'156px':'60px';bx.parentElement.style.top=dm?'72px':'42px';
+ dr.hidden=da.hidden=!dm;let bu=bx.querySelector('.bunit');if(!bu){bu=document.createElement('div');bu.className='bunit';bu.textContent='M Point';bx.appendChild(bu)}bx.classList.toggle('bigst',dm);bx.style.height=dm?'156px':'60px';bx.style.overflow=dm?'hidden':'';bx.parentElement.style.height=dm?'156px':'60px';bx.parentElement.style.top='42px';
  if(dm){const lg=q(id,'plogo').querySelector('img');dr.querySelector('img').src=lg?lg.src:p.logo;dr.querySelector('b').textContent=q(id,'rn').textContent;dr.querySelector('small').textContent=q(id,'ru').textContent;dr.classList.toggle('dim',!a||!!e);q(id,'oldchev').hidden=true;q(id,'oldrcv').hidden=true}
- {const di=q(id,'dinfo');const dmx=true;di.hidden=!dmx;if(dmx){{const L=left(cur.k);di.querySelector('[data-tk~=dleft]').textContent=(L===Infinity?'ไม่จำกัด':f(Math.max(0,L))+' M Point')}}}
- qa(id,'sh').forEach(el=>{const t=parseFloat(el.style.top);el.dataset.d=!dm?0:(el.matches('[data-tk~=pills]')?126:(t>=500?-32:0))});q(id,'warn').dataset.d=dm?126:0;sec(id).dataset.dd=dm?32:0}
+ {const di=q(id,'dinfo');const dmx=false;di.hidden=!dmx;if(dmx){{const L=left(cur.k);di.querySelector('[data-tk~=dleft]').textContent=(L===Infinity?'ไม่จำกัด':f(Math.max(0,L))+' M Point')}}}
+ qa(id,'sh').forEach(el=>{const t=parseFloat(el.style.top);el.dataset.d=!dm?0:(el.matches('[data-tk~=pills]')?96:(t>=500?-62:0))});q(id,'warn').dataset.d=dm?96:0;sec(id).dataset.dd=dm?2:0}
  {const em=false,bx=q(id,'amtbox'),ti=q(id,'ofs').querySelector('.t');if(ti._o===undefined)ti._o=ti.textContent;
  if(!bx.querySelector('.ev')){bx.insertAdjacentHTML('beforeend','<div class="eadd eu" style="left:66px">M Point</div><div class="eadd earr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5m0 0L8.9 4.4M12.5 8l-3.6 3.6" stroke="#252525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="eadd ev"></div><div class="eadd eu eu2" style="left:190px"></div>')}
  bx.classList.toggle('ecard',em);ti.textContent=em?'จำนวนที่ต้องการโอน':ti._o;
@@ -3395,7 +3394,7 @@ function openAmt(){specPush('ptamt');const id='ptamt';const p=PX[cur.k];setT(q(i
  const el=q(id,'amt');if(!el.querySelector('input')){el.innerHTML='<input readonly tabindex="-1" inputmode="none" aria-label="จำนวน M Point" style="pointer-events:none;caret-color:transparent;-webkit-user-select:none;user-select:none">';el.querySelector('input').addEventListener('input',ev=>{const v=+ev.target.value.replace(/\D/g,'')||0;cur.amt=v;ev.target.value=v?f(v):'';drawAmt()})}
  const n=q(id,'note');if(!n.querySelector('input')){n.style.width='329px';n.innerHTML='<input maxlength="50" placeholder="เพิ่มบันทึก">';n.querySelector('input').addEventListener('input',ev=>cur.note=ev.target.value)}
  n.querySelector('input').value=cur.note;cur.amt=Math.min(p.m,PTBAL)>=p.m?p.m:0;if(isFull())cur.amt=0;drawAmt()}
-function isFull(){const p=PX[cur.k];return left(cur.k)<(p.tiers?p.pills[0]:p.m)}
+function isFull(){return false;const p=PX[cur.k];return left(cur.k)<(p.tiers?p.pills[0]:p.m)}
 function acc(){if(PX[cur.k].acc==='rop')return ['หมายเลขสมาชิก ROP',cur.ropid];return PX[cur.k].acc==='aa'?['AirAsia Member ID',cur.aaid]:['หมายเลขบัตรประชาชน','1 ••••• •••••• 82 0']}
 function fillSlip(id){const p=PX[cur.k],r=Math.floor(cur.amt/p.m)*p.p,[l,v]=acc();logo(id);setT(q(id,'accl'),l);setT(q(id,'accv'),v);setT(q(id,'vm'),f(cur.amt)+' M Point');setT(q(id,'vpl'),'จำนวน '+p.u+' ที่ได้รับ');setT(q(id,'vp'),f(r)+' '+p.u);noteRow(id)}
 function noteRow(id){const sc=sec(id);sc.querySelectorAll('.ptnote').forEach(e=>e.remove());(sc._grown||[]).forEach(([e,h])=>e.style.height=h);(sc._shift||[]).forEach(([e,t])=>e.style.top=t);sc._grown=[];sc._shift=[];
@@ -3421,7 +3420,7 @@ function doConfirm(){const o=PTBAL;USED[cur.k]=(USED[cur.k]||0)+cur.amt;upBal(o,
  pth.style.animation='ptdraw .35s ease-out 1.9s forwards';
  const xc=sec('ptok').querySelector('.xcv');xc.querySelectorAll('.ptcf').forEach(e=>e.remove());const CC=['#bb0000','#ffffff','#e8b54a','#f2d27c'];
  setTimeout(()=>{for(let i=0;i<16;i++){const d=document.createElement('i');d.className='ptcf';const c=CC[i%CC.length];d.style.left=(20+Math.random()*353)+'px';d.style.background=c;if(c==='#ffffff')d.style.boxShadow='0 0 0 1px #e3e3e3';d.style.setProperty('--d',(1.6+Math.random()*.9)+'s');d.style.setProperty('--w',(Math.random()*.6)+'s');d.style.setProperty('--x',((Math.random()-.5)*80)+'px');d.style.setProperty('--r',((Math.random()>.5?1:-1)*(300+Math.random()*300))+'deg');xc.appendChild(d)}setTimeout(()=>xc.querySelectorAll('.ptcf').forEach(e=>e.remove()),3400)},1850);
- setTimeout(()=>b.classList.add('show'),2400)}
+ setTimeout(()=>window.toast&&toast('รูปถูกบันทึกลงในอัลบัมเรียบร้อยแล้ว'),2400)}
 function celebrate(id){const b=q(id,'banner');b.classList.remove('show');
  const mk=q(id,'okmark');let pe=mk.parentElement;for(let i=0;i<2&&pe;i++){pe.style.overflow='visible';pe=pe.parentElement}
  if(!mk._svg){mk._svg=mk.innerHTML;mk.innerHTML='<div class="ptst"><div class="ptf"><img src="s/mcoin.png" alt=""></div><div class="ptf ptb">'+mk._svg+'</div></div>'}
@@ -3432,7 +3431,7 @@ function celebrate(id){const b=q(id,'banner');b.classList.remove('show');
  pth.style.animation='ptdraw .35s ease-out 1.9s forwards';
  const xc=sec(id).querySelector('.xcv');xc.querySelectorAll('.ptcf').forEach(e=>e.remove());const CC=['#bb0000','#ffffff','#e8b54a','#f2d27c'];
  setTimeout(()=>{for(let i=0;i<16;i++){const d=document.createElement('i');d.className='ptcf';const c=CC[i%CC.length];d.style.left=(20+Math.random()*353)+'px';d.style.background=c;if(c==='#ffffff')d.style.boxShadow='0 0 0 1px #e3e3e3';d.style.setProperty('--d',(1.6+Math.random()*.9)+'s');d.style.setProperty('--w',(Math.random()*.6)+'s');d.style.setProperty('--x',((Math.random()-.5)*80)+'px');d.style.setProperty('--r',((Math.random()>.5?1:-1)*(300+Math.random()*300))+'deg');xc.appendChild(d)}setTimeout(()=>xc.querySelectorAll('.ptcf').forEach(e=>e.remove()),3400)},1850);
- setTimeout(()=>b.classList.add('show'),2400)}
+ setTimeout(()=>window.toast&&toast('รูปถูกบันทึกลงในอัลบัมเรียบร้อยแล้ว'),2400)}
 window.__ptCelebrate=celebrate;window.__upBal=upBal;
 window.ptx=(a,t)=>{const p=PX[cur.k];let DEST='',VIA='';if(a.startsWith('goapp:')){DEST='in';VIA='app';a='go:'+a.slice(6)}else if(a.startsWith('goin:')){DEST='in';a='go:'+a.slice(5)}else if(a.startsWith('goout:')){DEST='out';a='go:'+a.slice(6)}
  if(DEST!=='in'&&a.startsWith('go:')&&(()=>{const k=a.slice(3),q=PX[k],lf=left(k),min=q.tiers?q.pills[0]:q.m;if(true)return false;
@@ -3448,8 +3447,8 @@ window.ptx=(a,t)=>{const p=PX[cur.k];let DEST='',VIA='';if(a.startsWith('goapp:'
  if(a==='next'){if(p.acc==='rop'){const miss=['ropid','ropfn','ropln'].filter(t=>!cur[t].trim());miss.forEach(t=>q('ptoutrop',t+'box').classList.add('err'));if(miss.length)return toast('กรุณากรอกข้อมูลให้ครบถ้วน');return openAmt()}if(p.acc==='aa'&&cur.aaid.length!==10){q('ptoutaa','aabox').classList.add('err');return toast('กรุณากรอก AirAsia Member ID 10 หลัก')}return openAmt()}
  if(a==='dec'){if(p.tiers){const lo=p.pills.filter(v=>v<cur.amt);cur.amt=lo.length?lo.pop():p.pills[0]}else cur.amt=Math.max(0,(Math.ceil(cur.amt/p.m)-1)*p.m);return drawAmt()}
  if(a==='inc'){if(p.tiers){const hi=p.pills.find(v=>v>cur.amt);cur.amt=hi||p.pills[p.pills.length-1]}else cur.amt=(Math.floor(cur.amt/p.m)+1)*p.m;return drawAmt()}
- if(a==='pill'){const v=+t.dataset.v;if(v>PTBAL||v>left(cur.k))return;cur.amt=v;return drawAmt()}
- if(a==='review'){if(!cur.amt||errOf(cur.amt)){q('ptamt','amtbox').style.borderColor='#bb0000';return toast('ระบุ M Point ให้ถูกต้อง')}specPush('ptrev');return fillSlip('ptrev')}
+ if(a==='pill'){const v=+t.dataset.v;if(v>PTBAL)return;cur.amt=v;return drawAmt()}
+ if(a==='review'){if(cur.amt&&cur.amt>left(cur.k)){const lf=left(cur.k),d=new Date(),nm=new Date(d.getFullYear(),d.getMonth()+1,1),M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],nx=' โอนได้อีกครั้งตั้งแต่ 1 '+M[nm.getMonth()]+' '+(nm.getFullYear()+543),min=p.tiers?p.pills[0]:p.m;const full=lf<min;document.getElementById('ptFullT').textContent=full?'เดือนนี้โอนครบแล้ว':'เกินจำนวนที่โอนได้ต่อเดือน';document.getElementById('ptFullB').textContent=full?'คุณโอนคะแนนไป '+p.n+' ครบ '+f(p.max)+' M Point ของเดือนนี้แล้ว'+nx:'เดือนนี้คุณโอนไป '+p.n+' ได้อีก '+f(lf)+' M Point กรุณาปรับจำนวน M Point ที่ต้องการโอน';document.getElementById('ptFull').hidden=false;return}if(!cur.amt||errOf(cur.amt)){q('ptamt','amtbox').style.borderColor='#bb0000';return toast('ระบุ M Point ให้ถูกต้อง')}specPush('ptrev');return fillSlip('ptrev')}
  if(a==='confirm')return window.openMPin?window.openMPin(doConfirm):doConfirm();
  if(a==='home'){specClose();specPush('7413:3514');return specPush('7348:14347')}};
 })();
