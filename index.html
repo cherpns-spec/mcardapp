@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797843519';
+ window.BUILD='1797844959';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5329,6 +5329,8 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  L.querySelector('.ptlc').addEventListener('click',e=>{const b=e.target.closest('b');if(!b)return;e.stopPropagation();draw(+b.dataset.i);b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})});
  draw(0);new MutationObserver(()=>{if(!S.hidden)fit()}).observe(S,{attributes:true,attributeFilter:['hidden']});
  window.__ptTab=draw;
+ /* ROP: info box above the member-number field */
+ {const R=document.getElementById('S-ptoutrop');const g=R&&[...R.querySelectorAll('.t')].find(t=>/รอยัล ออร์คิด/.test(t.textContent));if(g){const gb=g.parentElement,P=gb.parentElement,fl=[...P.children].find(c=>/หมายเลขสมาชิก/.test(c.textContent)&&c!==gb);if(fl){const t0=parseFloat(fl.style.top);gb.style.top=t0+'px';fl.style.top=(t0+parseFloat(gb.style.height)+24)+'px'}}}
  /* out pages: no in/out tab row */
  ['ptout','ptoutaa','ptoutrop'].forEach(id=>{const P=document.getElementById('S-'+id);if(!P)return;const b=P.querySelector('[data-a="ptx:in"],[data-a="ptx:out"]');if(!b)return;
   const row=b.parentElement.parentElement,box=row.parentElement,xcv=P.querySelector('.xcv'),root=xcv.firstElementChild,bt=parseFloat(box.style.top);
