@@ -229,7 +229,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 .drow{position:absolute;left:0;right:0;top:59px;height:64px;border-top:1px solid #e3e3e3;background:#f7f7f7;border-radius:0 0 7px 7px;display:flex;align-items:center;gap:10px;padding:0 14px}
 .drow img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .drow .dl{flex:1;font-size:14px;font-weight:500;line-height:20px;color:#252525;white-space:nowrap}
-.drow b{font-size:20px;font-weight:700;line-height:28px;color:#252525}
+.drow b{font-size:28px;font-weight:700;line-height:36px;color:#252525}.bigst [data-tk~=amt] input{font-size:28px!important;line-height:36px!important}
 .drow small{font-size:14px;line-height:20px;color:#252525;white-space:nowrap}.drow .dv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.drow .dv b{display:block}
 .drow.dim b,.drow.dim small{color:#a2a2a2}
 .drow[hidden],.darr[hidden]{display:none!important}
@@ -243,7 +243,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 <style>
 .bigst [data-a="ptx:dec"]{left:14px!important;top:21px!important;width:48px!important;height:48px!important}
 .bigst [data-a="ptx:inc"]{left:297px!important;top:21px!important;width:48px!important;height:48px!important}
-.bigst [data-tk~=amt]{top:14px!important;height:40px!important;font-size:32px!important;line-height:40px!important}
+.bigst [data-tk~=amt]{top:14px!important;height:40px!important;font-size:28px!important;line-height:40px!important}
 .bunit{position:absolute;left:64px;width:233px;top:56px;text-align:center;font-size:12px;line-height:18px;color:#767676;display:none}
 .bigst .bunit{display:block}
 .bigst .drow{top:91px}.bigst .darr{top:76px}
@@ -3026,7 +3026,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797848251';
+ window.BUILD='1797848501';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
