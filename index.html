@@ -51,6 +51,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .ptlz .ptlr svg{flex:none}
 .ptcd{position:absolute}.ptcd b{display:block;font-size:16px;font-weight:600;line-height:24px;color:#252525;margin-bottom:8px}.ptcd p{margin:0;white-space:pre-line;font-size:14px;line-height:22px;color:#252525}
 .ptcx{font-size:14px;line-height:22px;color:#767676;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-align:left}
+.ptbnl .ptbnh{font-size:16px;font-weight:600;line-height:30px;color:#252525;margin-bottom:12px}.ptbnl .ptbnc{border-radius:10px;margin-bottom:12px;position:relative}
 </style>
 <style>
 html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -3026,7 +3027,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797848939';
+ window.BUILD='1797850422';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5337,14 +5338,19 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  if(!old)return;old.style.display='none';
  const L=document.createElement('div');L.className='ptlz';cont.appendChild(L);
  L.innerHTML='<div class="ptlg">'+G.map((x,i)=>'<b data-g="'+i+'">'+x.t+'</b>').join('')+'</div><div class="ptlc"></div><div class="ptlb"></div>';
- let cg=0,ci=0;
+ let cg=0,ci=0,bnEl=null;
+ function bnList(){if(bnEl)return bnEl;const car=document.getElementById('ptCar');if(!car)return null;const seen=new Set(),sl=[];
+  car.querySelectorAll('.ptsl').forEach(x=>{const k=x.dataset.a||x.querySelector('img')&&x.querySelector('img').getAttribute('src');if(!k||seen.has(k))return;seen.add(k);sl.push(x)});if(!sl.length)return null;
+  bnEl=document.createElement('div');bnEl.className='a ptbnl';bnEl.style.cssText='left:16px;width:361px';bnEl.innerHTML='<div class="ptbnh">โปรโมชัน M Point</div>';
+  sl.forEach(x=>{const c=x.cloneNode(true);c.style.cssText='';c.classList.add('ptbnc');const k=(x.dataset.a||'').split(':').pop();if(k&&window.__PX[k])c.dataset.a='ptx:promo:'+k;else c.removeAttribute('data-a');bnEl.appendChild(c)});
+  cont.appendChild(bnEl);return bnEl}
  function draw(g,i){cg=g;ci=i||0;const T=G[g].tabs[ci];
   L.querySelectorAll('.ptlg b').forEach((b,j)=>b.classList.toggle('on',j===g));
   L.querySelector('.ptlc').style.display=G[g].tabs.length>1?'':'none';L.querySelector('.ptlc').innerHTML=G[g].tabs.map((x,j)=>'<b data-i="'+j+'"'+(j===ci?' class="on"':'')+'>'+x.t+'</b>').join('');
   L.querySelector('.ptlb').innerHTML=(T.note?'<p class="ptln">'+T.note+'</p>':'<div style="height:8px"></div>')+T.ks.filter(k=>PX[k]).map(k=>{const p=PX[k],[a,ua,b,ub]=T.r(k);
    return '<div class="ptlr" data-a="ptx:'+T.a+':'+k+'"><img src="'+p.logo+'" alt=""><div><div class="n">'+p.n+'</div><div class="r"><em>'+fm(a)+'</em> '+ua+' = <em>'+fm(b)+'</em> '+ub+'</div></div>'+AR+'</div>'}).join('');
   requestAnimationFrame(fit)}
- function fit(){const h=L.offsetHeight,pt=L.offsetTop+h+32;if(promo)promo.style.top=pt+'px';const ch=pt+(promo?promo.offsetHeight:0)+24;cont.style.height=ch+'px';
+ function fit(){const h=L.offsetHeight,pt=L.offsetTop+h+32;if(promo)promo.style.top=pt+'px';let ch=pt+(promo?promo.offsetHeight:0)+24;const BN=bnList();if(BN){BN.style.top=(ch+8)+'px';ch+=8+BN.offsetHeight+24}cont.style.height=ch+'px';
   const xcv=S.querySelector('.xcv'),root=xcv.firstElementChild;root.style.height=(110+ch)+'px';xcv.style.height=(110+ch)+'px'}
  L.querySelector('.ptlg').addEventListener('click',e=>{const b=e.target.closest('b');if(!b)return;e.stopPropagation();if(+b.dataset.g!==cg)draw(+b.dataset.g,0)});
  L.querySelector('.ptlc').addEventListener('click',e=>{const b=e.target.closest('b');if(!b)return;e.stopPropagation();draw(cg,+b.dataset.i);b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})});
