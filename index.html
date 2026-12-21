@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797842768';
+ window.BUILD='1797842858';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3423,7 +3423,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];let DEST='';if(a.startsWith('goin:')){DEST=
    const d=new Date(),nm=new Date(d.getFullYear(),d.getMonth()+1,1),M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
    const nx=' โอนได้อีกครั้งตั้งแต่ 1 '+M[nm.getMonth()]+' '+(nm.getFullYear()+543);document.getElementById('ptFullB').textContent=(lf>0?'เดือนนี้คุณโอนไป '+q.n+' ได้อีก '+f(lf)+' M Point ซึ่งน้อยกว่าขั้นต่ำต่อครั้ง ('+f(min)+' M Point)':'คุณโอนคะแนนไป '+q.n+' ครบ '+f(q.max)+' M Point ของเดือนนี้แล้ว')+nx;
    document.getElementById('ptFull').hidden=false;return true})())return;
- if(a.startsWith('go:')){cur.k=a.slice(3);cur.dest=DEST;cur.aaid='';cur.note='';cur.ropid=cur.ropfn=cur.ropln='';if(consent[cur.k])return cur.dest==='out'?openOut():openIn(true);return openSheet('accept')}
+ if(a.startsWith('go:')){cur.k=a.slice(3);cur.dest=DEST;cur.aaid='';cur.note='';cur.ropid=cur.ropfn=cur.ropln='';if(cur.dest==='in')return openIn(true);if(consent[cur.k])return cur.dest==='out'?openOut():openIn(true);return openSheet('accept')}
  if(a==='in')return openIn();if(a==='out')return openOut(true);
  if(a==='cond')return openSheet('view');
  if(a.startsWith('promo:'))return window.openTxPromo(a.slice(6));if(a==='bn')return window.openTxPromo(cur.k);
