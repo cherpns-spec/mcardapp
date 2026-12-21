@@ -43,7 +43,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .ptlz .ptlc{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.ptlz .ptlc::-webkit-scrollbar{display:none}
 .ptlz .ptlc b{flex:none;height:40px;box-sizing:border-box;padding:0 16px;border:1px solid #e3e3e3;border-radius:9999px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#252525;background:#fff;white-space:nowrap;cursor:pointer}
 .ptlz .ptlc b.on{border:2px solid #252525;font-weight:600;padding:0 15px}
-.ptlz h4{margin:24px 0 0;font-size:16px;font-weight:600;line-height:30px;color:#252525}
+.ptlz .ptln{margin:16px 0 4px;padding:12px 16px;background:#f5f5f5;border-radius:12px;font-size:14px;line-height:22px;color:#252525}
 .ptlz .ptlr{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #e3e3e3;cursor:pointer}
 .ptlz .ptlr img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:1px solid #f0f0f0;box-sizing:border-box}
 .ptlz .ptlr>div{flex:1;min-width:0}.ptlz .ptlr .n{font-size:16px;font-weight:600;line-height:24px;color:#252525}
@@ -3024,7 +3024,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797845093';
+ window.BUILD='1797846364';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5310,10 +5310,10 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  const inRate=k=>{const p=PX[k];return [p.inP!=null?p.inP:p.p,p.u,p.inM!=null?p.inM:p.m,'M Point']};
  const outRate=k=>{const p=PX[k];return [p.m,'M Point',p.p,p.u]};
  const TABS=[
-  {t:'โอนเข้า',a:'goin',r:inRate,s:[['โอนคะแนนบัตรเครดิตธนาคาร',['krungsri','fc','gsb','icbc']],['โอนคะแนนบัตรสมาชิกอื่น',['airasia','ais','blueplus','maai','pointx']]]},
+  {t:'ทั้งหมด',a:'goin',r:inRate,s:[['',['bbl','kbank','krungsri','fc','cardx','uob','gsb','icbc','airasia','ais','blueplus','jpoint','maai','pointx','scg','rop']]]},
   {t:'โอนออก',a:'goout',r:outRate,s:[['โอน M Point ไปยังพาร์ทเนอร์',['pointx','maai','blueplus','airasia','rop']]]},
   {t:'โอนผ่าน LINE',a:'goin',r:inRate,s:[['โอนคะแนนบัตรเครดิตธนาคาร',['uob']],['โอนคะแนนบัตรสมาชิกอื่น',['jpoint','scg']]]},
-  {t:'โอนผ่าน Customer Service',a:'goin',r:inRate,s:[['โอนคะแนนบัตรเครดิตธนาคาร',['bbl','kbank','cardx','uob']]]}];
+  {t:'โอนผ่าน Customer Service',a:'goin',r:inRate,note:'นำบัตรเครดิตและบัตรประชาชนมาติดต่อเคาน์เตอร์ Customer Service ในห้างฯ เครือเดอะมอลล์ กรุ๊ป เพื่อโอนคะแนนเข้า M Card',s:[['โอนคะแนนบัตรเครดิตธนาคาร',['bbl','kbank','cardx','uob']]]}];
  const AR='<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const cont=S.querySelector('.xcv').firstElementChild.children[1];const old=[...cont.children].find(c=>c.style.top==='239px');const promo=[...cont.children].find(c=>c.style.top==='2055px');
  if(!old)return;old.style.display='none';
@@ -5321,7 +5321,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  L.innerHTML='<div class="ptlc">'+TABS.map((x,i)=>'<b data-i="'+i+'">'+x.t+'</b>').join('')+'</div><div class="ptlb"></div>';
  let cur=0;
  function draw(i){cur=i;const T=TABS[i];L.querySelectorAll('.ptlc b').forEach((b,j)=>b.classList.toggle('on',j===i));
-  L.querySelector('.ptlb').innerHTML=T.s.map(([h,ks])=>'<h4>'+h+'</h4>'+ks.filter(k=>PX[k]).map(k=>{const p=PX[k],[a,ua,b,ub]=T.r(k);
+  L.querySelector('.ptlb').innerHTML=(T.note?'<p class="ptln">'+T.note+'</p>':'<div style="height:8px"></div>')+T.s.map(([h,ks])=>ks.filter(k=>PX[k]).map(k=>{const p=PX[k],[a,ua,b,ub]=T.r(k);
    return '<div class="ptlr" data-a="ptx:'+T.a+':'+k+'"><img src="'+p.logo+'" alt=""><div><div class="n">'+p.n+'</div><div class="r"><em>'+fm(a)+'</em> '+ua+' = <em>'+fm(b)+'</em> '+ub+'</div></div>'+AR+'</div>'}).join('')).join('');
   requestAnimationFrame(fit)}
  function fit(){const h=L.offsetHeight,pt=L.offsetTop+h+32;if(promo)promo.style.top=pt+'px';const ch=pt+(promo?promo.offsetHeight:0)+24;cont.style.height=ch+'px';
@@ -5358,7 +5358,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  function dropSeg(seg){if(!seg||seg._gone)return;seg._gone=1;const P=seg.parentElement,t=parseFloat(seg.style.top)||0;const nx=[...P.children].filter(c=>c!==seg&&parseFloat(c.style.top)>t).map(c=>parseFloat(c.style.top));if(!nx.length)return;const d=Math.min(...nx)-t;
   seg.style.display='none';[...P.children].forEach(c=>{if(c!==seg&&parseFloat(c.style.top)>t)c.style.top=(parseFloat(c.style.top)-d)+'px'});if(P.style.height)P.style.height=(parseFloat(P.style.height)-d)+'px';
   const G=P.parentElement;if(G&&!G.classList.contains('xcv'))[...G.children].forEach(c=>{if(c!==P&&parseFloat(c.style.top)>parseFloat(P.style.top||0))c.style.top=(parseFloat(c.style.top)-d)+'px'});return d}
- const PS=document.getElementById('S-7348-14347');if(PS){const tb=PS.querySelector('[data-a="mb:tab"]');if(tb){dropSeg(tb.parentElement);const L=PS.querySelector('.ptlz');if(L)L.style.top='175px'}}
+ const PS=document.getElementById('S-7348-14347');if(PS){const tb=PS.querySelector('[data-a="mb:tab"]');if(tb){dropSeg(tb.parentElement);const cw=document.getElementById('ptCarW');if(cw)cw.style.top='16px';const L=PS.querySelector('.ptlz');if(L)L.style.top='175px'}}
  ['S-7348-12490','S-mlst'].forEach(id=>{const S=document.getElementById(id);if(!S)return;const tb=S.querySelector('[data-a="r:7348:14347"]');if(tb)dropSeg(tb.parentElement);
   S.querySelectorAll('.t').forEach(t=>{if(t.textContent.trim()==='โอนคะแนน M Point')t.textContent='โอนคะแนนให้เพื่อน'})});
 })();
