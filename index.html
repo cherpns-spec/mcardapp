@@ -3026,7 +3026,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797848008';
+ window.BUILD='1797848251';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -3455,7 +3455,7 @@ window.ptx=(a,t)=>{const p=PX[cur.k];let DEST='',VIA='';if(a.startsWith('goapp:'
 })();
 
 /* transfer flow: sticky bottom buttons like the coupon detail (hide on scroll down, show on scroll up, in-flow copy at the end) */
-(function(){['ptamt','ptrev','ptok','mamt','mrev','mok'].forEach(id=>{const sec=document.getElementById('S-'+id);if(!sec)return;
+(function(){['ptamt','ptrev','ptok','mamt','mrev','mok','ptout','ptoutaa','ptoutrop'].forEach(id=>{const sec=document.getElementById('S-'+id);if(!sec)return;
  const sc=sec.querySelector('.xsc');const btns=[...sec.querySelectorAll('.xcv [data-a="ptx:next"],.xcv [data-a="ptx:review"],.xcv [data-a="ptx:confirm"],.xcv [data-a="ptx:home"],.xcv [data-a="ptx:app"],.xcv [data-a="mb:review"],.xcv [data-a="mb:pin"],.xcv [data-a="mb:home"]')];if(!btns.length)return;
  const absTop=e=>{let t=0;while(e&&!e.classList.contains('xcv')){t+=parseFloat(e.style.top)||0;e=e.parentElement}return t};const btn=btns.sort((x,y)=>absTop(y)-absTop(x))[0],inflow=btn.parentElement;
  const bar=document.createElement('div');bar.className='ptbar';const cl=inflow.cloneNode(true);cl.style.height=inflow.style.height;bar.appendChild(cl);sec.appendChild(bar);
