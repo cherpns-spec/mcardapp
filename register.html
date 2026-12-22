@@ -160,8 +160,8 @@ en:{skip:'Skip',title:'Welcome to<br>M Card Membership',tabTh:'Apply with Thai I
  ppB:['The Mall Group collects your personal data to provide membership services.','You can review, correct or withdraw your consent at any time in the M Card App.'],
  infoB:['This consent is optional. You can still apply for M Card without it, and you can change it later in Settings.'],
  skipT:'Skipped to Home (prototype)',chatT:'Opening Live Chat (prototype)',scanT:'Opening camera to scan (prototype)',needAgree:'Please accept the Terms & Conditions',fill:'Please complete the required fields',sent:'OTP sent'},
-th:{skip:'ข้าม',title:'ยินดีต้อนรับสู่<br>สมาชิก M Card',tabTh:'สมัครด้วยบัตรประชาชน',tabFr:'สำหรับชาวต่างชาติ',idno:'เลขบัตรประชาชน*',ct:'อีเมลหรือเบอร์โทรศัพท์มือถือ*',pp:'หมายเลขหนังสือเดินทาง*',natPh:'สัญชาติ*',ct2:'อีเมลหรือเบอร์โทรศัพท์มือถือ*',sc:'รหัสลับ (Secret code)',
- eId:'กรุณากรอกเลขบัตรประชาชน 13 หลักให้ถูกต้อง',eCt:'กรุณากรอกอีเมลหรือเบอร์มือถือ 10 หลักให้ถูกต้อง',ePp:'กรุณากรอกหมายเลขหนังสือเดินทาง',eCt2:'กรุณากรอกอีเมลหรือเบอร์มือถือให้ถูกต้อง',
+th:{skip:'ข้าม',title:'ยินดีต้อนรับสู่<br>สมาชิก M Card',tabTh:'สมัครด้วยบัตรประชาชน',tabFr:'For Foreigner',idno:'เลขบัตรประชาชน*',ct:'อีเมลหรือเบอร์โทรศัพท์มือถือ*',pp:'Passport number*',natPh:'Nationality*',ct2:'Email or mobile number*',sc:'รหัสลับ (Secret code)',
+ eId:'กรุณากรอกเลขบัตรประชาชน 13 หลักให้ถูกต้อง',eCt:'กรุณากรอกอีเมลหรือเบอร์มือถือ 10 หลักให้ถูกต้อง',ePp:'Please enter your passport number',eCt2:'Please enter a valid email or mobile number',
  agree:'ฉันยอมรับ <a data-doc="tc">ข้อกำหนดและเงื่อนไข</a> และ <a data-doc="pp">นโยบายความเป็นส่วนตัว</a>',
  c1:'ยินยอมให้ เดอะมอลล์ กรุ๊ป เก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลของท่าน เพื่อการวิเคราะห์ข้อมูล การให้บริการ ปรับปรุง และนำเสนอสินค้าหรือบริการ รวมถึงแจ้งข่าวสาร เพื่อไม่ให้ท่านพลาดโปรโมชันหรือสิทธิพิเศษ',
  c2:'ยินยอมให้ เดอะมอลล์ กรุ๊ป เก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลของท่านแก่พันธมิตรทางธุรกิจ เพื่อนำเสนอสินค้าหรือบริการ และแจ้งข่าวสาร เพื่อให้ท่านได้รับโปรโมชันหรือสิทธิพิเศษที่คัดสรรโดยแบรนด์ ร้านค้า และพันธมิตรทางธุรกิจ',
@@ -179,7 +179,7 @@ try{L=localStorage.getItem('mc_reg_lang')||'en'}catch(e){}
 function apply(){const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(t[k]!=null)e.innerHTML=t[k]});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
- const sel=$('nat'),v=sel.value;sel.innerHTML='<option value="" disabled '+(v?'':'selected')+'>'+t.natPh+'</option>'+NAT.map((n,i)=>'<option value="'+i+'"'+(v===String(i)?' selected':'')+'>'+(L==='th'?n[1]:n[0])+'</option>').join('');
+ const sel=$('nat'),v=sel.value;sel.innerHTML='<option value="" disabled '+(v?'':'selected')+'>'+t.natPh+'</option>'+NAT.map((n,i)=>'<option value="'+i+'"'+(v===String(i)?' selected':'')+'>'+n[0]+'</option>').join('');
  document.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));resendTxt();validate()}
 document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{if(L===b.dataset.l)return;L=b.dataset.l;try{localStorage.setItem('mc_reg_lang',L)}catch(e){}apply()});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('fTh').hidden=tab!=='th';$('fFr').hidden=tab!=='fr';touched={};validate()});
