@@ -53,7 +53,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .ptcx{font-size:14px;line-height:22px;color:#767676;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-align:left}
 .ptbnl .ptbnh{font-size:16px;font-weight:600;line-height:30px;color:#252525;margin-bottom:12px}.ptbnl .ptbnc{border-radius:10px;margin-bottom:12px;position:relative}
 .lgrow{position:absolute;left:0;top:0;width:408px;height:55px;display:flex;align-items:flex-start;gap:10px;cursor:pointer}
-.lgrow .lgg{display:flex}.lgrow .lgl{flex:1;display:flex;flex-direction:column}.lgrow .lgl b{font-size:16px;font-weight:600;line-height:26px;color:#252525}.lgrow .lgl small{font-size:16px;font-weight:400;line-height:21px;color:#a2a2a2;margin-top:8px}.lgrow .lgv{margin-top:2px}.lgrow>svg{margin-top:3px}
+.lgrow .lgg{display:flex}.lgrow .lgl{flex:1;display:flex;flex-direction:column}.lgrow .lgl b{font-size:16px;font-weight:600;line-height:26px;color:#252525}.lgrow .lgl small{font-size:16px;font-weight:400;line-height:21px;color:#a2a2a2;margin-top:8px}.lgrow .lgv,.lgrow>svg{align-self:center}
 .lgrow .lgv{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:#252525}
 .lgf{width:22px;height:22px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1px #e5e5e5;display:block}
 #lgSheet{position:absolute;inset:0;z-index:60;font-family:'IBM Plex Sans Thai',sans-serif;color:#252525}
@@ -3037,7 +3037,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797910106';
+ window.BUILD='1797910341';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
