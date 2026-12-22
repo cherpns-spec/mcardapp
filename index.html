@@ -3037,7 +3037,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797911982';
+ window.BUILD='1797912440';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4804,8 +4804,8 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   ['ประเภทการแลก',[['mpoint','แลกด้วย M Point','แลก M Point',100],['claim','รับสิทธิ์ ไม่ใช้ M Point','รับสิทธิ์',0],['donate','บริจาค M Point ช่วยเหลือสังคม','บริจาค',100]]],
 
 
-  ['ข้อมูลที่ต้องกรอกตอนแลก',[['code','กรอกรหัส (Secret Code)','Accept other value',100],['list','เลือกจากรายการ','Accept other value',100],['card','ต้องเลือกบัตรเครดิต','Require specific card',100],['address','กรอกที่อยู่จัดส่ง','Require Address',100]]],
-  ['ชนิดคูปอง',[['chill','Chill Reward จัดส่งถึงบ้าน','Chill Reward',300],['series','Coupon Series เลือก 1 จากหลายใบ','Coupon Series',100]]],
+  ['ข้อมูลที่ต้องกรอกตอนแลก',[['code','กรอกรหัส (Secret Code)','Accept other value',100],['list','เลือกจากรายการ','Accept other value',100],['card','ต้องเลือกบัตรเครดิต','Require specific card',100]]],
+  ['ชนิดคูปอง',[['series','Coupon Series เลือก 1 จากหลายใบ','Coupon Series',100]]],
   ['วิธีใช้คูปอง',[['pos','สแกนที่ POS','Validate by POS',100],['click','กดเพื่อใช้คูปอง','Click to mark used',100],['slide','สไลด์เพื่อใช้คูปอง','Slide to mark used',100],['staff','พนักงานใส่ PIN ยืนยัน','PIN Staff',100]]],
   ['อายุคูปองหลังแลก',[['v15m','ใช้ได้ 15 นาทีหลังแลก','15 นาที',100],['v1d','ใช้ได้ 1 วันหลังแลก','1 วัน',100],['v1m','ใช้ได้ 1 เดือนหลังแลก','1 เดือน',100],['v1y','ใช้ได้ 1 ปีหลังแลก','1 ปี',100],['vfix','ใช้ได้ตามช่วงเวลาที่กำหนด','Fix time',100]]],
   ['เงื่อนไข/ลำดับความสำคัญ',[['login','P1 ยังไม่ได้เข้าสู่ระบบ','P1',100],['junior','P2 ยังไม่ได้เข้าร่วม Club','P2',100],['tier','P3 Tier / M Power ไม่ตรงตามเงื่อนไข','P3',100],['day','P4 ยังไม่ถึงเวลาแลก','P4',100],['full','P5 สิทธิ์เต็ม','P5',100],['nopoint','P6 M Point ไม่เพียงพอ','P6',99999]]]];
