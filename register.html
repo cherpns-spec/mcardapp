@@ -174,15 +174,15 @@ th:{skip:'ข้าม',title:'ยินดีต้อนรับสู่<br>
  infoB:['ความยินยอมนี้ไม่บังคับ ท่านยังสมัคร M Card ได้แม้ไม่ให้ความยินยอม และเปลี่ยนแปลงภายหลังได้ในหน้าการตั้งค่า'],
  skipT:'ข้ามไปหน้าแรก (จำลอง)',chatT:'กำลังเปิดแชทกับเจ้าหน้าที่ (จำลอง)',scanT:'กำลังเปิดกล้องเพื่อสแกน (จำลอง)',needAgree:'กรุณายอมรับข้อกำหนดและเงื่อนไข',fill:'กรุณากรอกข้อมูลที่จำเป็นให้ครบ',sent:'ส่งรหัส OTP แล้ว'}};
 const NAT=[['American','อเมริกัน'],['Australian','ออสเตรเลีย'],['British','อังกฤษ'],['Cambodian','กัมพูชา'],['Chinese','จีน'],['French','ฝรั่งเศส'],['German','เยอรมัน'],['Indian','อินเดีย'],['Indonesian','อินโดนีเซีย'],['Japanese','ญี่ปุ่น'],['Korean','เกาหลี'],['Lao','ลาว'],['Malaysian','มาเลเซีย'],['Myanmar','เมียนมา'],['Filipino','ฟิลิปปินส์'],['Singaporean','สิงคโปร์'],['Vietnamese','เวียดนาม'],['Other','อื่นๆ']];
-const $=id=>document.getElementById(id);let L='en',tab='th',touched={};
+const $=id=>document.getElementById(id);let L='en',tab='th',touched={};const EL=()=>tab==='fr'?'en':L;
 try{L=localStorage.getItem('mc_reg_lang')||'en'}catch(e){}
-function apply(){const t=T[L];document.documentElement.lang=L;
+function apply(){const t=T[EL()];document.documentElement.lang=EL();
  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(t[k]!=null)e.innerHTML=t[k]});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
  const sel=$('nat'),v=sel.value;sel.innerHTML='<option value="" disabled '+(v?'':'selected')+'>'+t.natPh+'</option>'+NAT.map((n,i)=>'<option value="'+i+'"'+(v===String(i)?' selected':'')+'>'+n[0]+'</option>').join('');
  document.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));resendTxt();validate()}
 document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{if(L===b.dataset.l)return;L=b.dataset.l;try{localStorage.setItem('mc_reg_lang',L)}catch(e){}apply()});
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('fTh').hidden=tab!=='th';$('fFr').hidden=tab!=='fr';touched={};validate()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('fTh').hidden=tab!=='th';$('fFr').hidden=tab!=='fr';touched={};apply()});
 const fmtId=v=>{v=v.replace(/\D/g,'').slice(0,13);const p=[1,4,5,2,1];let o='',i=0;for(const n of p){if(i>=v.length)break;o+=(o?' ':'')+v.substr(i,n);i+=n}return o};
 const okId=v=>{v=v.replace(/\D/g,'');if(v.length!==13)return false;let s=0;for(let i=0;i<12;i++)s+=+v[i]*(13-i);return (11-s%11)%10===+v[12]};
 const okCt=v=>/^\S+@\S+\.\S+$/.test(v.trim())||/^0\d{9}$/.test(v.replace(/\D/g,''));
@@ -198,23 +198,23 @@ function validate(){let ok;
  else{const a=$('pp').value.trim().length>=6,b=$('nat').value!=='',c=okCt2($('ct2').value);setErr('wPp','ePp',!!touched.pp&&!a);setErr('wCt2','eCt2',!!touched.ct2&&!c);ok=a&&b&&c}
  ok=ok&&CK.agree;$('go').classList.toggle('on',!!ok);return ok}
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-$('skip').onclick=()=>toast(T[L].skipT);$('chat').onclick=()=>toast(T[L].chatT);$('scan').onclick=()=>toast(T[L].scanT);
-function sheet(title,paras){$('shT').textContent=title;$('shC').innerHTML=paras.map(p=>'<p>'+p+'</p>').join('');$('shOk').textContent=T[L].ok;$('sh').classList.add('on')}
-document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d){e.preventDefault();const k=d.dataset.doc;sheet(T[L][k+'T'],T[L][k+'B'])}
- const i=e.target.closest('[data-info]');if(i){e.preventDefault();sheet(T[L].infoT,T[L].infoB.concat([T[L][i.dataset.info]]))}});
+$('skip').onclick=()=>toast(T[EL()].skipT);$('chat').onclick=()=>toast(T[EL()].chatT);$('scan').onclick=()=>toast(T[EL()].scanT);
+function sheet(title,paras){$('shT').textContent=title;$('shC').innerHTML=paras.map(p=>'<p>'+p+'</p>').join('');$('shOk').textContent=T[EL()].ok;$('sh').classList.add('on')}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d){e.preventDefault();const k=d.dataset.doc;sheet(T[EL()][k+'T'],T[EL()][k+'B'])}
+ const i=e.target.closest('[data-info]');if(i){e.preventDefault();sheet(T[EL()].infoT,T[EL()].infoB.concat([T[EL()][i.dataset.info]]))}});
 ['shX','shOk'].forEach(id=>$(id).onclick=()=>$('sh').classList.remove('on'));document.querySelector('#sh .sc').onclick=()=>$('sh').classList.remove('on');
 function show(id){['s1','s2','s3'].forEach(s=>{const el=$(s);if(s==='s1')el.style.display=id==='s1'?'':'none';else el.classList.toggle('on',s===id)});scrollTo(0,0)}
-$('go').onclick=()=>{if(!validate()){if(!CK.agree&&(tab==='th'?okId($('idno').value)&&okCt($('ct').value):true))toast(T[L].needAgree);else{touched={idno:1,ct:1,pp:1,ct2:1};validate();toast(T[L].fill)}return}
- const to=tab==='th'?$('ct').value.trim():$('ct2').value.trim();$('otpTo').textContent=to.includes('@')?to:to.replace(/\D/g,'').replace(/^(\d{3})\d+(\d{4})$/,'$1-xxx-$2');buildOtp();show('s2');startResend();toast(T[L].sent)};
+$('go').onclick=()=>{if(!validate()){if(!CK.agree&&(tab==='th'?okId($('idno').value)&&okCt($('ct').value):true))toast(T[EL()].needAgree);else{touched={idno:1,ct:1,pp:1,ct2:1};validate();toast(T[EL()].fill)}return}
+ const to=tab==='th'?$('ct').value.trim():$('ct2').value.trim();$('otpTo').textContent=to.includes('@')?to:to.replace(/\D/g,'').replace(/^(\d{3})\d+(\d{4})$/,'$1-xxx-$2');buildOtp();show('s2');startResend();toast(T[EL()].sent)};
 $('bk2').onclick=()=>show('s1');$('again').onclick=()=>{location.reload()};
 function buildOtp(){const w=$('otp');w.innerHTML=Array.from({length:6},()=>'<input inputmode="numeric" maxlength="1" autocomplete="one-time-code">').join('');const ins=[...w.children];
  ins.forEach((x,i)=>{x.addEventListener('input',()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&ins[i+1])ins[i+1].focus();if(ins.every(y=>y.value))setTimeout(()=>show('s3'),300)});
   x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&ins[i-1])ins[i-1].focus()});
   x.addEventListener('paste',e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();d.split('').forEach((c,j)=>{if(ins[j])ins[j].value=c});if(d.length===6)setTimeout(()=>show('s3'),300)})});
  setTimeout(()=>ins[0].focus(),100)}
-let rs=0,rti;function resendTxt(){const a=$('resend');if(!a)return;a.textContent=rs>0?T[L].resendIn+rs+'s':T[L].resend;a.style.opacity=rs>0?.5:1}
+let rs=0,rti;function resendTxt(){const a=$('resend');if(!a)return;a.textContent=rs>0?T[EL()].resendIn+rs+'s':T[EL()].resend;a.style.opacity=rs>0?.5:1}
 function startResend(){rs=30;resendTxt();clearInterval(rti);rti=setInterval(()=>{rs--;resendTxt();if(rs<=0)clearInterval(rti)},1000)}
-$('resend').onclick=()=>{if(rs>0)return;startResend();toast(T[L].sent)};
+$('resend').onclick=()=>{if(rs>0)return;startResend();toast(T[EL()].sent)};
 apply();
 </script>
 </body>
