@@ -3037,7 +3037,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797911534';
+ window.BUILD='1797911679';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4813,7 +4813,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   mpoint:[0,'หลังจากแลกแล้ว คูปองมีอายุ 15 นาที','ok'],v15m:[0,'หลังจากแลกแล้ว คูปองมีอายุ 15 นาที','ok'],v1d:[0,'ภายหลังการแลก คูปองมีอายุ 1 วัน','ok'],v1m:[0,'ภายหลังการแลก คูปองมีอายุ 1 เดือน','ok'],v1y:[0,'ภายหลังการแลก คูปองมีอายุ 1 ปี','ok'],vfix:[0,'ใช้คูปองได้เฉพาะวัน/เวลา ที่กำหนดเท่านั้น','ok'],
   login:['Login','','login'],junior:['เข้าร่วม Club','สิทธิ์พิเศษเฉพาะสมาชิก M Junior Club','club'],pet:['เข้าร่วม Club','สิทธิ์พิเศษเฉพาะสมาชิก M Pet Club','club'],
   time:[0,'รับสิทธิ์ระหว่าง 10:00 - 21:00','warn'],day:[0,'รับสิทธิ์เฉพาะวันจันทร์','warn'],bday:[0,'รับสิทธิ์เฉพาะวันเกิด','warn'],bmonth:[0,'รับสิทธิ์เฉพาะเดือนเกิด','warn'],
-  full:['สิทธิ์เต็ม','ขออภัย','warn'],nopoint:[0,'M Point ของคุณไม่เพียงพอ','warn'],tier:[0,'สิทธิ์พิเศษเฉพาะสมาชิก M Power','warn']};
+  full:['สิทธิ์เต็ม','ขออภัย','warn'],nopoint:[0,'M Point ของคุณไม่เพียงพอ','warn'],tier:[0,'สิทธิ์พิเศษเฉพาะสมาชิก M Power Black','warn']};
  const LIST={time:'รับสิทธิ์ระหว่าง 10:00 - 21:00',day:'รับสิทธิ์เฉพาะวันจันทร์',bday:'รับสิทธิ์เฉพาะวันเกิด',bmonth:'รับสิทธิ์เฉพาะเดือนเกิด',full:'สิทธิ์เต็ม',nopoint:'M Point ไม่เพียงพอ',tier:'เฉพาะสมาชิก M Power Red'};
  const RC=window.RCP||[];const pool=RC.filter(r=>r.src&&!/^https?:/.test(r.src)&&r.brand);
  const pick=(re,n)=>{const m=pool.filter(r=>re.test(r.brand+' '+r.t));return (m.length?m:pool)[n%(m.length||pool.length)]};
