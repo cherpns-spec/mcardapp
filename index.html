@@ -2801,7 +2801,7 @@ const promos=[
  {img:'pc1',big:'promo2',t:'NUNEW FAN MEET EXCLUSIVE รับสิทธิ์ที่นั่งโซนพิเศษ 100 ที่นั่ง เมื่อช้อปสะสมใบเสร็จภายในห้างฯ และศูนย์การค้า ครบ 6,000 บาทขึ้นไป',d:'29 พ.ค. 69 - 5 มิ.ย. 69'},
  {img:'pc2',big:'mon2',t:'THE MALL LIFESTORE HAPPY WEEKDAY',d:'ตลอดเดือน มิ.ย. 69'},
  {img:'pc3',big:'pc3',t:'[Thai Airways] งานรักคุณเท่าฟ้า 2569 M Card ร่วมฉลองครบรอบ 66 ปี “รักคุณเท่าฟ้า 2569”',d:'1 มิ.ย. 69 - 30 มิ.ย. 69'}];
-const banners=['bn_runway.jpg','bn_teeteepor.jpg','bn_dyson.jpg','bn_korat.jpg','bn_piegolf.jpg'], monthly=['mon1','mon2','mon3'];
+const banners=['bn_apply.jpg','bn_runway.jpg','bn_teeteepor.jpg','bn_dyson.jpg','bn_korat.jpg','bn_piegolf.jpg'], monthly=['mon1','mon2','mon3'];
 const brandSets=[
  {n:'ห้างและแผนก',b:[['กูร์เมต์<br>มาร์เก็ต','logo_d1'],['บิวตี้ฮอลล์','logo_d2'],['พาวเวอร์มอลล์','logo_d3'],['สปอร์ตมอลล์','logo_d4'],['เมนแฟชั่น','logo_d5'],['วูเมนแฟชั่น','logo_d6']]},
  {n:'ร้านค้าชั้นนำ',b:[['Bonchon','logo_b1'],['I Care','logo_b2'],['Banana','logo_b3'],['Samsung','logo_b4'],['Gala Diamond','logo_b5'],['MARRY GEMS','logo_b6'],['Boots','logo_b7'],['Yuedpao','logo_b8'],['H&amp;M','logo_b9'],['CHARLES &amp; KEITH','logo_b10']]},
@@ -2830,7 +2830,7 @@ const pItems=[
 const pSrc=x=>S(x.img);
 $('#cats').innerHTML=cats.map((c,i)=>`<button class="cat pr ${i===0?'on':''}" data-cat="${c}"><img src="${S('ci'+(i+1))}" alt="">${c}</button>`).join('');
 $('#cps').innerHTML=camps.map(r=>`<div>${r.map(c=>`<button class="cp pr" data-cat="${c[0]}">${c[1][0]==='#'?`<i style="background:${c[1]}">${c[0].replace(/^(สมาชิก |พิเศษ |โปรฯ|ช้อป|สะสม |โอนคะแนน )/,'').slice(0,1)}</i>`:`<img src="${S(c[1])}" alt="">`}${c[0]}</button>`).join('')}</div>`).join('');
-$('#phS').innerHTML=`<button data-np="a"><img src="h/pnew0.jpg" alt=""></button>`+[1,2,3,4,5,6].map(n=>`<button data-np="${n-1}"><img src="h/pnew${n}.jpg" alt=""></button>`).join('');
+$('#phS').innerHTML=[1,2,3,4,5,6].map(n=>`<button data-np="${n-1}"><img src="h/pnew${n}.jpg" alt=""></button>`).join('');
 $('#wbS').innerHTML=`<button data-go="" data-t="สะสม M Point กับร้านดัง"><img src="${S('bar')}" alt="อย่าลืมสะสม M Point กับร้านดัง"></button>`+['rem1','rem2','rem3'].map(r=>`<button data-rw="0"><img src="${S(r)}" alt=""></button>`).join('');
 $('#pmS').innerHTML=['mon1','mon2','mon3'].map(b=>`<button data-bn="${b}"><img src="${S(b)}" alt=""></button>`).join('');
 promos.push({img:'pc4',big:'pc4',t:'M Card ใช้จ่ายในศูนย์ฯ รับคะแนน M Point ได้ง่ายๆ เพียงสแกนใบเสร็จ',d:'1 มิ.ย. 69 - 31 ธ.ค. 69',P:1});
@@ -2920,7 +2920,7 @@ document.getElementById('phone').addEventListener('click',e=>{const b=e.target.c
  if(d.pt){document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));[0,1,2].forEach(i=>$('#pane'+i).hidden=i!=+d.pt);return}
  if(d.cat){if(b.classList.contains('cat')){document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));if(d.cat==='ทั้งหมด')return}return push(d.cat,`<div class="cl">${['cl_banner','cl_chips','cl1','cl2','cl3','cl4','cl5'].map(n=>`<img src="${S(n)}" alt="">`).join('')}</div>`)}
  if(d.np!==undefined&&window.openNewPromo)return openNewPromo(d.np==='a'?'a':+d.np);
- if(d.hl!==undefined)return push('โปรโมชันเด่นเดือนนี้',`<div class="hl"><button data-np="a" style="display:block;width:100%;padding:0;border:0;background:none"><img src="h/pnew0.jpg" alt=""></button>${[1,2,3,4,5,6].map(n=>`<button data-np="${n-1}" style="display:block;width:100%;padding:0;border:0;background:none"><img src="h/pnew${n}.jpg" alt=""></button>`).join('')}</div>`);
+ if(d.hl!==undefined)return push('โปรโมชันเด่นเดือนนี้',`<div class="hl">${[1,2,3,4,5,6].map(n=>`<button data-np="${n-1}" style="display:block;width:100%;padding:0;border:0;background:none"><img src="h/pnew${n}.jpg" alt=""></button>`).join('')}</div>`);
  if(d.pi!==undefined&&window.openPromo){pop();return openPromo(+d.pi)}
  if(d.pi){const x=pItems[+d.pi];return push(x.b,`<img src="${pSrc(x)}" alt="" style="width:100%;border-radius:12px;margin-bottom:16px"><small>${x.b}</small><h2 style="font-size:20px;margin:4px 0 12px">${x.t}</h2><p style="color:#555">ใช้สิทธิ์ได้ที่ร้านค้าที่ร่วมรายการ แสดงบัตร M Card ก่อนชำระเงิน</p><button class="btn" data-toast="บันทึกโปรโมชันแล้ว">บันทึกโปรโมชัน</button>`)}
  if(d.bs!==undefined){bset=+d.bs;return drawBrands()}
@@ -3051,7 +3051,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797922411';
+ window.BUILD='1797922567';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -4855,7 +4855,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 </script>
 <script>
 /* home banner slider: new 16:9 banners open their promotions */
-(function(){try{const L=window.addPromos?window.addPromos({"dyson-give-more": {"title": "[POWER MALL] DYSON GIVE MORE THAN A GIFT", "period": "1 ธ.ค. 69 - 3 ม.ค. 70", "img": "h/bn_dyson_sq.jpg", "branches": ["Power Mall เดอะมอลล์ไลฟ์สโตร์", "Power Mall ดิ เอ็มโพเรียม", "Power Mall สยามพารากอน"], "summary": "Dyson V16 Piston Animal & Purifier Cool Gen1 ราคาพิเศษ 36,900 บาท พร้อมรับของแถมมูลค่าสูงสุด 28,900 บาท", "details": ["Dyson V16 Piston Animal & Purifier Cool Gen1 ราคาพิเศษ 36,900 บาท (ราคาปกติ 52,800 บาท)", "รับฟรี Dyson Purifier Cool PC1 มูลค่าสูงสุด 28,900 บาท เมื่อซื้อสินค้า Dyson ครบ 100,000 บาทขึ้นไป", "เฉพาะที่ Power Mall เดอะมอลล์ไลฟ์สโตร์, ดิ เอ็มโพเรียม และสยามพารากอน", "ระยะเวลา 1 ธันวาคม 2569 - 3 มกราคม 2570", "เงื่อนไขเป็นไปตามที่บริษัทฯ กำหนด"]}}):null;const f=id=>PROMOS.findIndex(p=>String(p.id)===id);window.__BNP={'bn_runway.jpg':f('8514'),'bn_teeteepor.jpg':f('8379'),'bn_dyson.jpg':L?L('dyson-give-more'):f('8381'),'bn_korat.jpg':f('8440'),'bn_piegolf.jpg':f('8399')}}catch(e){}})();
+(function(){try{const L=window.addPromos?window.addPromos({"dyson-give-more": {"title": "[POWER MALL] DYSON GIVE MORE THAN A GIFT", "period": "1 ธ.ค. 69 - 3 ม.ค. 70", "img": "h/bn_dyson_sq.jpg", "branches": ["Power Mall เดอะมอลล์ไลฟ์สโตร์", "Power Mall ดิ เอ็มโพเรียม", "Power Mall สยามพารากอน"], "summary": "Dyson V16 Piston Animal & Purifier Cool Gen1 ราคาพิเศษ 36,900 บาท พร้อมรับของแถมมูลค่าสูงสุด 28,900 บาท", "details": ["Dyson V16 Piston Animal & Purifier Cool Gen1 ราคาพิเศษ 36,900 บาท (ราคาปกติ 52,800 บาท)", "รับฟรี Dyson Purifier Cool PC1 มูลค่าสูงสุด 28,900 บาท เมื่อซื้อสินค้า Dyson ครบ 100,000 บาทขึ้นไป", "เฉพาะที่ Power Mall เดอะมอลล์ไลฟ์สโตร์, ดิ เอ็มโพเรียม และสยามพารากอน", "ระยะเวลา 1 ธันวาคม 2569 - 3 มกราคม 2570", "เงื่อนไขเป็นไปตามที่บริษัทฯ กำหนด"]}}):null;const f=id=>PROMOS.findIndex(p=>String(p.id)===id);window.__BNP={'bn_apply.jpg':f('apply2027'),'bn_runway.jpg':f('8514'),'bn_teeteepor.jpg':f('8379'),'bn_dyson.jpg':L?L('dyson-give-more'):f('8381'),'bn_korat.jpg':f('8440'),'bn_piegolf.jpg':f('8399')}}catch(e){}})();
 </script>
 <script>
 /* redeem success (Figma): QR/Barcode, 24h countdown, slide to use -> coupon marked used; closing keeps it in แลกพร้อมใช้ */
