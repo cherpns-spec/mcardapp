@@ -3051,7 +3051,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797924900';
+ window.BUILD='1797925700';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5440,7 +5440,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   S.dataset.k=kind;S.hidden=false}
  B.addEventListener('click',e=>{const o=e.target.closest('.rqo');if(!o)return;B.querySelectorAll('.rqo').forEach(x=>x.classList.toggle('on',x===o));val=+o.dataset.i;G.disabled=false});
  S.querySelector('.pss').addEventListener('click',()=>S.hidden=true);
- G.addEventListener('click',()=>{if(G.disabled)return;const k=S.dataset.k;const r=window._rcp||{};r._pick=k==='code'?{label:'รหัสที่กรอก',v:val}:(k==='list'?{label:'สาขาที่เลือก',v:BR[val]}:{card:['Bangkok Bank M Visa',CD[val][1],CD[val][2]]});S.hidden=true;const el=pend;pend=null;if(S._toast){S._toast='';try{window.addRedeemed&&addRedeemed(r.t)}catch(x){}window.__rdxShow&&__rdxShow({title:r.t,cost:r.cost||0});return}orig&&orig(el)});
+ G.addEventListener('click',()=>{if(G.disabled)return;const k=S.dataset.k;const r=window._rcp||{};r._pick=k==='code'?{label:'รหัสที่กรอก',v:val}:(k==='list'?{label:'สาขาที่เลือก',v:BR[val]}:{card:['Bangkok Bank M Visa',CD[val][1],CD[val][2]]});S.hidden=true;const el=pend;pend=null;if(S._toast){S._toast='';const done=()=>{try{window.addRedeemed&&addRedeemed(r.t)}catch(x){}window.__rdxShow&&__rdxShow({title:r.t,cost:r.cost||0})};if(k==='card'&&window.openMPin){openMPin(done)}else done();return}orig&&orig(el)});
  if(window.addSwipe)addSwipe(()=>S.hidden?null:S.querySelector('.pfp'),()=>{S.hidden=true});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#rcBtn');const r=window._rcp;if(!b||!r||r.rcase!=='card'||!S.hidden)return;if((b.dataset.a||'').startsWith('toast:')){e.stopImmediatePropagation();e.preventDefault();open('card',null);S._toast=b.dataset.a.slice(6)}},true);
  const orig=window.openRedeem;window.openRedeem=el=>{const r=window._rcp;const k=r&&r.rcase;if(k==='code'||k==='list'||k==='card'){if(window.MP&&(r.cost||0)>MP.v){window.toast&&toast('M Point ไม่เพียงพอ');return}open(k,el);return}return orig&&orig(el)};
