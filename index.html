@@ -62,6 +62,19 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #lgSheet .lgo .lgf{width:28px;height:28px}
 #lgSheet .lgn{flex:1;display:flex;flex-direction:column;font-size:16px;font-weight:500;line-height:24px}#lgSheet .lgn small{font-size:13px;font-weight:400;line-height:18px;color:#767676}
 #lgSheet .lgr{width:22px;height:22px;border-radius:50%;border:2px solid #c4c4c4;box-sizing:border-box}#lgSheet .lgr.on{border:7px solid #bb0000}
+#rqs{position:absolute;inset:0;z-index:60;font-family:'IBM Plex Sans Thai',sans-serif;color:#252525}
+#rqs .pss{position:absolute;inset:0;background:rgba(37,37,37,.8);animation:fd .2s}#rqs .pfp{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;overflow:hidden;animation:su .28s cubic-bezier(.2,.8,.2,1);max-height:85%;display:flex;flex-direction:column}
+#rqs .psh{width:30px;height:6px;border-radius:9999px;background:#d9d9d9;margin:16px auto 0;flex:none}
+#rqs .rqt{font-size:18px;font-weight:600;line-height:28px;padding:16px 16px 8px;flex:none}
+#rqs .rqb{overflow-y:auto;padding:0 16px}
+#rqs .rqin{display:flex;align-items:center;height:48px;border:1px solid #e3e3e3;border-radius:8px;padding:0 12px;gap:8px;margin-top:4px}#rqs .rqin:focus-within{border-color:#252525}
+#rqs .rqin input{flex:1;border:0;outline:0;font:400 16px/24px 'IBM Plex Sans Thai',sans-serif;color:#252525;min-width:0;background:none}
+#rqs .rqh{font-size:12px;line-height:18px;color:#767676;margin:6px 0 0}
+#rqs .rqo{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;border-bottom:1px solid #f0f0f0;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#252525}
+#rqs .rqo:last-child{border-bottom:0}#rqs .rqo img{width:48px;height:30px;border-radius:4px;object-fit:cover;flex:none}
+#rqs .rqn{flex:1;display:flex;flex-direction:column;font-size:14px;font-weight:500;line-height:22px}#rqs .rqn small{font-size:12px;font-weight:400;line-height:18px;color:#767676}
+#rqs .rqr{width:22px;height:22px;border-radius:50%;border:2px solid #c4c4c4;box-sizing:border-box;flex:none}#rqs .rqo.on .rqr{border:7px solid #bb0000}
+#rqs .rqf{padding:16px 16px 34px;flex:none}#rqs .rqf button{width:100%;height:48px;border:0;border-radius:999px;background:#bb0000;color:#fff;font:600 14px/23px 'IBM Plex Sans Thai',sans-serif;cursor:pointer}#rqs .rqf button:disabled{background:#e3e3e3;color:#a2a2a2;cursor:default}
 </style>
 <style>
 html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -2688,7 +2701,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 .ptx [data-tk~=aabox].err,.ptx [data-tk~=ropidbox].err,.ptx [data-tk~=ropfnbox].err,.ptx [data-tk~=roplnbox].err{border:1px solid #bb0000!important}
 .ptx [data-tk~=ropid] input,.ptx [data-tk~=ropfn] input,.ptx [data-tk~=ropln] input{font-size:16px;height:24px}.ptx [data-tk~=ropid] input::placeholder,.ptx [data-tk~=ropfn] input::placeholder,.ptx [data-tk~=ropln] input::placeholder{color:#767676}
 </style>
-<div id="lgSheet" hidden><div class="pss"></div><div class="pfp"><div class="psh"></div><div class="lgt">เลือกภาษา <span>/ Select language</span></div><button class="lgo" data-l="th"><span class="lgf"><svg viewBox="0 0 30 30" width="100%" height="100%"><rect width="30" height="30" fill="#A51931"/><rect y="5" width="30" height="20" fill="#F4F5F8"/><rect y="10" width="30" height="10" fill="#2D2A4A"/></svg></span><span class="lgn">ไทย<small>Thai</small></span><i class="lgr on"></i></button><button class="lgo" data-l="en"><span class="lgf"><svg viewBox="0 0 30 30" width="100%" height="100%"><rect width="30" height="30" fill="#012169"/><path d="M0 0L30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M15 0V30M0 15H30" stroke="#fff" stroke-width="10"/><path d="M15 0V30M0 15H30" stroke="#C8102E" stroke-width="6"/></svg></span><span class="lgn">English<small>อังกฤษ</small></span><i class="lgr"></i></button><div style="height:34px"></div></div></div><div id="ptFull" hidden><div class="pss"></div><div class="pfp"><div class="psh"></div><div class="pfi"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#fff4e5"/><circle cx="28" cy="28" r="16" fill="none" stroke="#e08a00" stroke-width="3"/><path d="M28 20v9" stroke="#e08a00" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="35" r="2" fill="#e08a00"/></svg></div><div class="pft" id="ptFullT">เดือนนี้โอนครบแล้ว</div><div class="pfb" id="ptFullB"></div><div class="psf"><button id="ptFullOk">ตกลง</button></div></div></div><div id="mpin" hidden><button class="mpb" data-pk="back" aria-label="ย้อนกลับ"><img src="s/pinback.png" width="32" height="32" alt=""></button>
+<div id="rqs" hidden><div class="pss"></div><div class="pfp"><div class="psh"></div><div class="rqt"></div><div class="rqb"></div><div class="rqf"><button id="rqGo" disabled>ยืนยัน</button></div></div></div><div id="lgSheet" hidden><div class="pss"></div><div class="pfp"><div class="psh"></div><div class="lgt">เลือกภาษา <span>/ Select language</span></div><button class="lgo" data-l="th"><span class="lgf"><svg viewBox="0 0 30 30" width="100%" height="100%"><rect width="30" height="30" fill="#A51931"/><rect y="5" width="30" height="20" fill="#F4F5F8"/><rect y="10" width="30" height="10" fill="#2D2A4A"/></svg></span><span class="lgn">ไทย<small>Thai</small></span><i class="lgr on"></i></button><button class="lgo" data-l="en"><span class="lgf"><svg viewBox="0 0 30 30" width="100%" height="100%"><rect width="30" height="30" fill="#012169"/><path d="M0 0L30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M15 0V30M0 15H30" stroke="#fff" stroke-width="10"/><path d="M15 0V30M0 15H30" stroke="#C8102E" stroke-width="6"/></svg></span><span class="lgn">English<small>อังกฤษ</small></span><i class="lgr"></i></button><div style="height:34px"></div></div></div><div id="ptFull" hidden><div class="pss"></div><div class="pfp"><div class="psh"></div><div class="pfi"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#fff4e5"/><circle cx="28" cy="28" r="16" fill="none" stroke="#e08a00" stroke-width="3"/><path d="M28 20v9" stroke="#e08a00" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="35" r="2" fill="#e08a00"/></svg></div><div class="pft" id="ptFullT">เดือนนี้โอนครบแล้ว</div><div class="pfb" id="ptFullB"></div><div class="psf"><button id="ptFullOk">ตกลง</button></div></div></div><div id="mpin" hidden><button class="mpb" data-pk="back" aria-label="ย้อนกลับ"><img src="s/pinback.png" width="32" height="32" alt=""></button>
 <img class="mpl" src="s/pinlogo.png" alt="M Card"><div class="mpt">กรอกรหัส M PIN</div><div class="mps">กรุณาระบุรหัส M PIN 6 หลัก ของคุณ</div>
 <div class="mpd"><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="mpf" data-pk="forgot">ลืม M PIN</button><button data-pk="1" style="left:20px;top:536px">1</button><button data-pk="2" style="left:146.5px;top:536px">2</button><button data-pk="3" style="left:273px;top:536px">3</button><button data-pk="4" style="left:20px;top:612px">4</button><button data-pk="5" style="left:146.5px;top:612px">5</button><button data-pk="6" style="left:273px;top:612px">6</button><button data-pk="7" style="left:20px;top:688px">7</button><button data-pk="8" style="left:146.5px;top:688px">8</button><button data-pk="9" style="left:273px;top:688px">9</button><button data-pk="fp" style="left:20px;top:764px"><img src="s/pinfp.png" alt="สแกนลายนิ้วมือ" width="32" height="32"></button><button data-pk="0" style="left:146.5px;top:764px">0</button><button data-pk="del" style="left:273px;top:764px"><img src="s/pindel.png" alt="ลบ" width="32" height="32"></button></div><div id="mcam" hidden><video playsinline muted autoplay></video><div class="cfk"></div><div class="cmask"></div>
 <button class="cx" aria-label="ปิด"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -3037,7 +3050,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797912440';
+ window.BUILD='1797912658';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5411,6 +5424,26 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   document.getElementById('lgFlag').innerHTML=o.querySelector('.lgf').innerHTML;document.getElementById('lgName').textContent=L==='th'?'ไทย':'English';
   setTimeout(()=>{S.hidden=true;window.toast&&toast(L==='th'?'เปลี่ยนภาษาเป็นไทยแล้ว':'Language changed to English')},220)});
  if(window.addSwipe)addSwipe(()=>S.hidden?null:S.querySelector('.pfp'),()=>{S.hidden=true});
+})();
+</script><script>
+/* redeem cases: Secret Code / List (The Mall branches) / Require specific card -> sheet before M PIN */
+(function(){const S=document.getElementById('rqs');if(!S)return;const T=S.querySelector('.rqt'),B=S.querySelector('.rqb'),G=document.getElementById('rqGo');let pend=null,val=null;
+ const BR=['เดอะมอลล์ไลฟ์สโตร์ บางกะปิ','เดอะมอลล์ไลฟ์สโตร์ ท่าพระ','เดอะมอลล์ไลฟ์สโตร์ งามวงศ์วาน','เดอะมอลล์ไลฟ์สโตร์ บางแค','เดอะมอลล์ โคราช','พารากอน ดีพาร์ทเม้นท์ สโตร์','ดิ เอ็มโพเรียม','ดิ เอ็มควอเทียร์','บลูพอร์ต หัวหิน'];
+ const CD=[['บัตรเครดิตธนาคารกรุงเทพ เอ็ม วีซ่า','4512 •••• •••• 8172','mb/BBLM_Live.jpg'],['บัตรเครดิตธนาคารกรุงเทพ เอ็ม วีซ่า (บัตรเสริม)','4512 •••• •••• 5521','mb/BBLM_Live.jpg']];
+ const esc=x=>String(x).replace(/</g,'&lt;');
+ function list(items,sub){B.innerHTML=items.map((x,i)=>'<button class="rqo" data-i="'+i+'">'+(x[2]?'<img src="'+x[2]+'" alt="">':'')+'<span class="rqn">'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</span><i class="rqr"></i></button>').join('')}
+ function open(kind,el){pend=el;val=null;if(kind!=='card')S._toast='';G.disabled=true;
+  if(kind==='code'){T.textContent='กรอกรหัส';B.innerHTML='<div class="rqin"><input id="rqCode" placeholder="กรอกรหัส Secret Code" autocomplete="off"></div><p class="rqh">รหัสจะได้รับจากร้านค้าหรือช่องทางที่ร่วมรายการ</p><div style="height:8px"></div>';
+   const inp=B.querySelector('input');inp.addEventListener('input',()=>{val=inp.value.trim();G.disabled=!val});setTimeout(()=>inp.focus(),300)}
+  else if(kind==='list'){T.textContent='เลือกสาขา';list(BR.map(b=>[b]))}
+  else{T.textContent='เลือกบัตร';list(CD)}
+  S.dataset.k=kind;S.hidden=false}
+ B.addEventListener('click',e=>{const o=e.target.closest('.rqo');if(!o)return;B.querySelectorAll('.rqo').forEach(x=>x.classList.toggle('on',x===o));val=+o.dataset.i;G.disabled=false});
+ S.querySelector('.pss').addEventListener('click',()=>S.hidden=true);
+ G.addEventListener('click',()=>{if(G.disabled)return;const k=S.dataset.k;const r=window._rcp||{};r._pick=k==='code'?val:(k==='list'?BR[val]:CD[val][0]+' '+CD[val][1]);S.hidden=true;const el=pend;pend=null;if(S._toast){const m=S._toast;S._toast='';window.toast&&toast(m);return}orig&&orig(el)});
+ if(window.addSwipe)addSwipe(()=>S.hidden?null:S.querySelector('.pfp'),()=>{S.hidden=true});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#rcBtn');const r=window._rcp;if(!b||!r||r.rcase!=='card'||!S.hidden)return;if((b.dataset.a||'').startsWith('toast:')){e.stopImmediatePropagation();e.preventDefault();open('card',null);S._toast=b.dataset.a.slice(6)}},true);
+ const orig=window.openRedeem;window.openRedeem=el=>{const r=window._rcp;const k=r&&r.rcase;if(k==='code'||k==='list'||k==='card'){if(window.MP&&(r.cost||0)>MP.v){window.toast&&toast('M Point ไม่เพียงพอ');return}open(k,el);return}return orig&&orig(el)};
 })();
 </script></body>
 </html>
