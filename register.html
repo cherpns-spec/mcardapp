@@ -73,6 +73,25 @@ html,body{margin:0;background:#eceef2;font-family:'IBM Plex Sans Thai',sans-seri
 .rs a{color:#ff7a00;font-weight:600;cursor:pointer}
 .done{text-align:center;padding-top:80px}
 .done .ok{width:88px;height:88px;border-radius:50%;background:#eaf6ec;display:grid;place-items:center;margin:0 auto}
+.st{display:none;background:#fff;min-height:100vh}
+@media(min-width:600px){.st{min-height:760px}}
+.st.on{display:block}
+.st .nav{position:relative;height:56px;margin-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0000000f}
+.st .nav .bk{position:absolute;left:16px;top:12px}
+.st .nav h2{margin:0;font-size:18px;line-height:28px;font-weight:600}
+.st .wrap{padding:24px 20px 24px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px #0000001a;padding:14px 20px;display:flex;align-items:center;gap:12px;min-height:56px}
+.card .tx{flex:1;min-width:0}.card b{display:block;font-size:14px;line-height:23px;font-weight:600}.card span{display:block;font-size:14px;line-height:23px;color:#a2a2a2;margin-top:4px}
+.sw{flex:none;width:46px;height:26px;border-radius:999px;background:#9e9e9e;position:relative;cursor:pointer;transition:background .2s;border:0;padding:0}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:#252525}.sw.on:after{transform:translateX(20px)}
+.tgl{display:flex;gap:2px;padding:4px;border-radius:999px;background:#f5f5f5}
+.tgl button{display:flex;align-items:center;gap:6px;height:32px;border:0;background:none;color:#767676;font-weight:500;font-size:14px;line-height:22px;font-family:inherit;padding:6px 12px 6px 6px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.tgl button.on{background:#252525;color:#fff}.tgl .fl{width:20px;height:20px}
+.card.lk{cursor:pointer}
+.so{display:block;width:100%;height:50px;border:1px solid #d9d9d9;border-radius:999px;background:#fff;font:500 14px/22px inherit;font-family:inherit;color:#252525;cursor:pointer;margin-top:6px}
+.del{display:block;margin:40px auto 0;border:0;background:none;color:#a2a2a2;font:400 14px/22px inherit;font-family:inherit;cursor:pointer}
+.st .ver{margin-top:40px}
 </style>
 </head>
 <body>
@@ -140,6 +159,20 @@ html,body{margin:0;background:#eceef2;font-family:'IBM Plex Sans Thai',sans-seri
  </div>
 </section>
 
+<section class="st" id="s4">
+ <div class="nav"><button class="bk" id="bk4" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#252525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 data-k="stT"></h2></div>
+ <div class="wrap">
+  <div class="card"><div class="tx"><b data-k="stLang"></b></div><div class="tgl" role="group" aria-label="Language"><button data-l="th"><span class="fl"><svg viewBox="0 0 30 30" width="100%" height="100%"><rect width="30" height="30" fill="#A51931"/><rect y="5" width="30" height="20" fill="#F4F5F8"/><rect y="10" width="30" height="10" fill="#2D2A4A"/></svg></span>TH</button><button data-l="en"><span class="fl"><svg viewBox="0 0 30 30" width="100%" height="100%"><rect width="30" height="30" fill="#012169"/><path d="M0 0L30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M15 0V30M0 15H30" stroke="#fff" stroke-width="10"/><path d="M15 0V30M0 15H30" stroke="#C8102E" stroke-width="6"/></svg></span>EN</button></div></div>
+  <div class="card"><div class="tx"><b data-k="st1"></b><span data-k="st1d"></span></div><button class="sw on" aria-pressed="true"></button></div>
+  <div class="card"><div class="tx"><b data-k="st2"></b><span data-k="st2d"></span></div><button class="sw" aria-pressed="false"></button></div>
+  <div class="card"><div class="tx"><b data-k="st3"></b><span data-k="st3d"></span></div><button class="sw" aria-pressed="false"></button></div>
+  <div class="card"><div class="tx"><b data-k="st4"></b></div><button class="sw" aria-pressed="false"></button></div>
+  <div class="card lk" id="pin"><div class="tx"><b data-k="st5"></b></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#252525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+  <button class="so" id="so" data-k="stOut"></button>
+  <button class="del" id="del" data-k="stDel"></button>
+  <p class="ver" data-k="ver"></p>
+ </div>
+</section>
 </div>
 
 <div class="sheet" id="sh"><div class="sc"></div><div class="pn"><div class="hd"><h3 id="shT"></h3><button class="x" id="shX" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#252525" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="ct" id="shC"></div><div class="ft"><button class="btn" id="shOk"></button></div></div></div>
@@ -159,7 +192,7 @@ en:{skip:'Skip',title:'Welcome to<br>M Card Membership',tabTh:'Apply with Thai I
  tcB:['M Card membership is free of charge and open to Thai nationals and foreigners aged 7 years and above.','Members earn M Point from eligible purchases at participating stores of The Mall Group.','The company reserves the right to change terms and privileges without prior notice.'],
  ppB:['The Mall Group collects your personal data to provide membership services.','You can review, correct or withdraw your consent at any time in the M Card App.'],
  infoB:['This consent is optional. You can still apply for M Card without it, and you can change it later in Settings.'],
- skipT:'Skipped to Home (prototype)',chatT:'Opening Live Chat (prototype)',scanT:'Opening camera to scan (prototype)',needAgree:'Please accept the Terms & Conditions',fill:'Please complete the required fields',sent:'OTP sent'},
+ skipT:'Skipped to Home (prototype)',stT:'Setting',stLang:'Language',st1:'Get privileges in our store',st1d:'Turn on Blutooth to receive news and privileges when you are in our stores',st2:'Get privileges by location',st2d:'Turn on location services (GPS) to find promotions or privileages from partners in nearby location',st3:'Get notification',st3d:'Turn on notification to get promotions, privileges and M Point via application',st4:'Enable fingerLog or Face ID',st5:'Change M Pin',stOut:'Sign out',stDel:'Delete Account',pinT:'Change M PIN (prototype)',outT:'Signed out (prototype)',delT:'Delete account (prototype)',chatT:'Opening Live Chat (prototype)',scanT:'Opening camera to scan (prototype)',needAgree:'Please accept the Terms & Conditions',fill:'Please complete the required fields',sent:'OTP sent'},
 th:{skip:'ข้าม',title:'ยินดีต้อนรับสู่<br>สมาชิก M Card',tabTh:'สมัครด้วยบัตรประชาชน',tabFr:'For Foreigner',idno:'เลขบัตรประชาชน*',ct:'อีเมลหรือเบอร์โทรศัพท์มือถือ*',pp:'Passport number*',natPh:'Nationality*',ct2:'Email or mobile number*',sc:'รหัสลับ (Secret code)',
  eId:'กรุณากรอกเลขบัตรประชาชน 13 หลักให้ถูกต้อง',eCt:'กรุณากรอกอีเมลหรือเบอร์มือถือ 10 หลักให้ถูกต้อง',ePp:'Please enter your passport number',eCt2:'Please enter a valid email or mobile number',
  agree:'ฉันยอมรับ <a data-doc="tc">ข้อกำหนดและเงื่อนไข</a> และ <a data-doc="pp">นโยบายความเป็นส่วนตัว</a>',
@@ -172,16 +205,16 @@ th:{skip:'ข้าม',title:'ยินดีต้อนรับสู่<br>
  tcB:['สมัครสมาชิก M Card ฟรี สำหรับคนไทยและชาวต่างชาติ อายุ 7 ปีขึ้นไป','สมาชิกได้รับ M Point จากการซื้อสินค้าที่ร่วมรายการในเครือเดอะมอลล์ กรุ๊ป','บริษัทฯ ขอสงวนสิทธิ์ในการเปลี่ยนแปลงเงื่อนไขและสิทธิประโยชน์โดยไม่ต้องแจ้งให้ทราบล่วงหน้า'],
  ppB:['เดอะมอลล์ กรุ๊ป เก็บรวบรวมข้อมูลส่วนบุคคลเพื่อให้บริการสมาชิก','ท่านสามารถตรวจสอบ แก้ไข หรือถอนความยินยอมได้ตลอดเวลาในแอป M Card'],
  infoB:['ความยินยอมนี้ไม่บังคับ ท่านยังสมัคร M Card ได้แม้ไม่ให้ความยินยอม และเปลี่ยนแปลงภายหลังได้ในหน้าการตั้งค่า'],
- skipT:'ข้ามไปหน้าแรก (จำลอง)',chatT:'กำลังเปิดแชทกับเจ้าหน้าที่ (จำลอง)',scanT:'กำลังเปิดกล้องเพื่อสแกน (จำลอง)',needAgree:'กรุณายอมรับข้อกำหนดและเงื่อนไข',fill:'กรุณากรอกข้อมูลที่จำเป็นให้ครบ',sent:'ส่งรหัส OTP แล้ว'}};
+ skipT:'ข้ามไปหน้าแรก (จำลอง)',stT:'การตั้งค่า',stLang:'ภาษา',st1:'รับสิทธิพิเศษในศูนย์การค้า',st1d:'เปิดบลูทูธเพื่อรับข่าวสารและสิทธิพิเศษต่างๆ จากร้านค้าภายในศูนย์การค้า',st2:'รับสิทธิพิเศษบริเวณใกล้เคียง',st2d:'เปิด Location Service (GPS) เพื่อค้นหาโปรโมชันหรือร้านค้าในพื้นที่ใกล้เคียง',st3:'รับข่าวสารและโปรโมชัน',st3d:'เพื่อรับการแจ้งเตือน แจ้งโปรโมชัน สิทธิพิเศษ คะแนนสะสม ทางแอปพลิเคชัน',st4:'เปิดใช้งาน Touch ID และ Face ID',st5:'เปลี่ยน M PIN',stOut:'ออกจากระบบ',stDel:'ลบบัญชี',pinT:'เปลี่ยน M PIN (จำลอง)',outT:'ออกจากระบบแล้ว (จำลอง)',delT:'ลบบัญชี (จำลอง)',chatT:'กำลังเปิดแชทกับเจ้าหน้าที่ (จำลอง)',scanT:'กำลังเปิดกล้องเพื่อสแกน (จำลอง)',needAgree:'กรุณายอมรับข้อกำหนดและเงื่อนไข',fill:'กรุณากรอกข้อมูลที่จำเป็นให้ครบ',sent:'ส่งรหัส OTP แล้ว'}};
 const NAT=[['American','อเมริกัน'],['Australian','ออสเตรเลีย'],['British','อังกฤษ'],['Cambodian','กัมพูชา'],['Chinese','จีน'],['French','ฝรั่งเศส'],['German','เยอรมัน'],['Indian','อินเดีย'],['Indonesian','อินโดนีเซีย'],['Japanese','ญี่ปุ่น'],['Korean','เกาหลี'],['Lao','ลาว'],['Malaysian','มาเลเซีย'],['Myanmar','เมียนมา'],['Filipino','ฟิลิปปินส์'],['Singaporean','สิงคโปร์'],['Vietnamese','เวียดนาม'],['Other','อื่นๆ']];
-const $=id=>document.getElementById(id);let L='en',tab='th',touched={};const EL=()=>tab==='fr'?'en':L;
+const $=id=>document.getElementById(id);let L='en',tab='th',touched={};let scr='s1';const EL=()=>tab==='fr'&&scr!=='s4'?'en':L;
 try{L=localStorage.getItem('mc_reg_lang')||'en'}catch(e){}
 function apply(){const t=T[EL()];document.documentElement.lang=EL();
  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(t[k]!=null)e.innerHTML=t[k]});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
  const sel=$('nat'),v=sel.value;sel.innerHTML='<option value="" disabled '+(v?'':'selected')+'>'+t.natPh+'</option>'+NAT.map((n,i)=>'<option value="'+i+'"'+(v===String(i)?' selected':'')+'>'+n[0]+'</option>').join('');
- document.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));resendTxt();validate()}
-document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{if(L===b.dataset.l)return;L=b.dataset.l;try{localStorage.setItem('mc_reg_lang',L)}catch(e){}apply()});
+ document.querySelectorAll('.tg button,.tgl button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));resendTxt();validate()}
+document.querySelectorAll('.tg button,.tgl button').forEach(b=>b.onclick=()=>{if(L===b.dataset.l)return;L=b.dataset.l;try{localStorage.setItem('mc_reg_lang',L)}catch(e){}apply()});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('fTh').hidden=tab!=='th';$('fFr').hidden=tab!=='fr';touched={};apply()});
 const fmtId=v=>{v=v.replace(/\D/g,'').slice(0,13);const p=[1,4,5,2,1];let o='',i=0;for(const n of p){if(i>=v.length)break;o+=(o?' ':'')+v.substr(i,n);i+=n}return o};
 const okId=v=>{v=v.replace(/\D/g,'');if(v.length!==13)return false;let s=0;for(let i=0;i<12;i++)s+=+v[i]*(13-i);return (11-s%11)%10===+v[12]};
@@ -198,12 +231,12 @@ function validate(){let ok;
  else{const a=$('pp').value.trim().length>=6,b=$('nat').value!=='',c=okCt2($('ct2').value);setErr('wPp','ePp',!!touched.pp&&!a);setErr('wCt2','eCt2',!!touched.ct2&&!c);ok=a&&b&&c}
  ok=ok&&CK.agree;$('go').classList.toggle('on',!!ok);return ok}
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-$('skip').onclick=()=>toast(T[EL()].skipT);$('chat').onclick=()=>toast(T[EL()].chatT);$('scan').onclick=()=>toast(T[EL()].scanT);
+$('skip').onclick=()=>show('s4');$('bk4').onclick=()=>show('s1');document.querySelectorAll('#s4 .sw').forEach(w=>w.onclick=()=>{w.classList.toggle('on');w.setAttribute('aria-pressed',w.classList.contains('on'))});$('pin').onclick=()=>toast(T[EL()].pinT);$('so').onclick=()=>toast(T[EL()].outT);$('del').onclick=()=>toast(T[EL()].delT);$('chat').onclick=()=>toast(T[EL()].chatT);$('scan').onclick=()=>toast(T[EL()].scanT);
 function sheet(title,paras){$('shT').textContent=title;$('shC').innerHTML=paras.map(p=>'<p>'+p+'</p>').join('');$('shOk').textContent=T[EL()].ok;$('sh').classList.add('on')}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d){e.preventDefault();const k=d.dataset.doc;sheet(T[EL()][k+'T'],T[EL()][k+'B'])}
  const i=e.target.closest('[data-info]');if(i){e.preventDefault();sheet(T[EL()].infoT,T[EL()].infoB.concat([T[EL()][i.dataset.info]]))}});
 ['shX','shOk'].forEach(id=>$(id).onclick=()=>$('sh').classList.remove('on'));document.querySelector('#sh .sc').onclick=()=>$('sh').classList.remove('on');
-function show(id){['s1','s2','s3'].forEach(s=>{const el=$(s);if(s==='s1')el.style.display=id==='s1'?'':'none';else el.classList.toggle('on',s===id)});scrollTo(0,0)}
+function show(id){scr=id;['s1','s2','s3','s4'].forEach(s=>{const el=$(s);if(s==='s1')el.style.display=id==='s1'?'':'none';else el.classList.toggle('on',s===id)});apply();scrollTo(0,0)}
 $('go').onclick=()=>{if(!validate()){if(!CK.agree&&(tab==='th'?okId($('idno').value)&&okCt($('ct').value):true))toast(T[EL()].needAgree);else{touched={idno:1,ct:1,pp:1,ct2:1};validate();toast(T[EL()].fill)}return}
  const to=tab==='th'?$('ct').value.trim():$('ct2').value.trim();$('otpTo').textContent=to.includes('@')?to:to.replace(/\D/g,'').replace(/^(\d{3})\d+(\d{4})$/,'$1-xxx-$2');buildOtp();show('s2');startResend();toast(T[EL()].sent)};
 $('bk2').onclick=()=>show('s1');$('again').onclick=()=>{location.reload()};
