@@ -3141,7 +3141,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797939900';
+ window.BUILD='1797940100';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5579,7 +5579,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  let built=false;function build(){if(built)return;built=true;document.getElementById('mwGrid').innerHTML=MPR.slice(0,10).map(card).join('');document.getElementById('mlGrid').innerHTML=MPR.map(card).join('')}
  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#S-mpw [data-mwr],#S-mpl [data-mwr]');if(c){e.stopImmediatePropagation();e.preventDefault();openRcp(+c.dataset.mwr);return}
   const a=e.target.closest&&e.target.closest('#S-mpw [data-mwall]');if(a){e.stopImmediatePropagation();e.preventDefault();build();specPush('mpl')}},true);
- let ctier='white',ctab='';function cRender(){const cats=MPC[ctier]||[];document.getElementById('mcTabs').innerHTML=cats.map(c=>'<button data-mctab="'+c.k+'" class="'+(c.k===ctab?'on':'')+'">'+c.n+'</button>').join('');
+ let ctier='white',ctab='';function cRender(){const cats=MPC[ctier]||[];document.getElementById('mcTabs').innerHTML=cats.map(c=>{const ix=(PKM[ctier]||[]).indexOf(c.k),it=T[ctier].items[ix];return '<button data-mctab="'+c.k+'" class="'+(c.k===ctab?'on':'')+'">'+(it?it[1].replace(/([\u0E00-\u0E7F])\n/g,'$1').replace(/\n/g,' '):c.n)+'</button>'}).join('');
   const c=cats.find(x=>x.k===ctab)||cats[0];document.getElementById('mcGrid').innerHTML=c&&c.ids.length?c.ids.map(id=>card(MPCD[id])).join(''):'<div class="mcempty">ยังไม่มีคูปองในหมวดนี้</div>';const sc2=document.querySelector('#S-mpc .mlsc');if(sc2)sc2.scrollTop=0;
   const tb=document.getElementById('mcTabs'),b=tb.querySelector('.on');if(b)tb.scrollLeft=Math.max(0,b.offsetLeft-(tb.clientWidth-b.offsetWidth)/2)}
  document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('#S-mpw [data-mpk]');if(k){e.stopImmediatePropagation();ctier=cur;ctab=k.dataset.mpk;document.getElementById('mcTitle').textContent='M Power '+T[cur].name;const bn=document.getElementById('mcBn');bn.className='mcbn '+cur;document.getElementById('mcBnT').textContent=T[cur].name.toUpperCase();document.getElementById('mcBnI').src=T[cur].img;specPush('mpc');cRender();return}
