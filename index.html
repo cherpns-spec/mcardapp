@@ -361,11 +361,11 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 <style id="mpwCss">
 #mpw{position:absolute;inset:0;z-index:58;background:#fff;display:flex;flex-direction:column;font-family:'IBM Plex Sans Thai',sans-serif;color:#16181d;animation:fd .2s}
 #mpw[hidden]{display:none}
-#mpw .mwtop{flex:none;height:52px;margin-top:max(0px,var(--topcut,54px));display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff}
+#mpw .mwph0{position:absolute;left:0;right:0;top:0;z-index:5;background:#fff;padding-top:max(0px,var(--topcut,54px));transition:transform .32s cubic-bezier(.22,.61,.36,1);will-change:transform}#mpw .mwph0.hide{transform:translate3d(0,-100%,0)}#mpw .mwtop{height:52px;display:flex;align-items:center;gap:8px;padding:0 16px}
 #mpw .mwtop button{width:32px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
 #mpw .mwtop button img{width:32px;height:32px}
 #mpw .mwtop h3{margin:0;font-size:18px;font-weight:600;line-height:26px;color:#252525}
-#mpw .mwsc{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#mpw .mwsc{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-top:calc(52px + max(0px,var(--topcut,54px)))}
 #mpw .mwhero{position:relative;height:176px;background:url(mp/hero.jpg) center/cover;color:#fff}
 #mpw .mwhero .eb{position:absolute;left:20px;top:20px;font-size:12px;font-weight:600;line-height:16px;opacity:.8}
 #mpw .mwhero .tt{position:absolute;left:20px;top:42px;font-size:28px;font-weight:700;line-height:40px}
@@ -415,7 +415,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 #mpw .mwrc .t{margin-top:8px;font-size:12px;line-height:18px;color:#252525;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mpw .mwrc .d{font-size:14px;font-weight:600;line-height:22px;color:#252525;height:44px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #mpw .mwrc .s{margin-top:2px;display:flex;align-items:center;gap:4px;font-size:14px;line-height:22px;color:#252525}#mpw .mwrc .s img{width:16px;height:16px}
-#mpw .mwft{flex:none;background:#fff;padding:8px 16px max(16px,env(safe-area-inset-bottom))}
+#mpw .mwft{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #e3e3e3,0 -6px 16px #0000000d;transform:translate3d(0,100%,0);transition:transform .32s cubic-bezier(.22,.61,.36,1);will-change:transform}#mpw .mwft.show{transform:none}#mpw .mwft.inflow{position:static;transform:none;box-shadow:none;border-top:1px solid #e3e3e3}
 #mpw .mwft button{width:100%;height:50px;border:0;border-radius:36px;background:#bb0000;color:#fff;font:600 16px/24px 'IBM Plex Sans Thai',sans-serif;cursor:pointer}
 </style>
 </head>
@@ -3112,7 +3112,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1797929000';
+ window.BUILD='1797930000';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5289,7 +5289,7 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #cstm ol{margin:0 0 24px;padding-left:20px;font-size:14px;line-height:22px}
 </style>
 <div id="mpw" hidden>
-<div class="mwtop"><button data-mw="back" aria-label="ย้อนกลับ"><img src="mp/back.png" alt=""></button><h3>สิทธิพิเศษ M Power</h3></div>
+<div class="mwph0"><div class="mwtop"><button data-mw="back" aria-label="ย้อนกลับ"><img src="mp/back.png" alt=""></button><h3>สิทธิพิเศษ M Power</h3></div></div>
 <div class="mwsc">
  <div class="mwhero"><div class="eb">M POWER</div><div class="tt">BLUE</div><div class="mwpill"><b>สถานะ Blue</b><span>&nbsp;· ใช้ได้ถึง 31 ธ.ค. 2570</span></div></div>
  <div class="mwcard">
@@ -5304,8 +5304,9 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  </div>
  <div class="mwsec"><h4>สิทธิพิเศษตามระดับ</h4><div class="mwpc"><div class="mwtabs" id="mwTabs"></div><div id="mwBody"></div></div></div>
  <div class="mwrw"><div class="mwrh"><h4>My M Power Rewards</h4><button aria-label="ดูทั้งหมด"><img src="mp/more.png" alt=""></button></div><div class="mwgrid"><div class="mwrc"><img class="p" src="mp/r1.jpg" alt=""><div class="t">ทองสมิทธ์</div><div class="d">E-Coupon มูลค่า 200 บาท</div><div class="s">รับฟรี</div></div><div class="mwrc"><img class="p" src="mp/r4.jpg" alt=""><div class="t">รีสอร์ท & โรงแรม</div><div class="d">ส่วนลดค่าที่พัก</div><div class="s"><img src="mp/pt.png" alt="">1</div></div><div class="mwrc"><img class="p" src="mp/r2.jpg" alt=""><div class="t">ARMANI Beauty</div><div class="d">น้ำหอม 1.2 ML</div><div class="s">รับฟรี</div></div><div class="mwrc"><img class="p" src="mp/r5.jpg" alt=""><div class="t">สิทธิพิเศษเดือนเกิด</div><div class="d">ส่วนลดเพิ่ม 30%</div><div class="s">รับสิทธิ์</div></div><div class="mwrc"><img class="p" src="mp/r3.jpg" alt=""><div class="t">ชานมไข่มุก</div><div class="d">รับเครื่องดื่ม 1 แก้ว</div><div class="s"><img src="mp/pt.png" alt="">9</div></div><div class="mwrc"><img class="p" src="mp/r6.jpg" alt=""><div class="t">สิทธิพิเศษเดือนเกิด</div><div class="d">ส่วนลด 30%</div><div class="s">รับสิทธิ์</div></div></div></div>
+<div class="mwft inflow"><button>สิทธิพิเศษ M Power</button></div>
 </div>
-<div class="mwft"><button>สิทธิพิเศษ M Power</button></div>
+<div class="mwft show"><button>สิทธิพิเศษ M Power</button></div>
 </div><div id="csa" class="csov" hidden><div class="csbg"></div>
 <div class="cstop"><button data-cs="aback" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4m6-6-6 6 6 6" stroke="#252525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3>แลกคูปองเงินสด</h3></div>
 <div class="cssc">
@@ -5533,7 +5534,15 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   const chip=t.st==='lock'?'<span class="mwchip">'+IC.lock+'<span>ยังไม่ปลดล็อก</span></span>':'';
   document.getElementById('mwBody').innerHTML='<div class="mwph"><div>'+h+cap+'</div>'+chip+'</div><div class="mwic">'+t.items.map(x=>'<div><div class="bx" style="background:'+t.bg+';color:'+t.fg+'">'+IC[x[0]]+'</div><span style="color:'+t.tx+'">'+x[1]+'</span></div>').join('')+'</div>'}
  function days(){const n=new Date(),e=new Date(n.getFullYear(),11,31),d=Math.max(0,Math.round((e-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5));const el=document.getElementById('mwDays');if(el)el.textContent='ภายใน 31 ธ.ค. 2569 · เหลือ '+d+' วัน'}
- window.openMPW=()=>{cur='blue';tabs();body();days();W.querySelector('.mwsc').scrollTop=0;W.querySelector('.mwgrid').scrollLeft=0;W.hidden=false};
+ const PH=document.getElementById('phone');if(PH&&W.parentElement!==PH)PH.appendChild(W);
+ const sc=W.querySelector('.mwsc'),hd=W.querySelector('.mwph0'),bar=W.querySelector('.mwft:not(.inflow)'),inf=W.querySelector('.mwft.inflow');let last=0,acc=0,dir=0,tk=false;const TH=28;
+ function set(v){bar.classList.toggle('show',v);hd.classList.toggle('hide',!v)}
+ function frame(){tk=false;const y=Math.max(0,Math.min(sc.scrollTop,sc.scrollHeight-sc.clientHeight));const dy=y-last;last=y;
+  if(y<80){acc=0;set(true);return}
+  if(inf.getBoundingClientRect().top<sc.getBoundingClientRect().bottom-40){bar.classList.remove('show');hd.classList.remove('hide');return}
+  const d=Math.sign(dy);if(!d)return;if(d!==dir){dir=d;acc=0}acc+=Math.abs(dy);if(acc>=TH)set(dir<0)}
+ sc.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});
+ window.openMPW=()=>{cur='blue';tabs();body();days();sc.scrollTop=0;last=0;set(true);W.querySelector('.mwgrid').scrollLeft=0;W.hidden=false};
  W.addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(b){cur=b.dataset.tier;tabs();body();return}if(e.target.closest('[data-mw="back"]'))W.hidden=true});
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-mpw]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();openMPW()},true);
  if(window.addSwipeBack)try{addSwipeBack(W,()=>W.hidden=true)}catch(x){}
