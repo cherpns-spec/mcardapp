@@ -3202,7 +3202,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1798009200';
+ window.BUILD='1798009500';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5682,13 +5682,13 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 </script>
 <script>
 (function(){const P=document.getElementById('hpop');if(!P)return;const PH=document.getElementById('phone');if(PH&&P.parentElement!==PH)PH.appendChild(P);
- let READ=[];try{READ=JSON.parse(localStorage.getItem('mc_hpop_read')||'[]')}catch(x){}
+ let READ=[];try{localStorage.removeItem('mc_hpop_read');localStorage.removeItem('mc_hpop_off')}catch(x){}
  const ALL=[{"id": "8439", "title": "The Mall Lifestore The Great Happy New Year - Happiness Headquarters", "summary": "เนรมิตการตกแต่งพื้นที่ทั่วทั้งศูนย์การค้าด้วย MR. MEN LITTLE MISS เปลี่ยนทุกมุมของศูนย์ฯ ให้เต็มไปด้วยสีสันและโลกแห่งความสุข", "period": "4 ธ.ค. 69 - 5 ม.ค. 70", "img": "h/pop_8439.jpg", "branches": ["เดอะมอลล์ไลฟ์สโตร์ ทุกสาขา (ยกเว้น สาขาโคราช)"], "details": ["M CARD ใช้จ่ายภายห้างฯ หรือ ศูนย์ฯ 800 บาท / ใบเสร็จ", "บัตรเครดิต Bangkok Bank M Visa ใช้จ่ายภายห้างฯ หรือ ศูนย์ฯ 500 บาท / ใบเสร็จ", "จำกัด 1 ท่าน / 1 สิทธิ์ / ตลอดระยะเวลาแคมเปญ (หรือจนกว่าสิทธิ์จะหมด)", "ไม่สามารถแลกเปลี่ยนหรือทอนเป็นเงินสดได้", "ไม่อนุญาตให้โอนสิทธิ์นี้ให้แก่ผู้อื่น กรุณารับสิทธิ์ด้วยตนเองเท่านั้น", "ใช้เท่าที่จำเป็นและชำระคืนได้เต็มจำนวนตามกำหนด จะได้ไม่เสียดอกเบี้ย 16% ต่อปี", "ตรวจสอบรายละเอียดและเงื่อนไขเพิ่มเติม ณ จุดลงทะเบียนรับสิทธิ์ที่กำหนดไว้ในแต่ละสาขา", "เงื่อนไขเป็นไปตามที่ศูนย์การค้ากำหนด"]},{"id": "inothing", "title": "I HAVE NOTHING TO WEAR กลับมาอีกครั้ง! พร้อมทุบส่งท้ายปี", "summary": "รวมแฟชั่น & บิวตี้แบรนด์ดังกว่า 70 แบรนด์ ลดสูงสุด 70% พร้อมส่วนลดสูงสุด 900 บาท และ ON-TOP จัดเต็ม", "period": "22 ธ.ค. 69 - 27 ธ.ค. 69", "img": "h/pop_nothing.jpg", "branches": ["NEX HALL ชั้น 5 สยามพารากอน"], "details": ["รวมแฟชั่น & บิวตี้แบรนด์ดังกว่า 70 แบรนด์", "ลดสูงสุด 70%", "พร้อมส่วนลดสูงสุด 900 บาท และ ON-TOP จัดเต็ม", "โปรดตรวจสอบเงื่อนไขเพิ่มเติม ณ จุดขาย / เงื่อนไขเป็นไปตามที่บริษัทฯ กำหนด"]}].slice(0,5).map(o=>({p:o,i:PROMOS.push(o)-1}));
  let POPS=ALL.filter(o=>!READ.includes(o.p.id));
  const tr=document.getElementById('hpTr'),dots=document.getElementById('hpDots'),ct=document.getElementById('hpCt');let cur=0,tm=null;
  function render(){tr.innerHTML=POPS.map((o,n)=>'<img src="'+o.p.img+'" alt="'+o.p.title.replace(/"/g,'')+'" data-pi="'+n+'">').join('');dots.innerHTML=POPS.length>1?POPS.map(()=>'<i></i>').join(''):'';ct.hidden=POPS.length<2;if(cur>=POPS.length)cur=Math.max(0,POPS.length-1);tr.scrollLeft=cur*tr.clientWidth;upd()}
  const upd=()=>{ct.textContent=(cur+1)+'/'+POPS.length;[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===cur))};
- const markRead=n=>{const o=POPS[n];if(!o)return;if(!READ.includes(o.p.id))READ.push(o.p.id);try{localStorage.setItem('mc_hpop_read',JSON.stringify(READ))}catch(x){}POPS.splice(n,1)};
+ const markRead=n=>{const o=POPS[n];if(!o)return;if(!READ.includes(o.p.id))READ.push(o.p.id);POPS.splice(n,1)};
  tr.addEventListener('scroll',()=>{const n=Math.round(tr.scrollLeft/tr.clientWidth);if(n!==cur){cur=n;upd()}},{passive:true});
  const auto=()=>{clearInterval(tm);if(POPS.length>1)tm=setInterval(()=>{if(P.hidden)return;cur=(cur+1)%POPS.length;tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'});upd()},4500)};
  const stop=()=>{clearInterval(tm);tm=null};['touchstart','pointerdown','wheel'].forEach(ev=>tr.addEventListener(ev,stop,{passive:true}));
