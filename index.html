@@ -3202,7 +3202,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1798013600';
+ window.BUILD='1798013700';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5767,5 +5767,6 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  const rw=MP.querySelector('[data-a="toast:แลกรีวอร์ด"]');if(rw)rw.style.width='361px';
 })();
 </script>
+<style id="mp-card-fix">#S-7413-3514 [style*="width:329px;height:28px;background:#ffffff;border-radius:8px"]>.t{left:0!important;width:100%!important;padding:0 8px!important;box-sizing:border-box!important;text-align:left!important;justify-content:flex-start!important}</style>
 </body>
 </html>
