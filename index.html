@@ -3202,7 +3202,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1798013100';
+ window.BUILD='1798013200';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5733,6 +5733,12 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #cstm .gr{margin:0 auto;background:#d1d1d1}
 #cstm h4{margin:0 0 8px;text-align:left;font-size:18px;line-height:26px;font-weight:600;color:#252525}
 #cstm ol{margin:0 0 24px;color:#252525}
+</style>
+<style id="note-ds">
+/* Warning note boxes → Design System Alert (warning): border #d97706, bg #fffbeb, text #b45309 Medium */
+[style*="background:#fffbeb;border-radius:8px;overflow:hidden"]{border:1px solid #d97706;box-sizing:border-box}
+[style*="background:#fffbeb;border-radius:8px;overflow:hidden"] .t,[style*="background:#fffbeb;border-radius:8px;overflow:hidden"] li{color:#b45309!important;font-weight:500!important}
+#rdm .note{border:1px solid #d97706;font-weight:500}
 </style>
 </body>
 </html>
