@@ -3202,7 +3202,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1798013300';
+ window.BUILD='1798013400';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5732,5 +5732,22 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
 #cstm h4{margin:0 0 8px;text-align:left;font-size:18px;line-height:26px;font-weight:600;color:#252525}
 #cstm ol{margin:0 0 24px;color:#252525}
 </style>
+<style id="ptgate-css">
+.spec.ptgate [data-a="ptx:next"],.spec.ptgate [data-a="ptx:review"]{background:#f2f2f2!important;pointer-events:none!important;cursor:default}
+.spec.ptgate [data-a="ptx:next"] .t,.spec.ptgate [data-a="ptx:review"] .t{color:#a2a2a2!important}
+.aahelp{position:absolute;left:0;top:80px;font-size:12px;line-height:18px;color:#bb0000;white-space:nowrap}.aahelp[hidden]{display:none}
+</style>
+<script>
+/* transfer-out: main button stays grey until the form / amount is valid */
+(function(){const $=id=>document.getElementById('S-'+id);
+ const gate=(S,on)=>{S.classList.toggle('ptgate',on);S.querySelectorAll('[data-a="ptx:next"],[data-a="ptx:review"]').forEach(b=>b.setAttribute('aria-disabled',on))};
+ const onShow=(S,f)=>new MutationObserver(()=>{if(!S.hidden){f();requestAnimationFrame(f)}}).observe(S,{attributes:true,attributeFilter:['hidden']});
+ const A=$('ptoutaa');if(A){const box=A.querySelector('[data-tk~=aabox]');const h=document.createElement('div');h.className='aahelp';h.hidden=true;h.textContent='กรุณากรอก AirAsia Member ID ให้ครบ 10 หลัก';box.parentElement.style.overflow='visible';box.parentElement.appendChild(h);
+  const val=()=>{const i=A.querySelector('[data-tk~=aaid] input');return i?i.value:''};const f=()=>{gate(A,val().length!==10);if(val().length===10||!val()){h.hidden=true;box.classList.remove('err')}};
+  A.addEventListener('input',()=>{h.hidden=true;box.classList.remove('err');f()});A.addEventListener('focusout',()=>{const n=val().length,bad=n>0&&n<10;h.hidden=!bad;box.classList.toggle('err',bad)});onShow(A,f);f()}
+ const R=$('ptoutrop');if(R){const f=()=>{const i=[...R.querySelectorAll('[data-tk~=ropid] input,[data-tk~=ropfn] input,[data-tk~=ropln] input')];gate(R,i.length<3||i.some(x=>!x.value.trim()))};R.addEventListener('input',f);onShow(R,f);f()}
+ const M=$('ptamt');if(M){const w=M.querySelector('[data-tk~=warn]');const f=()=>{const i=M.querySelector('[data-tk~=amt] input');gate(M,!w.hidden||!i||!(+i.value.replace(/\D/g,'')))};new MutationObserver(f).observe(w,{attributes:true,childList:true,attributeFilter:['hidden']});M.addEventListener('click',()=>requestAnimationFrame(f));onShow(M,f);f()}
+})();
+</script>
 </body>
 </html>
