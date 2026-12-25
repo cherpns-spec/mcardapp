@@ -366,7 +366,7 @@ html.standalone #sbcover{display:none;position:fixed;left:0;right:0;top:0;height
 #S-mpw .mwtop button img{width:32px;height:32px}
 #S-mpw .mwtop h3{margin:0;font-size:18px;font-weight:600;line-height:26px;color:#252525}
 #S-mpw .mwsc{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-top:calc(52px + max(0px,var(--topcut,54px)))}
-#S-mpw .mwhero{position:relative;height:176px;background:url(mp/hero_blue2.jpg) center/cover;color:#fff}
+#S-mpw .mwhero{position:relative;height:176px;background:url(mp/hero.jpg) center/cover;color:#fff}
 #S-mpw .mwhero .eb{position:absolute;left:20px;top:20px;font-size:12px;font-weight:600;line-height:16px;opacity:.8}
 #S-mpw .mwhero .tt{position:absolute;left:20px;top:42px;font-size:28px;font-weight:700;line-height:40px}
 #S-mpw .mwpill{position:absolute;left:20px;top:88px;height:32px;padding:0 15px;display:flex;align-items:center;border-radius:999px;font-size:12px;line-height:18px;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.4)}
@@ -3202,7 +3202,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1798181800';
+ window.BUILD='1798194925';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
