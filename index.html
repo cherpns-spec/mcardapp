@@ -3202,7 +3202,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1798013400';
+ window.BUILD='1798013500';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5747,6 +5747,18 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
   A.addEventListener('input',()=>{h.hidden=true;box.classList.remove('err');f()});A.addEventListener('focusout',()=>{const n=val().length,bad=n>0&&n<10;h.hidden=!bad;box.classList.toggle('err',bad)});onShow(A,f);f()}
  const R=$('ptoutrop');if(R){const f=()=>{const i=[...R.querySelectorAll('[data-tk~=ropid] input,[data-tk~=ropfn] input,[data-tk~=ropln] input')];gate(R,i.length<3||i.some(x=>!x.value.trim()))};R.addEventListener('input',f);onShow(R,f);f()}
  const M=$('ptamt');if(M){const w=M.querySelector('[data-tk~=warn]');const f=()=>{const i=M.querySelector('[data-tk~=amt] input');gate(M,!w.hidden||!i||!(+i.value.replace(/\D/g,'')))};new MutationObserver(f).observe(w,{attributes:true,childList:true,attributeFilter:['hidden']});M.addEventListener('click',()=>requestAnimationFrame(f));onShow(M,f);f()}
+})();
+</script>
+<script>
+/* My Points card + tiles aligned to Figma 7413:3514 */
+(function(){const MP=document.getElementById('S-7413-3514');if(!MP)return;
+ const card=MP.querySelector('[style*="height:125px"][style*="border-radius:16px"]');
+ if(card){const ts=[...card.querySelectorAll('.t')];
+  const flex=el=>{if(!el)return;el.style.display='flex';el.style.alignItems='baseline';el.style.gap='4px';el.style.width='auto';el.style.right='auto';[...el.children].forEach(c=>{c.style.position='static';c.style.width='auto'})};
+  const pv=ts.find(t=>t.style.fontSize==='18px');flex(pv&&pv.parentElement);
+  const cv=ts.find(t=>t.textContent.trim()==='คิดเป็นเงิน');flex(cv&&cv.parentElement);
+  const ex=ts.find(t=>t.textContent.includes('จะหมดอายุ'));if(ex){ex.style.setProperty('text-align','left','important');ex.style.setProperty('justify-content','flex-start','important');ex.style.setProperty('padding','0 8px','important');ex.style.setProperty('box-sizing','border-box','important');ex.style.setProperty('left','0','important');ex.style.setProperty('width','100%','important')}}
+ const rw=MP.querySelector('[data-a="toast:แลกรีวอร์ด"]');if(rw)rw.style.width='361px';
 })();
 </script>
 </body>
