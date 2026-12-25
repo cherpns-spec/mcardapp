@@ -3202,7 +3202,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){unsheet();pop();$('#iw').hid
   if(typeof specTop==='function'&&specTop()){specBack();return}
   const p=document.getElementById('push');if(p&&p.classList.contains('on')&&typeof pop==='function')pop();
  },{passive:true});
- window.BUILD='1798012600';
+ window.BUILD='1798013100';
 (function(){if(!/github\.io$/.test(location.hostname))return;let last=0;
  async function chk(){if(Date.now()-last<15000)return;last=Date.now();try{const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.reload()}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('pageshow',chk);addEventListener('focus',chk)})();
@@ -5699,5 +5699,40 @@ window.relPromos=function(p,n){const cat=promoCat(p);const seen=new Set([String(
  if(!POPS.length){P.hidden=true}else{render();setTimeout(()=>{P.hidden=false;render();auto()},400)}
 })();
 </script>
+<style id="cs-ds">
+/* Cash Coupon — aligned to Figma "Redeem Cash Coupon / แลกคูปองเงินสด" (Design System) */
+#csa .bal{gap:8px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+#csa .bal b{font-weight:600}
+#csa .note{margin:24px 0 0;border:1px solid #d97706;border-radius:8px;background:#fffbeb;padding:8px 12px 8px 30px;color:#b45309;font-weight:500}
+#csa .note li{color:#b45309!important;font-weight:500}
+#csa .note li::marker{color:#b45309}
+#csa h4{margin:24px 0 16px!important;font-size:18px;line-height:26px}
+#csa .pair{gap:12px}
+#csa .pair>i{width:12px;text-align:center}
+#csa .box{padding:0 12px;gap:4px}
+#csa .em:empty{display:none}
+#csa .pills{margin-top:16px!important}
+#csa .pills button{min-width:0;height:56px;padding:0 24px;font:500 16px/20px 'IBM Plex Sans Thai',sans-serif}
+#csa .pills button.on{font-weight:600}
+#csa .logos{gap:16px 0;margin-top:0}
+#csa .logos div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;line-height:16px;font-weight:500}
+#csa .logos img{width:56px;height:56px;margin:0}
+#csa .csbot{padding:16px;box-shadow:none;border-top:1px solid #e3e3e3}
+#csa .csinflow{padding:16px}
+.csov .csbtn{height:48px;font-size:16px;line-height:20px}
+.csov .csbtn.ol{border-color:#e3e3e3}
+#csr .card{border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:12px}
+#csr .card p{margin:2px 0 4px}
+#csr .card h4+p{margin-top:-10px}
+#csr .kv{padding:0;gap:24px}
+#csr .kv span{color:#767676}
+#csr .kv b{font-weight:400;color:#252525}
+#csr .csbot{padding:16px;gap:8px;border-top:1px solid #e3e3e3}
+#cstm{background:rgba(0,0,0,.5)}
+#cstm .sh{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#cstm .gr{margin:0 auto;background:#d1d1d1}
+#cstm h4{margin:0 0 8px;text-align:left;font-size:18px;line-height:26px;font-weight:600;color:#252525}
+#cstm ol{margin:0 0 24px;color:#252525}
+</style>
 </body>
 </html>
